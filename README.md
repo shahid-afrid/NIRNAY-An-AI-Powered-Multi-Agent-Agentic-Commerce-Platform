@@ -83,7 +83,16 @@ docs/       Architecture, agent design, decision engine, API and development log
 
 ## Setup
 
-Database instructions are added in later commits.
+### Database
+
+NIRNAY needs PostgreSQL 14 or newer. The quickest way is Docker:
+
+```bash
+docker compose up -d db     # creates databases nirnay and nirnay_test
+```
+
+Or install PostgreSQL yourself and create a `nirnay` user with databases `nirnay` and
+`nirnay_test`. Check the connection at `GET /api/v1/health/db` once the backend runs.
 
 ### Backend
 

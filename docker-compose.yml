@@ -1,0 +1,16 @@
+# Local PostgreSQL for development. Optional: a locally installed PostgreSQL works too.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: nirnay
+      POSTGRES_PASSWORD: nirnay
+      POSTGRES_DB: nirnay
+    ports:
+      - "5432:5432"
+    volumes:
+      - nirnay-pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+
+volumes:
+  nirnay-pgdata:

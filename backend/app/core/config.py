@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
     api_prefix: str = "/api/v1"
+    database_url: str = "postgresql+psycopg://nirnay:change-me@localhost:5432/nirnay"
+    database_echo: bool = False
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     @field_validator("cors_origins", mode="before")

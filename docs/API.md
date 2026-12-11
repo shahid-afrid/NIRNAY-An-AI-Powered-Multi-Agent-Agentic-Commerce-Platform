@@ -10,3 +10,6 @@ CORS allows the origins listed in `CORS_ORIGINS`. Interactive docs are served by
 ```json
 {"status": "ok", "service": "NIRNAY", "environment": "development"}
 ```
+
+`GET /api/v1/health/db` (no authentication): `200 {"status": "ok", "database": "connected"}`,
+or `503 {"status": "unavailable", "database": "unreachable"}` when PostgreSQL cannot be reached.
