@@ -47,3 +47,30 @@
   font-size: 14px;
   border-top: 1px solid var(--color-border);
 }
+
+.brand {
+  text-decoration: none;
+}
+
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-nav__user {
+  font-weight: 600;
+  margin-right: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .app-header .service-status {
+    display: none;
+  }
+}
