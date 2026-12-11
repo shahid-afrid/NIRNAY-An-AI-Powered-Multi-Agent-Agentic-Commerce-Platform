@@ -12,8 +12,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 03 | Foundation | feat: initialize React frontend | Done | 2026-12-11 17:56 | 182a78f |
 | 04 | Foundation | feat: connect frontend to backend health check | Done | 2026-12-11 18:31 | e03496a |
 | 05 | Database | feat: integrate PostgreSQL database | Done | 2026-12-11 19:07 | dffd03f |
-| 06 | Database | feat: add core database models | Done | see git log | see git log |
-| 07 | Database | feat: configure Alembic migrations | Pending |  |  |
+| 06 | Database | feat: add core database models | Done | 2026-12-11 19:42 | b6da1e8 |
+| 07 | Database | feat: configure Alembic migrations | Done | see git log | see git log |
 | 08 | Database | refactor: add repository and service layers | Pending |  |  |
 | 09 | Auth | feat: implement user registration | Pending |  |  |
 | 10 | Auth | feat: implement login and access tokens | Pending |  |  |
@@ -66,3 +66,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 04: CORS, frontend API client, header service status with retry. Checks: pytest (6 passed incl. CORS tests), CORS preflight from localhost:5173 allowed, `npm run build` and lint clean.
 - Commit 05: SQLAlchemy + psycopg connection, `/api/v1/health/db`, docker-compose PostgreSQL. Checks: pytest (9 passed) against a real PostgreSQL 16 test database.
 - Commit 06: core models with constraints. Checks: pytest (14 passed), constraint tests run on PostgreSQL (lower-case email, evidence status, cart duplicates and zero quantity, positive price).
+- Commit 07: Alembic with initial schema migration. Checks: `alembic upgrade head` on the dev database created all 10 tables; pytest (16 passed) incl. upgrade, `alembic check` and downgrade.

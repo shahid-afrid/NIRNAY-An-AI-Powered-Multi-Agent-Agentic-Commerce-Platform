@@ -92,7 +92,8 @@ docker compose up -d db     # creates databases nirnay and nirnay_test
 ```
 
 Or install PostgreSQL yourself and create a `nirnay` user with databases `nirnay` and
-`nirnay_test`. Check the connection at `GET /api/v1/health/db` once the backend runs.
+`nirnay_test`. Then create the schema from `backend/` with `alembic upgrade head`, and check the connection
+at `GET /api/v1/health/db` once the backend runs.
 
 ### Backend
 

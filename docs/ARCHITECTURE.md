@@ -56,3 +56,14 @@ idempotency key per user.
 `created_at` / `updated_at`. Check constraints enforce lower-case emails, positive prices and
 quantities, valid evidence statuses, valid order statuses and valid verdicts. Orders are unique
 per `(user_id, idempotency_key)`. The remaining tables are added with the features that need them.
+
+## Migrations
+
+Alembic reads `DATABASE_URL` from the backend settings. Run from `backend/`:
+
+```bash
+alembic upgrade head                              # apply all migrations
+alembic revision --autogenerate -m "describe it"  # after changing models
+alembic downgrade -1                              # undo the last migration
+alembic check                                     # fails if models and migrations differ
+```
