@@ -83,8 +83,21 @@ docs/       Architecture, agent design, decision engine, API and development log
 
 ## Setup
 
-Setup and run instructions are added as each part lands (backend in commit 02, frontend in
-commit 03, database in commits 05 to 07).
+Frontend and database instructions are added in later commits.
+
+### Backend
+
+Requires Python 3.11 or newer.
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env
+uvicorn app.main:app --reload      # http://localhost:8000/api/v1/health
+pytest                             # run backend tests
+```
 
 ### Environment variables
 

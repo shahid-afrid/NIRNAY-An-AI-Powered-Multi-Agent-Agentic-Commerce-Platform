@@ -3,12 +3,12 @@
 Each roadmap item becomes one real commit after it is implemented and checked. Hashes and
 times are filled from `git log` after the commit exists; timestamps are never edited.
 
-Commit 01 records its own hash in the next commit, because a commit cannot contain its own hash.
+A commit cannot contain its own hash, so each row's hash and time are filled in by the following commit.
 
 | # | Phase | Planned commit | Status | Completed (UTC) | Hash |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Foundation | chore: initialize NIRNAY project structure | Done | see git log | see git log |
-| 02 | Foundation | feat: configure FastAPI backend foundation | Pending |  |  |
+| 01 | Foundation | chore: initialize NIRNAY project structure | Done | 2026-12-11 17:12 | dbdd3c6 |
+| 02 | Foundation | feat: configure FastAPI backend foundation | Done | see git log | see git log |
 | 03 | Foundation | feat: initialize React frontend | Pending |  |  |
 | 04 | Foundation | feat: connect frontend to backend health check | Pending |  |  |
 | 05 | Database | feat: integrate PostgreSQL database | Pending |  |  |
@@ -61,3 +61,4 @@ Commit 01 records its own hash in the next commit, because a commit cannot conta
 - Commit 01: repository was empty when inspected; structure, README, `.gitignore`,
   environment examples and documentation skeletons added. Checks: file listing, `.env` ignore
   test, Python package import check.
+- Commit 02: settings (pydantic-settings), logging, `/api/v1/health`, API router. Checks: pytest (4 passed), uvicorn started and `curl /api/v1/health` returned ok.

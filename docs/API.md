@@ -1,5 +1,12 @@
 # API
 
-Status: no endpoints yet (commit 01). Each endpoint is documented here when it is added.
+Base path: `/api/v1`. Authenticated endpoints (added later) will require a bearer access token.
+Interactive docs are served by FastAPI at `/docs` while the backend runs.
 
-Base path (planned): `/api/v1`. Authenticated endpoints will require a bearer access token.
+## Health
+
+`GET /api/v1/health` (no authentication)
+
+```json
+{"status": "ok", "service": "NIRNAY", "environment": "development"}
+```
