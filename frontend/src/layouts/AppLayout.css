@@ -20,8 +20,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--color-brand);
 }
 
@@ -30,9 +30,10 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: var(--color-brand);
   color: #f4f1ea;
+  font-family: var(--font-mono);
   font-size: 14px;
   letter-spacing: 0;
 }
@@ -45,7 +46,6 @@
   padding: var(--space-5) 0;
   color: var(--color-muted);
   font-size: 14px;
-  border-top: 1px solid var(--color-border);
 }
 
 .brand {
@@ -64,13 +64,29 @@
   gap: var(--space-2);
 }
 
-.app-nav__user {
-  font-weight: 600;
-  margin-right: var(--space-2);
+.app-nav__link {
+  padding: 0 var(--space-3);
+  color: var(--color-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-nav__link:hover,
+.app-nav__link.active {
+  color: var(--color-text);
 }
 
 @media (max-width: 640px) {
   .app-header .service-status {
     display: none;
+  }
+
+  .app-header .container {
+    padding: 0 var(--space-4);
+  }
+
+  .app-nav .btn,
+  .app-nav__link {
+    padding: 0 var(--space-3);
   }
 }

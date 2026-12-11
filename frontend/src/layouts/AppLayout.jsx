@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import ServiceStatus from '../components/ServiceStatus.jsx'
 import { useAuth } from '../features/auth/useAuth.js'
 import './AppLayout.css'
@@ -9,7 +9,9 @@ function AccountNav() {
   if (user) {
     return (
       <nav className="app-nav" aria-label="Account">
-        <span className="app-nav__user">{user.full_name}</span>
+        <NavLink className="app-nav__link" to="/dashboard">
+          Dashboard
+        </NavLink>
         <button type="button" className="btn btn--secondary" onClick={logout}>
           Log out
         </button>

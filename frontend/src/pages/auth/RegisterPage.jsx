@@ -24,7 +24,7 @@ export default function RegisterPage() {
     setSubmitting(true)
     try {
       await register(form)
-      navigate('/', { replace: true })
+      navigate('/dashboard', { replace: true })
     } catch (err) {
       const perField = fieldErrorsFrom(err)
       setFieldErrors(perField)

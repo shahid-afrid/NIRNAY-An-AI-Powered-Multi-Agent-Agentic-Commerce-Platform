@@ -1,18 +1,29 @@
+/*
+ * Design direction (see docs/DESIGN.md): an inspection report for laptops.
+ * Cool graphite neutrals, one ink accent, verdict colours used only for verdicts.
+ */
 :root {
-  --color-bg: #f7f6f2;
+  --color-bg: #f3f4f5;
   --color-surface: #ffffff;
-  --color-text: #1c1f1e;
-  --color-muted: #5d6461;
-  --color-border: #e3e1da;
-  --color-brand: #1f3d36;
-  --color-brand-soft: #e6eeeb;
-  --color-buy: #1d7a4f;
-  --color-wait: #a86a00;
-  --color-alt: #2f5f9e;
-  --color-avoid: #b23b3b;
+  --color-text: #14181c;
+  --color-muted: #58616b;
+  --color-subtle: #7a838d;
+  --color-border: #dde1e5;
+  --color-brand: #123c46;
+  --color-brand-soft: #e3edef;
+  --color-focus: #2a5592;
 
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius: 10px;
+  --color-buy: #2b6e4a;
+  --color-wait: #8a5a00;
+  --color-alt: #2a5592;
+  --color-avoid: #a83b37;
+  --color-avoid-soft: #f7e9e8;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius: 6px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

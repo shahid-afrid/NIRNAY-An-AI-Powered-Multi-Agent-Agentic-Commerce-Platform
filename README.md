@@ -147,6 +147,10 @@ cp frontend/.env.example frontend/.env.local
 
 ## Documentation
 
+Features are specified with [Spec Kit](https://github.com/github/spec-kit) under `specs/`, guided
+by the project constitution in `.specify/memory/constitution.md`. Product and design direction
+live in `PRODUCT.md` and `DESIGN.md`.
+
 - [Architecture](docs/ARCHITECTURE.md)
 - [Agent design](docs/AGENT_DESIGN.md)
 - [Decision engine](docs/DECISION_ENGINE.md)

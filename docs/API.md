@@ -61,3 +61,13 @@ Errors: `401 not_authenticated`, `401 invalid_token` (expired, tampered or unkno
 
 Logout is handled by the client discarding its token; tokens expire after
 `ACCESS_TOKEN_EXPIRE_MINUTES`.
+
+## Dashboard
+
+### `GET /api/v1/dashboard/summary`
+
+Requires a bearer token. Returns counts for the signed-in user only:
+
+```json
+{"user": {"id": "...", "email": "...", "full_name": "...", "created_at": "..."}, "customer_type": null, "decision_receipts": 0, "orders": 0, "cart_items": 0}
+```

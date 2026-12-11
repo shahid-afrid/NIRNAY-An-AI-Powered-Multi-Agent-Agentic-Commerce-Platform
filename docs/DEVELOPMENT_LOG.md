@@ -17,8 +17,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 08 | Database | refactor: add repository and service layers | Done | 2026-12-11 20:52 | bf2237a |
 | 09 | Auth | feat: implement user registration | Done | 2026-12-11 21:27 | 57b1704 |
 | 10 | Auth | feat: implement login and access tokens | Done | 2026-12-11 22:02 | 28c76ae |
-| 11 | Auth | feat: add frontend authentication pages | Done | see git log | see git log |
-| 12 | Auth | feat: build protected user dashboard | Pending |  |  |
+| 11 | Auth | feat: add frontend authentication pages | Done | 2026-12-11 22:37 | d6eae01 |
+| 12 | Auth | feat: build protected user dashboard | Done | see git log | see git log |
 | 13 | Catalogue | feat: complete product and variant models | Pending |  |  |
 | 14 | Catalogue | feat: add product catalogue APIs | Pending |  |  |
 | 15 | Catalogue | feat: add curated laptop catalogue | Pending |  |  |
@@ -71,3 +71,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 09: `POST /auth/register` with bcrypt hashing and validation. Checks: pytest (26 passed) incl. duplicate email, weak password and hashing tests.
 - Commit 10: login, JWT access tokens, protected `/auth/me`. Checks: pytest (33 passed) incl. expired, tampered and orphaned token tests.
 - Commit 11: React Router, auth context, login and register pages, logout. Checks: Vitest (4 passed: login and logout, wrong password, field errors, rejected stored token), build and lint clean.
+- Commit 12: dashboard summary API, protected dashboard, design direction (Unslop, Impeccable, UI UX Pro Max checks), Spec Kit constitution and accounts spec. Checks: pytest (36 passed), Vitest (7 passed), build and lint clean, rendered at 1440px and 390px in Chrome: register error, register, dashboard.

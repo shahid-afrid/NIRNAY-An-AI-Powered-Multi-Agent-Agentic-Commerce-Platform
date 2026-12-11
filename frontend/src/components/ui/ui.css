@@ -3,15 +3,21 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 var(--space-5);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
+
+.btn--primary:hover:not(:disabled) { background: #0c2c34; }
+.btn--secondary:hover:not(:disabled) { border-color: var(--color-subtle); }
+.btn--ghost:hover:not(:disabled) { color: var(--color-text); }
 
 .btn:disabled {
   opacity: 0.6;
@@ -20,7 +26,7 @@
 
 .btn:focus-visible,
 .field__input:focus-visible {
-  outline: 2px solid var(--color-alt);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -48,15 +54,15 @@
 }
 
 .field__label {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 14px;
 }
 
 .field__input {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font: inherit;
   background: var(--color-surface);
 }
@@ -76,13 +82,13 @@
 
 .alert {
   padding: var(--space-3) var(--space-4);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   margin-bottom: var(--space-4);
   font-size: 14px;
 }
 
 .alert--error {
-  background: #fbeaea;
+  background: var(--color-avoid-soft);
   color: var(--color-avoid);
 }
 

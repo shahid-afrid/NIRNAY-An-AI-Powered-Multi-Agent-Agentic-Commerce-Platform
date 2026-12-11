@@ -22,7 +22,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await login(form)
-      navigate(location.state?.from || '/', { replace: true })
+      navigate(location.state?.from || '/dashboard', { replace: true })
     } catch (err) {
       setError(err.message)
       setSubmitting(false)
