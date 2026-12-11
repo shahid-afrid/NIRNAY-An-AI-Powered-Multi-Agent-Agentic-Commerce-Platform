@@ -1,0 +1,27 @@
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.service-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.service-status--ok .service-status__dot { background: var(--color-buy); }
+.service-status--error .service-status__dot { background: var(--color-avoid); }
+.service-status--error { color: var(--color-avoid); }
+
+.service-status__retry {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font: inherit;
+  cursor: pointer;
+}

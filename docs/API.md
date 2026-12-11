@@ -1,7 +1,7 @@
 # API
 
 Base path: `/api/v1`. Authenticated endpoints (added later) will require a bearer access token.
-Interactive docs are served by FastAPI at `/docs` while the backend runs.
+CORS allows the origins listed in `CORS_ORIGINS`. Interactive docs are served by FastAPI at `/docs` while the backend runs.
 
 ## Health
 

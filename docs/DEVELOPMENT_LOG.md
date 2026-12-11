@@ -9,8 +9,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | --- | --- | --- | --- | --- | --- |
 | 01 | Foundation | chore: initialize NIRNAY project structure | Done | 2026-12-11 17:12 | dbdd3c6 |
 | 02 | Foundation | feat: configure FastAPI backend foundation | Done | 2026-12-11 17:22 | 9a5a20a |
-| 03 | Foundation | feat: initialize React frontend | Done | see git log | see git log |
-| 04 | Foundation | feat: connect frontend to backend health check | Pending |  |  |
+| 03 | Foundation | feat: initialize React frontend | Done | 2026-12-11 17:56 | 182a78f |
+| 04 | Foundation | feat: connect frontend to backend health check | Done | see git log | see git log |
 | 05 | Database | feat: integrate PostgreSQL database | Pending |  |  |
 | 06 | Database | feat: add core database models | Pending |  |  |
 | 07 | Database | feat: configure Alembic migrations | Pending |  |  |
@@ -63,3 +63,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
   test, Python package import check.
 - Commit 02: settings (pydantic-settings), logging, `/api/v1/health`, API router. Checks: pytest (4 passed), uvicorn started and `curl /api/v1/health` returned ok.
 - Commit 03: React + Vite frontend, layout, landing page. Checks: `npm run build` succeeded, `oxlint` clean, dev server served the page.
+- Commit 04: CORS, frontend API client, header service status with retry. Checks: pytest (6 passed incl. CORS tests), CORS preflight from localhost:5173 allowed, `npm run build` and lint clean.

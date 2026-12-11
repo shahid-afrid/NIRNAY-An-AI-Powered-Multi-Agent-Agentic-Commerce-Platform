@@ -1,3 +1,4 @@
+import ServiceStatus from '../components/ServiceStatus.jsx'
 import './AppLayout.css'
 
 export default function AppLayout({ children }) {
@@ -9,6 +10,7 @@ export default function AppLayout({ children }) {
             <span className="brand__mark" aria-hidden="true">N</span>
             NIRNAY
           </span>
+          <ServiceStatus />
         </div>
       </header>
       <main className="app-main">{children}</main>
