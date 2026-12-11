@@ -2,7 +2,7 @@
 
 from app.models.commerce import Cart, CartItem, Order, OrderItem
 from app.models.decision import DecisionReceipt
-from app.models.product import Product, ProductEvidence, ProductVariant
+from app.models.product import Product, ProductEvidence, ProductPrice, ProductVariant
 from app.models.user import User, UserProfile
 
 __all__ = [
@@ -13,6 +13,7 @@ __all__ = [
     "OrderItem",
     "Product",
     "ProductEvidence",
+    "ProductPrice",
     "ProductVariant",
     "User",
     "UserProfile",
