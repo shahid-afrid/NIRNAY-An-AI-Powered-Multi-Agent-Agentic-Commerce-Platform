@@ -1,0 +1,120 @@
+# NIRNAY
+
+**An AI-Powered Multi-Agent Agentic Commerce Platform**
+
+*Make Every Purchase a Wise Decision. Don't just buy. Know why.*
+
+> Status: early development. This repository is being built in 48 small, verified commits.
+> Progress is tracked in [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md). Features listed
+> below are planned unless the log marks them complete.
+
+## What NIRNAY is
+
+NIRNAY is an honest, evidence-first shopping companion. It does not try to sell; it helps a
+customer decide. For a given need it can answer:
+
+| Verdict | Meaning |
+| --- | --- |
+| **BUY** | The product is a good match. |
+| **WAIT** | The timing or price is not ideal. |
+| **ALTERNATIVE** | Another product better matches the need. |
+| **AVOID** | The product has significant risks or does not meet the requirements. |
+
+The first category is **laptops in the Indian market**, for students, developers, data science
+and AI learners, working professionals, everyday users and gamers.
+
+## The problem
+
+Customers often spend money on products without enough reliable information to know whether
+those products meet their requirements. Specifications are confusing, prices differ across
+sellers, reviews are of mixed reliability, discounts are hard to judge, and the journey from
+research to checkout to after-sales support is fragmented.
+
+NIRNAY addresses this through coordinated AI agents, structured product evidence, transparent
+decision-making and a customer-controlled shopping journey.
+
+## Planned features
+
+- Natural-language requirement capture with follow-up questions for missing essentials.
+- Curated catalogue of **exact laptop variants**, each claim linked to an evidence record
+  (source, retrieval time, verification and freshness status).
+- Deterministic, configurable scoring in Python; Gemini only explains computed results.
+- **Decision Receipts** that record requirements, matches, compromises, risks, alternatives,
+  evidence and missing information, and can be revisited.
+- Cart, inventory validation and a clearly labelled **sandbox** checkout that needs explicit
+  customer approval and is idempotent.
+- Order history and an ownership dashboard for post-purchase support.
+
+## Architecture
+
+A modular monolith:
+
+```
+React (Vite) frontend  ──HTTP/JSON──>  FastAPI backend  ──SQL──>  PostgreSQL
+                                           │
+                                           ├─ services (catalogue, evidence, scoring, cart, checkout, orders)
+                                           └─ LangGraph workflow ── six agents ── Gemini (backend only)
+```
+
+The six agents are **Intent, Research, Decision, Shopping, Checkout and Ownership**. They are
+modules in one application, coordinated by LangGraph, and only the agents needed for the
+customer's current action run. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
+[docs/AGENT_DESIGN.md](docs/AGENT_DESIGN.md).
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy 2.0 (SQL access), Alembic |
+| Frontend | React (Vite), JavaScript, HTML, CSS |
+| Database | PostgreSQL |
+| AI | Google Gemini API, LangChain, LangGraph |
+| Tooling | Git, GitHub, VS Code, Postman |
+
+No Redis, Celery, vector database or microservices are used unless a real requirement appears.
+
+## Repository layout
+
+```
+backend/    FastAPI application, agents, services, migrations, tests
+frontend/   React application
+docs/       Architecture, agent design, decision engine, API and development log
+```
+
+## Setup
+
+Setup and run instructions are added as each part lands (backend in commit 02, frontend in
+commit 03, database in commits 05 to 07).
+
+### Environment variables
+
+Copy the examples and fill in real values. Real `.env` files are git-ignored.
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | backend | PostgreSQL connection string |
+| `JWT_SECRET_KEY`, `JWT_ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | backend | Access tokens |
+| `CORS_ORIGINS` | backend | Allowed frontend origins |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SECONDS` | backend | Gemini client (backend only) |
+| `CHECKOUT_MODE` | backend | `sandbox` until a payment provider test mode is configured |
+| `VITE_API_BASE_URL` | frontend | Backend API base URL |
+
+## Honesty rules
+
+- No invented specifications, prices, reviews, sources, warranties or orders.
+- Missing or conflicting evidence is shown, never hidden or counted as positive.
+- No order or payment happens without explicit customer approval.
+- Sandbox checkouts are never presented as real purchases, and raw card data is never stored.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Agent design](docs/AGENT_DESIGN.md)
+- [Decision engine](docs/DECISION_ENGINE.md)
+- [API](docs/API.md)
+- [Development log](docs/DEVELOPMENT_LOG.md)

@@ -1,0 +1,63 @@
+# Development log
+
+Each roadmap item becomes one real commit after it is implemented and checked. Hashes and
+times are filled from `git log` after the commit exists; timestamps are never edited.
+
+Commit 01 records its own hash in the next commit, because a commit cannot contain its own hash.
+
+| # | Phase | Planned commit | Status | Completed (UTC) | Hash |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Foundation | chore: initialize NIRNAY project structure | Done | see git log | see git log |
+| 02 | Foundation | feat: configure FastAPI backend foundation | Pending |  |  |
+| 03 | Foundation | feat: initialize React frontend | Pending |  |  |
+| 04 | Foundation | feat: connect frontend to backend health check | Pending |  |  |
+| 05 | Database | feat: integrate PostgreSQL database | Pending |  |  |
+| 06 | Database | feat: add core database models | Pending |  |  |
+| 07 | Database | feat: configure Alembic migrations | Pending |  |  |
+| 08 | Database | refactor: add repository and service layers | Pending |  |  |
+| 09 | Auth | feat: implement user registration | Pending |  |  |
+| 10 | Auth | feat: implement login and access tokens | Pending |  |  |
+| 11 | Auth | feat: add frontend authentication pages | Pending |  |  |
+| 12 | Auth | feat: build protected user dashboard | Pending |  |  |
+| 13 | Catalogue | feat: complete product and variant models | Pending |  |  |
+| 14 | Catalogue | feat: add product catalogue APIs | Pending |  |  |
+| 15 | Catalogue | feat: add curated laptop catalogue | Pending |  |  |
+| 16 | Catalogue | feat: implement evidence ledger | Pending |  |  |
+| 17 | AI | feat: integrate Gemini client | Pending |  |  |
+| 18 | AI | feat: add agent prompt management | Pending |  |  |
+| 19 | AI | feat: build intent agent | Pending |  |  |
+| 20 | AI | feat: build requirement collection interface | Pending |  |  |
+| 21 | Decision | feat: implement product research service | Pending |  |  |
+| 22 | Decision | feat: build research agent | Pending |  |  |
+| 23 | Decision | feat: implement product comparison engine | Pending |  |  |
+| 24 | Decision | feat: implement decision scoring engine | Pending |  |  |
+| 25 | Decision | feat: build decision agent | Pending |  |  |
+| 26 | Decision | feat: generate and store decision receipts | Pending |  |  |
+| 27 | LangGraph | feat: add LangGraph foundation and shared state | Pending |  |  |
+| 28 | LangGraph | feat: connect intent and research workflow | Pending |  |  |
+| 29 | LangGraph | feat: add decision workflow routing | Pending |  |  |
+| 30 | LangGraph | feat: integrate shopping workflow | Pending |  |  |
+| 31 | LangGraph | feat: integrate checkout and ownership workflow | Pending |  |  |
+| 32 | LangGraph | feat: complete agentic journey with execution tracking | Pending |  |  |
+| 33 | Cart | feat: build shopping agent operations | Pending |  |  |
+| 34 | Cart | feat: add cart APIs | Pending |  |  |
+| 35 | Cart | feat: build cart frontend | Pending |  |  |
+| 36 | Cart | feat: add transactional inventory validation | Pending |  |  |
+| 37 | Checkout | feat: add checkout summary with revalidation | Pending |  |  |
+| 38 | Checkout | feat: require explicit customer approval | Pending |  |  |
+| 39 | Checkout | feat: implement sandbox checkout | Pending |  |  |
+| 40 | Checkout | feat: add idempotent order management | Pending |  |  |
+| 41 | Ownership | feat: build ownership agent | Pending |  |  |
+| 42 | Ownership | feat: add order history | Pending |  |  |
+| 43 | Ownership | feat: build ownership dashboard | Pending |  |  |
+| 44 | Delivery | feat: complete frontend integration | Pending |  |  |
+| 45 | Delivery | test: validate backend and API behaviour | Pending |  |  |
+| 46 | Delivery | test: verify frontend and end-to-end journeys | Pending |  |  |
+| 47 | Delivery | docs: security review and deployment preparation | Pending |  |  |
+| 48 | Delivery | chore: final integration and release | Pending |  |  |
+
+## Notes
+
+- Commit 01: repository was empty when inspected; structure, README, `.gitignore`,
+  environment examples and documentation skeletons added. Checks: file listing, `.env` ignore
+  test, Python package import check.

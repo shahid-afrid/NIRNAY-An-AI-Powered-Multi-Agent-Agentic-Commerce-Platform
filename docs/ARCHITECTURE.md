@@ -1,0 +1,50 @@
+# Architecture
+
+Status: initial design (commit 01). Updated as the system is built.
+
+## System shape
+
+NIRNAY is a modular monolith: one FastAPI backend, one React frontend, one PostgreSQL database.
+
+Request path: React page → frontend API service → FastAPI route → application service →
+repository → PostgreSQL. Agent requests go route → LangGraph graph → the node(s) the current
+action needs → services. Gemini is called only from the backend.
+
+## Backend layers
+
+| Layer | Location | Rule |
+| --- | --- | --- |
+| Routes | `app/api/` | No business logic |
+| Services | `app/services/` | Business rules, transactions |
+| Agents | `app/agents/` | Agent modules; prompts, tools, state and graph kept in separate files |
+| LLM client | `app/llm/` | Timeouts, retries, structured-output validation |
+| Repositories | `app/repositories/` | All SQL access |
+| Models / schemas | `app/models/`, `app/schemas/` | SQLAlchemy tables / Pydantic contracts |
+| Core | `app/core/` | Settings, logging, security, errors |
+
+## Agent workflow (LangGraph)
+
+1. New request → Intent. Missing essentials → follow-up questions, stop.
+2. Requirements ready → Research → Decision → customer.
+3. Compare more → Research → Decision.
+4. Choose a variant → Shopping.
+5. Checkout → summary → explicit approval → sandbox payment → order.
+6. Order created → Ownership.
+
+## Initial database design
+
+| Table | Purpose |
+| --- | --- |
+| users, user_profiles | Accounts and preferences |
+| shopping_sessions, customer_requirements | Agent conversations and validated requirements |
+| products, product_variants | Model families and exact configurations |
+| product_evidence, product_prices | Claim-level evidence; price observations over time |
+| product_comparisons, decision_receipts | Comparison results and stored receipts |
+| carts, cart_items | One active cart per user |
+| inventory | Stock per variant for the sandbox merchant |
+| orders, order_items, payments | Idempotent orders with price snapshots; sandbox payment outcomes, no card data |
+| ownership_records | Warranty, documentation and support data where evidenced |
+| agent_execution_logs | Per-node execution tracking |
+
+Order creation runs in one transaction with `SELECT … FOR UPDATE` on inventory rows and a unique
+idempotency key per user.
