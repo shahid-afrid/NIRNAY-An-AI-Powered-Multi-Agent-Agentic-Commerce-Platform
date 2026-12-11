@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.core.config import get_settings
+from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 
 logger = logging.getLogger("nirnay")
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
+    register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)
 
     logger.info("NIRNAY backend started (env=%s)", settings.app_env)

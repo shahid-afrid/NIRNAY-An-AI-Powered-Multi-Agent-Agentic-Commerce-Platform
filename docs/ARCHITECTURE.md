@@ -67,3 +67,12 @@ alembic revision --autogenerate -m "describe it"  # after changing models
 alembic downgrade -1                              # undo the last migration
 alembic check                                     # fails if models and migrations differ
 ```
+
+## Errors and transactions
+
+- Services raise `AppError` subclasses (`NotFoundError`, `ConflictError`, `UnauthorizedError`,
+  `ForbiddenError`) from `app/core/errors.py`; routes never build error responses by hand.
+- Every error response is `{"error": {"code": "...", "message": "..."}}`; validation errors add
+  `details` with the field names. Unexpected exceptions are logged and return a generic 500.
+- Repositories (`app/repositories/`) contain all queries. Services wrap each unit of work in
+  `app.db.transaction.transaction(db)` so it commits or rolls back as a whole.

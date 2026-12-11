@@ -9,7 +9,6 @@ from sqlalchemy import inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.base import Base
 from app.db.session import engine
 from app.models import Cart, CartItem, Product, ProductEvidence, ProductVariant, User
 
@@ -17,15 +16,6 @@ EXPECTED_TABLES = {
     "users", "user_profiles", "products", "product_variants", "product_evidence",
     "carts", "cart_items", "orders", "order_items", "decision_receipts",
 }
-
-
-@pytest.fixture()
-def db():
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
-    with Session(engine) as session:
-        yield session
-    Base.metadata.drop_all(engine)
 
 
 def make_variant(db: Session) -> ProductVariant:
@@ -76,6 +66,6 @@ def test_cart_rejects_duplicate_variant_and_zero_quantity(db):
 
 def test_variant_price_must_be_positive(db):
     product = Product(brand="Acme", family="Test", model="T2")
-    db.add(ProductVariant(product=product, sku="NEG-1", variant_name="bad", listed_price=Decimal("-1")))
+    db.add(ProductVariant(product=product, sku="NEG-1", variant_name="bad", listed_price=Decimal(-1)))
     with pytest.raises(IntegrityError):
         db.commit()
