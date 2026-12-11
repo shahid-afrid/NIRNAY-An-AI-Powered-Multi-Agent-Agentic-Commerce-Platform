@@ -48,3 +48,11 @@ action needs → services. Gemini is called only from the backend.
 
 Order creation runs in one transaction with `SELECT … FOR UPDATE` on inventory rows and a unique
 idempotency key per user.
+
+## Implemented models (commit 06)
+
+`users`, `user_profiles`, `products`, `product_variants`, `product_evidence`, `carts`,
+`cart_items`, `orders`, `order_items`, `decision_receipts`. All use UUID primary keys and
+`created_at` / `updated_at`. Check constraints enforce lower-case emails, positive prices and
+quantities, valid evidence statuses, valid order statuses and valid verdicts. Orders are unique
+per `(user_id, idempotency_key)`. The remaining tables are added with the features that need them.

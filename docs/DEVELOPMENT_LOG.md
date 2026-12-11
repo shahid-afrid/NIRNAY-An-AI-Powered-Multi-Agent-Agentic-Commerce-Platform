@@ -11,8 +11,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 02 | Foundation | feat: configure FastAPI backend foundation | Done | 2026-12-11 17:22 | 9a5a20a |
 | 03 | Foundation | feat: initialize React frontend | Done | 2026-12-11 17:56 | 182a78f |
 | 04 | Foundation | feat: connect frontend to backend health check | Done | 2026-12-11 18:31 | e03496a |
-| 05 | Database | feat: integrate PostgreSQL database | Done | see git log | see git log |
-| 06 | Database | feat: add core database models | Pending |  |  |
+| 05 | Database | feat: integrate PostgreSQL database | Done | 2026-12-11 19:07 | dffd03f |
+| 06 | Database | feat: add core database models | Done | see git log | see git log |
 | 07 | Database | feat: configure Alembic migrations | Pending |  |  |
 | 08 | Database | refactor: add repository and service layers | Pending |  |  |
 | 09 | Auth | feat: implement user registration | Pending |  |  |
@@ -65,3 +65,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 03: React + Vite frontend, layout, landing page. Checks: `npm run build` succeeded, `oxlint` clean, dev server served the page.
 - Commit 04: CORS, frontend API client, header service status with retry. Checks: pytest (6 passed incl. CORS tests), CORS preflight from localhost:5173 allowed, `npm run build` and lint clean.
 - Commit 05: SQLAlchemy + psycopg connection, `/api/v1/health/db`, docker-compose PostgreSQL. Checks: pytest (9 passed) against a real PostgreSQL 16 test database.
+- Commit 06: core models with constraints. Checks: pytest (14 passed), constraint tests run on PostgreSQL (lower-case email, evidence status, cart duplicates and zero quantity, positive price).
