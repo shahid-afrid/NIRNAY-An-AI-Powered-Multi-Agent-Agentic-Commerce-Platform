@@ -15,8 +15,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 06 | Database | feat: add core database models | Done | 2026-12-11 19:42 | b6da1e8 |
 | 07 | Database | feat: configure Alembic migrations | Done | 2026-12-11 20:17 | 095c262 |
 | 08 | Database | refactor: add repository and service layers | Done | 2026-12-11 20:52 | bf2237a |
-| 09 | Auth | feat: implement user registration | Done | see git log | see git log |
-| 10 | Auth | feat: implement login and access tokens | Pending |  |  |
+| 09 | Auth | feat: implement user registration | Done | 2026-12-11 21:27 | 57b1704 |
+| 10 | Auth | feat: implement login and access tokens | Done | see git log | see git log |
 | 11 | Auth | feat: add frontend authentication pages | Pending |  |  |
 | 12 | Auth | feat: build protected user dashboard | Pending |  |  |
 | 13 | Catalogue | feat: complete product and variant models | Pending |  |  |
@@ -69,3 +69,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 07: Alembic with initial schema migration. Checks: `alembic upgrade head` on the dev database created all 10 tables; pytest (16 passed) incl. upgrade, `alembic check` and downgrade.
 - Commit 08: repositories, transaction helper, consistent error handling. Checks: pytest (22 passed) incl. error-shape tests and rollback test on PostgreSQL.
 - Commit 09: `POST /auth/register` with bcrypt hashing and validation. Checks: pytest (26 passed) incl. duplicate email, weak password and hashing tests.
+- Commit 10: login, JWT access tokens, protected `/auth/me`. Checks: pytest (33 passed) incl. expired, tampered and orphaned token tests.

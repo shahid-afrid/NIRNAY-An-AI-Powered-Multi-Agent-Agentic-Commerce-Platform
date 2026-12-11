@@ -41,3 +41,23 @@ Response `201`:
 ```
 
 Errors: `409 email_taken`, `422 validation_error`.
+
+### `POST /api/v1/auth/login`
+
+No authentication. Request: `{"email": "...", "password": "..."}`.
+
+Response `200`:
+
+```json
+{"access_token": "jwt", "token_type": "bearer", "expires_in": 3600, "user": {"id": "...", "email": "...", "full_name": "...", "created_at": "..."}}
+```
+
+Errors: `401 invalid_credentials` (the same for unknown email and wrong password).
+
+### `GET /api/v1/auth/me`
+
+Requires `Authorization: Bearer <access_token>`. Returns the current user.
+Errors: `401 not_authenticated`, `401 invalid_token` (expired, tampered or unknown user).
+
+Logout is handled by the client discarding its token; tokens expire after
+`ACCESS_TOKEN_EXPIRE_MINUTES`.
