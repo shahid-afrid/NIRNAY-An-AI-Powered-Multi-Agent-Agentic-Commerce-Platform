@@ -14,8 +14,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 05 | Database | feat: integrate PostgreSQL database | Done | 2026-12-11 19:07 | dffd03f |
 | 06 | Database | feat: add core database models | Done | 2026-12-11 19:42 | b6da1e8 |
 | 07 | Database | feat: configure Alembic migrations | Done | 2026-12-11 20:17 | 095c262 |
-| 08 | Database | refactor: add repository and service layers | Done | see git log | see git log |
-| 09 | Auth | feat: implement user registration | Pending |  |  |
+| 08 | Database | refactor: add repository and service layers | Done | 2026-12-11 20:52 | bf2237a |
+| 09 | Auth | feat: implement user registration | Done | see git log | see git log |
 | 10 | Auth | feat: implement login and access tokens | Pending |  |  |
 | 11 | Auth | feat: add frontend authentication pages | Pending |  |  |
 | 12 | Auth | feat: build protected user dashboard | Pending |  |  |
@@ -68,3 +68,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 06: core models with constraints. Checks: pytest (14 passed), constraint tests run on PostgreSQL (lower-case email, evidence status, cart duplicates and zero quantity, positive price).
 - Commit 07: Alembic with initial schema migration. Checks: `alembic upgrade head` on the dev database created all 10 tables; pytest (16 passed) incl. upgrade, `alembic check` and downgrade.
 - Commit 08: repositories, transaction helper, consistent error handling. Checks: pytest (22 passed) incl. error-shape tests and rollback test on PostgreSQL.
+- Commit 09: `POST /auth/register` with bcrypt hashing and validation. Checks: pytest (26 passed) incl. duplicate email, weak password and hashing tests.

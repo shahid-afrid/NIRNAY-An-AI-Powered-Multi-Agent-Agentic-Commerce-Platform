@@ -18,3 +18,26 @@ also include `details: [{"field", "message"}]`.
 
 `GET /api/v1/health/db` (no authentication): `200 {"status": "ok", "database": "connected"}`,
 or `503 {"status": "unavailable", "database": "unreachable"}` when PostgreSQL cannot be reached.
+
+## Authentication
+
+### `POST /api/v1/auth/register`
+
+No authentication. Creates an account.
+
+Request:
+
+```json
+{"email": "asha@example.com", "full_name": "Asha Rao", "password": "codeR2026"}
+```
+
+Rules: valid email (stored lower-case), non-blank name up to 120 characters, password of at
+least 8 characters with letters and numbers (max 72 bytes).
+
+Response `201`:
+
+```json
+{"id": "uuid", "email": "asha@example.com", "full_name": "Asha Rao", "created_at": "..."}
+```
+
+Errors: `409 email_taken`, `422 validation_error`.
