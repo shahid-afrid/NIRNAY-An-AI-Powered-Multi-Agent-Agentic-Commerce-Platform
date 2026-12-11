@@ -83,7 +83,7 @@ docs/       Architecture, agent design, decision engine, API and development log
 
 ## Setup
 
-Frontend and database instructions are added in later commits.
+Database instructions are added in later commits.
 
 ### Backend
 
@@ -97,6 +97,17 @@ pip install -r requirements-dev.txt
 cp .env.example .env
 uvicorn app.main:app --reload      # http://localhost:8000/api/v1/health
 pytest                             # run backend tests
+```
+
+### Frontend
+
+Requires Node.js 20 or newer.
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev                        # http://localhost:5173
 ```
 
 ### Environment variables

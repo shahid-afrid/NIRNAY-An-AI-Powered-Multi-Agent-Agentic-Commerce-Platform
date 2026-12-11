@@ -8,8 +8,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | # | Phase | Planned commit | Status | Completed (UTC) | Hash |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Foundation | chore: initialize NIRNAY project structure | Done | 2026-12-11 17:12 | dbdd3c6 |
-| 02 | Foundation | feat: configure FastAPI backend foundation | Done | see git log | see git log |
-| 03 | Foundation | feat: initialize React frontend | Pending |  |  |
+| 02 | Foundation | feat: configure FastAPI backend foundation | Done | 2026-12-11 17:22 | 9a5a20a |
+| 03 | Foundation | feat: initialize React frontend | Done | see git log | see git log |
 | 04 | Foundation | feat: connect frontend to backend health check | Pending |  |  |
 | 05 | Database | feat: integrate PostgreSQL database | Pending |  |  |
 | 06 | Database | feat: add core database models | Pending |  |  |
@@ -62,3 +62,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
   environment examples and documentation skeletons added. Checks: file listing, `.env` ignore
   test, Python package import check.
 - Commit 02: settings (pydantic-settings), logging, `/api/v1/health`, API router. Checks: pytest (4 passed), uvicorn started and `curl /api/v1/health` returned ok.
+- Commit 03: React + Vite frontend, layout, landing page. Checks: `npm run build` succeeded, `oxlint` clean, dev server served the page.

@@ -1,6 +1,14 @@
 # NIRNAY frontend
 
-React (Vite, JavaScript) single-page app. It is scaffolded in commit 03.
+React 19 + Vite, plain JavaScript.
 
-Planned layout under `src/`: `pages/`, `components/`, `layouts/`, `services/` (API client),
-`features/` (auth, discovery, compare, receipts, cart, checkout, orders, ownership), `state/`, `utils/`.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run lint
+```
+
+Layout under `src/`: `layouts/`, `pages/`, `components/`, `styles/` (design tokens and base
+styles). `services/`, `features/` and `state/` are added as the app grows.
