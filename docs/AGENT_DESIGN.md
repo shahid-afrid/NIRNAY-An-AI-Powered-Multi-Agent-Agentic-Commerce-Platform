@@ -30,3 +30,13 @@ Status: initial design (commit 01). Agents are implemented from commit 19 onward
   The API turns these into an `ai_unavailable` error with a safe message.
 - Tests use a fake SDK object, so they verify NIRNAY's handling without calling Google. A live
   call needs a real key and is not part of the automated suite.
+
+## Prompts and structured outputs (commit 18)
+
+- Prompts live in `app/agents/prompts/`, one module per agent, each a versioned `PromptTemplate`
+  (`intent.extract`, `research.summarise`, `decision.explain`). Rendering fails loudly on a missing
+  or unexpected value.
+- The formats Gemini must return are in `app/agents/schemas.py` (`IntentExtraction`,
+  `ResearchSummary`, `DecisionExplanation`). They forbid unknown fields and bound every value.
+- `app/agents/grounding.py` finds numbers in generated text that do not appear in the computed
+  facts, so an explanation that invents a figure can be rejected.
