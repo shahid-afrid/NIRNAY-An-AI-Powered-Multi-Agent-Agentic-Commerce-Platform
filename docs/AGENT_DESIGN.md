@@ -100,3 +100,16 @@ clear earlier research and decisions so stale results are never shown. It stops 
 `awaiting: requirements` while budget or main use is missing. The Research node stops with
 `awaiting: change_requirements` when nothing in the catalogue fits, instead of offering laptops
 that do not.
+
+### Decision in the workflow (commit 29)
+
+The Decision node decides on the laptops the customer picked, or else on the top four research
+matches in research order, and saves the receipt. After the verdict the run ends with
+`next_actions`, the sensible choices for that verdict; none of them happens automatically:
+
+| Verdict | Next actions offered |
+| --- | --- |
+| BUY | add to cart, compare more |
+| WAIT | check again later, compare more |
+| ALTERNATIVE | decide on the alternative, keep my choice |
+| AVOID | change requirements, compare more |

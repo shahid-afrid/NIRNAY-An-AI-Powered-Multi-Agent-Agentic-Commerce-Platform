@@ -8,11 +8,15 @@ class JourneyRequest(BaseModel):
     message: str | None = Field(default=None, min_length=3, max_length=2000)
     session_id: uuid.UUID | None = None
     goal: Literal["decide"] = "decide"
+    variant_ids: list[uuid.UUID] = Field(default_factory=list, max_length=4)
+    selected_variant_id: uuid.UUID | None = None
 
     @model_validator(mode="after")
     def something_to_work_on(self) -> "JourneyRequest":
         if self.message is None and self.session_id is None:
             raise ValueError("Send a message or continue an existing session.")
+        if self.selected_variant_id and self.selected_variant_id not in self.variant_ids:
+            raise ValueError("The laptop you are deciding on must be one of the chosen laptops.")
         return self
 
 
@@ -31,6 +35,9 @@ class JourneyResponse(BaseModel):
     requirements_complete: bool
     follow_up_questions: list[str]
     research: dict | None
+    decision: dict | None
+    receipt_id: str | None
+    next_actions: list[str]
     awaiting: str | None
     error: dict | None
     steps: list[JourneyStep]

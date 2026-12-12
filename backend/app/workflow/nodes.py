@@ -8,8 +8,18 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.llm.client import GeminiClient
 from app.models import User
+from app.schemas.decision import DecideRequest
 from app.services.assistant_service import AssistantService
 from app.workflow.state import JourneyState
+
+MAX_DECISION_CANDIDATES = 4
+# What the customer can sensibly do after each verdict. The UI offers these; nothing is automatic.
+NEXT_ACTIONS = {
+    "BUY": ["add_to_cart", "compare_more"],
+    "WAIT": ["check_again_later", "compare_more"],
+    "ALTERNATIVE": ["decide_on_alternative", "keep_my_choice"],
+    "AVOID": ["change_requirements", "compare_more"],
+}
 
 
 class AgentNodes:
@@ -61,3 +71,22 @@ class AgentNodes:
             # Honest dead end: nothing in the catalogue fits, so ask the customer to adjust.
             update["awaiting"] = "change_requirements"
         return update
+
+    def decision(self, state: JourneyState) -> dict:
+        chosen = state.get("variant_ids") or []
+        if not chosen:
+            # No laptops picked: decide among the best research matches, in research order.
+            candidates = state.get("research", {}).get("research", {}).get("candidates", [])
+            chosen = [c["variant"]["id"] for c in candidates[:MAX_DECISION_CANDIDATES]]
+        if not chosen:
+            return {"awaiting": "change_requirements", "_detail": "Nothing to decide on"}
+        request = DecideRequest(variant_ids=chosen, selected_variant_id=state.get("selected_variant_id"))
+        result = self.service.decide(self.user, self._session_id(state), request, self.llm)
+        verdict = result.verdict
+        return {
+            "decision": result.model_dump(mode="json"),
+            "receipt_id": result.receipt_id,
+            "selected_variant_id": verdict.selected_variant_id,
+            "next_actions": NEXT_ACTIONS[verdict.verdict],
+            "_detail": f"{verdict.verdict} for {verdict.selected_sku} ({verdict.score}/100)",
+        }

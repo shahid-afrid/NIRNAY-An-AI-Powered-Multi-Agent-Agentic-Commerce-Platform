@@ -15,12 +15,14 @@ class JourneyService:
 
     def run(self, user: User, request: JourneyRequest, llm: GeminiClient | None) -> JourneyResponse:
         nodes = AgentNodes(self.db, user, llm)
-        workflow = build_workflow({"intent": nodes.intent, "research": nodes.research})
+        workflow = build_workflow({"intent": nodes.intent, "research": nodes.research, "decision": nodes.decision})
         state = workflow.invoke({
             "user_id": str(user.id),
             "session_id": str(request.session_id) if request.session_id else None,
             "goal": request.goal,
             "message": request.message,
+            "variant_ids": [str(v) for v in request.variant_ids],
+            "selected_variant_id": str(request.selected_variant_id) if request.selected_variant_id else None,
             "steps": [],
         })
         return JourneyResponse(
@@ -30,6 +32,9 @@ class JourneyService:
             requirements_complete=bool(state.get("requirements_complete")),
             follow_up_questions=state.get("follow_up_questions", []),
             research=state.get("research") or None,
+            decision=state.get("decision") or None,
+            receipt_id=state.get("receipt_id"),
+            next_actions=state.get("next_actions", []),
             awaiting=state.get("awaiting"),
             error=state.get("error"),
             steps=state["steps"],

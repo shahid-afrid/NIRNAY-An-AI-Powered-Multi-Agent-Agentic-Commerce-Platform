@@ -34,8 +34,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 25 | Decision | feat: build decision agent | Done | 2026-12-12 06:47 | 65070e6 |
 | 26 | Decision | feat: generate and store decision receipts | Done | 2026-12-12 07:22 | d1cef12 |
 | 27 | LangGraph | feat: add LangGraph foundation and shared state | Done | 2026-12-12 07:57 | fe2db11 |
-| 28 | LangGraph | feat: connect intent and research workflow | Done | see git log | see git log |
-| 29 | LangGraph | feat: add decision workflow routing | Pending |  |  |
+| 28 | LangGraph | feat: connect intent and research workflow | Done | 2026-12-12 09:03 | ad02584 |
+| 29 | LangGraph | feat: add decision workflow routing | Done | see git log | see git log |
 | 30 | LangGraph | feat: integrate shopping workflow | Pending |  |  |
 | 31 | LangGraph | feat: integrate checkout and ownership workflow | Pending |  |  |
 | 32 | LangGraph | feat: complete agentic journey with execution tracking | Pending |  |  |
@@ -88,3 +88,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 26: Decision Receipts saved with each verdict (snapshot incl. evidence sources), receipts list and detail pages, changes-since on revisit, print view, plain spec names. Checks: pytest (120 passed), Vitest (15 passed), lint and build clean; receipt page checked in Chrome at 1440px and 390px with a real receipt from the seed catalogue.
 - Commit 27: LangGraph foundation: JourneyState, goal-based routing (decide / buy / track), step recording, error handling. Checks: pytest (128 passed) incl. only-needed agents run, no repeated stages, stop for approval, errors not leaked.
 - Commit 28: Intent and Research workflow nodes and the journey endpoint (steps, awaiting, errors). Checks: pytest (133 passed) incl. one-message journey, follow-up then resume, nothing-fits, no-Gemini error.
+- Commit 29: Decision node in the workflow, top-match selection, verdict-based next actions. Checks: pytest (134 passed) incl. full intent-research-decision journey and customer-chosen laptop giving ALTERNATIVE.

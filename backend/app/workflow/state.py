@@ -36,6 +36,7 @@ class JourneyState(TypedDict, total=False):
     selected_variant_id: str | None
     decision: dict
     receipt_id: str | None
+    next_actions: list[str]
     # Shopping, checkout, ownership
     cart: dict
     checkout: dict

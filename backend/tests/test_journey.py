@@ -29,17 +29,47 @@ def add_laptops(db):
     db.commit()
 
 
-def test_one_message_runs_intent_then_research(client, db):
+SLOW = LLMTimeoutError("slow")
+
+
+def test_one_message_runs_intent_research_and_decision(client, db):
     add_laptops(db)
     headers = sign_in(client)
-    use_llm(ScriptedLLM({"primary_use": "programming", "budget_max_inr": 70000}, LLMTimeoutError("slow")))
+    use_llm(ScriptedLLM({"primary_use": "programming", "budget_max_inr": 70000}, SLOW, SLOW))
     body = client.post("/api/v1/assistant/journey", headers=headers,
                        json={"message": "Coding laptop under 70k"}).json()
-    assert [(s["agent"], s["status"]) for s in body["steps"]] == [("intent", "completed"), ("research", "completed")]
+    assert [(s["agent"], s["status"]) for s in body["steps"]] == [
+        ("intent", "completed"), ("research", "completed"), ("decision", "completed")]
     assert body["requirements_complete"] is True and body["awaiting"] is None and body["error"] is None
     skus = [c["variant"]["sku"] for c in body["research"]["research"]["candidates"]]
-    assert "LEN-16" in skus
+    assert skus[0] == "LEN-16"
     assert body["research"]["summary_status"] == "unavailable"
+    verdict = body["decision"]["verdict"]
+    assert verdict["selected_sku"] == "LEN-16" and verdict["verdict"] == "WAIT"  # no sources on record yet
+    assert body["next_actions"] == ["check_again_later", "compare_more"]
+    assert body["receipt_id"] == body["decision"]["receipt_id"]
+    assert body["steps"][2]["detail"].startswith("WAIT for LEN-16")
+
+
+def test_customer_choice_is_respected(client, db):
+    add_laptops(db)
+    headers = sign_in(client)
+    use_llm(ScriptedLLM({"primary_use": "programming", "budget_max_inr": 70000}, SLOW))
+    first = client.post("/api/v1/assistant/journey", headers=headers, json={"message": "Coding laptop under 70k"})
+    session_id = first.json()["session_id"]
+    ids = {c["variant"]["sku"]: c["variant"]["id"] for c in first.json()["research"]["research"]["candidates"]}
+
+    use_llm(ScriptedLLM(SLOW, SLOW))
+    expensive = db.query(ProductVariant).filter_by(sku="LEN-32").one()
+    body = client.post("/api/v1/assistant/journey", headers=headers, json={
+        "session_id": session_id, "variant_ids": [ids["LEN-16"], str(expensive.id)],
+        "selected_variant_id": str(expensive.id)}).json()
+    assert [s["agent"] for s in body["steps"]] == ["intent", "research", "decision"]
+    verdict = body["decision"]["verdict"]
+    assert verdict["selected_sku"] == "LEN-32"
+    # 95,000 is far over a 70,000 budget, and the other laptop compared avoids that.
+    assert verdict["verdict"] == "ALTERNATIVE" and verdict["alternative_sku"] == "LEN-16"
+    assert body["next_actions"] == ["decide_on_alternative", "keep_my_choice"]
 
 
 def test_incomplete_request_stops_and_asks(client, db):
@@ -50,11 +80,12 @@ def test_incomplete_request_stops_and_asks(client, db):
     assert body["awaiting"] == "requirements" and body["research"] is None
     assert any("spend" in q.lower() for q in body["follow_up_questions"])
 
-    use_llm(ScriptedLLM({"budget_max_inr": 70000}, LLMTimeoutError("slow")))
+    use_llm(ScriptedLLM({"budget_max_inr": 70000}, SLOW))
     body = client.post("/api/v1/assistant/journey", headers=headers,
                        json={"message": "70000 rupees", "session_id": body["session_id"]}).json()
     assert body["requirements"]["primary_use"] == "programming" and body["requirements_complete"]
     assert [s["agent"] for s in body["steps"]] == ["intent", "research"]
+    assert body["awaiting"] == "change_requirements"  # no laptops in this test's catalogue
 
 
 def test_nothing_fits_is_said_honestly(client, db):
