@@ -15,9 +15,20 @@ Status: initial design (commit 01). Implemented in commits 23 to 26.
 Requirement fit, performance suitability, value for money, reliability evidence, battery and
 portability, and known limitations.
 
-## Evidence statuses
+## Evidence rules (implemented in commit 16, `app/services/evidence_service.py`)
 
-Verified, partially verified, conflicting, unverified, outdated.
+Statuses: verified, partially verified, conflicting, unverified, outdated.
+
+- Every claim about a variant is a row in `product_evidence` with its value, source name, source
+  URL (empty when there is none, never invented), retrieval time, status and notes.
+- If records for the same claim disagree on the value, the claim is **conflicting**. Both values
+  are kept and shown; the system does not choose one.
+- A record older than its freshness window is **outdated**: prices after 30 days, specifications
+  after 2 years.
+- A claim's status is its weakest record's status, in the order conflicting < outdated <
+  unverified < partially verified < verified.
+- A key specification (processor, RAM, storage, GPU, display size, battery, weight, price) is
+  **missing** when the variant has no value for it or no evidence backs the value.
 
 ## Outcomes
 

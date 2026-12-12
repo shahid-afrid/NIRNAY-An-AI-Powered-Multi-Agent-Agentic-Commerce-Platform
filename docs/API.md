@@ -104,3 +104,18 @@ Creates a product with optional variants. `409 product_exists`, `409 sku_exists`
 ### `POST /api/v1/catalogue/products/{product_id}/variants` (admin key)
 
 Adds one variant to an existing product.
+
+### `GET /api/v1/catalogue/variants/{variant_id}/evidence`
+
+The evidence ledger for one configuration: each claim with its effective status, every value
+sources gave (more than one means conflicting), the records behind it, the missing key specs and
+a count per status.
+
+```json
+{"variant_id": "...", "claims": [{"claim": "ram_gb", "status": "verified", "values": ["16"], "records": [{"source_name": "...", "source_url": "https://...", "retrieved_at": "...", "status": "verified", "notes": null}]}], "missing": ["battery_wh"], "status_counts": {"verified": 9, "partially_verified": 1, "conflicting": 1, "unverified": 1, "outdated": 0}}
+```
+
+### `POST /api/v1/catalogue/variants/{variant_id}/evidence` (admin key)
+
+Adds one evidence record: `claim`, `claim_value`, `source_name`, optional `source_url`,
+`retrieved_at`, `status`, optional `notes`.

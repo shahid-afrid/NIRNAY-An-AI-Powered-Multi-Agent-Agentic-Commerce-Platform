@@ -16,7 +16,9 @@ from app.schemas.product import (
     VariantRead,
     VariantWithProduct,
 )
+from app.schemas.evidence import EvidenceCreate, EvidenceLedger, EvidenceRead
 from app.services.catalogue_service import CatalogueService
+from app.services.evidence_service import EvidenceService
 
 router = APIRouter(prefix="/catalogue", tags=["catalogue"])
 
@@ -58,3 +60,18 @@ def create_product(payload: ProductCreate, db: DbSession):
 )
 def add_variant(product_id: uuid.UUID, payload: VariantCreate, db: DbSession):
     return CatalogueService(db).add_variant(product_id, payload)
+
+
+@router.get("/variants/{variant_id}/evidence", response_model=EvidenceLedger)
+def get_evidence(variant_id: uuid.UUID, db: DbSession):
+    return EvidenceService(db).ledger(variant_id)
+
+
+@router.post(
+    "/variants/{variant_id}/evidence",
+    response_model=EvidenceRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[AdminOnly],
+)
+def add_evidence(variant_id: uuid.UUID, payload: EvidenceCreate, db: DbSession):
+    return EvidenceService(db).add(variant_id, payload)
