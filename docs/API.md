@@ -146,6 +146,15 @@ Response:
 `discarded` lists values the model gave that the customer never stated (they are removed).
 Errors: `404` for another user's session, `502`/`503 ai_unavailable`.
 
+### `POST /api/v1/assistant/sessions`
+
+Requires a bearer token. Starts a session from the customer's own form, so finding a laptop works
+without Gemini. Request: `{"requirements": {...}}` with the same fields as the Intent Agent's
+output; only budget and main use are essential. Nothing is read or guessed: the stored record's
+source is `customer_form`. Returns `201` with the same shape as `/assistant/intent`, including
+the questions still open when an essential field is empty. The web app offers this form whenever
+`/assistant/intent` answers `ai_unavailable`, and as "Fill in a form instead" at any time.
+
 ### `GET /api/v1/assistant/sessions/{session_id}`
 
 Requires a bearer token. The latest requirements of one of your sessions. `404` for sessions

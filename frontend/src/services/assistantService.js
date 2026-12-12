@@ -6,4 +6,11 @@ export const assistantService = {
   getSession: (sessionId) => apiRequest(`/assistant/sessions/${sessionId}`),
   saveRequirements: (sessionId, requirements) =>
     apiRequest(`/assistant/sessions/${sessionId}/requirements`, { method: 'PUT', body: { requirements } }),
+  startFromForm: (requirements) => apiRequest('/assistant/sessions', { method: 'POST', body: { requirements } }),
+  research: (sessionId) => apiRequest(`/assistant/sessions/${sessionId}/research`, { method: 'POST' }),
+  decide: (sessionId, variantIds) =>
+    apiRequest(`/assistant/sessions/${sessionId}/decide`, {
+      method: 'POST',
+      body: { variant_ids: variantIds, selected_variant_id: variantIds[0] },
+    }),
 }

@@ -89,6 +89,24 @@ class AssistantService:
             source=latest.source,
         )
 
+    def start_from_form(self, user: User, requirements: IntentExtraction) -> RequirementsResponse:
+        """A session from the customer's own form, so finding a laptop works without Gemini."""
+        cleaned = requirements.model_copy(update={"follow_up_questions": []})
+        missing = [k for k in ESSENTIAL_QUESTIONS if getattr(cleaned, k) is None]
+        session = ShoppingSession(user_id=user.id, status="ready" if not missing else "collecting")
+        with transaction(self.db):
+            self.db.add(session)
+            session.requirements.append(
+                CustomerRequirement(
+                    source="customer_form",
+                    raw_message=None,
+                    requirements=cleaned.model_dump(mode="json"),
+                    follow_up_questions=[ESSENTIAL_QUESTIONS[k] for k in missing],
+                    is_complete=not missing,
+                )
+            )
+        return self.to_response(session)
+
     def correct(self, user: User, session_id: uuid.UUID, requirements: IntentExtraction) -> RequirementsResponse:
         session = self.get_session(user, session_id)
         cleaned = requirements.model_copy(update={"follow_up_questions": []})

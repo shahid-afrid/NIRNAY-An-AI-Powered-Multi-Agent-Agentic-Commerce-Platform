@@ -134,7 +134,7 @@ def compare(req: IntentExtraction, variants: list[VariantWithProduct]) -> Compar
             if c.status == "not_met":
                 disadvantages.append(f"Misses your {c.label.lower()} need: {c.actual} vs {c.target}")
             elif c.status == "unknown":
-                disadvantages.append(f"Unknown {c.label.lower()}: not confirmed by any source")
+                disadvantages.append(f"{c.label}: not known yet, no source confirms it")
         rows.append(
             CandidateComparison(
                 variant_id=str(v.id),

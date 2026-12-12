@@ -46,7 +46,7 @@ def test_unknown_data_is_never_met():
     checks, row = statuses(compare(req, [MYSTERY, GAMER]), "mystery")
     assert set(checks.values()) == {"unknown"}
     assert row.met == 0 and row.unknown == len(checks)
-    assert any("Unknown memory" in d for d in row.disadvantages)
+    assert any(d.startswith("Memory: not known yet") for d in row.disadvantages)
 
 
 def test_stretch_budget_is_partly_met():

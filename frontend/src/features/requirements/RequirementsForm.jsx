@@ -4,6 +4,10 @@ import { CUSTOMER_TYPES, LEVELS, ML_WORKLOADS, OPERATING_SYSTEMS, USES } from '.
 import './RequirementsForm.css'
 
 const NOT_STATED = ''
+const SOURCE_TEXT = {
+  customer_edit: 'Last changed by you',
+  customer_form: 'Filled in by you. Budget and main use are needed; leave the rest as Not stated if it does not matter.',
+}
 
 function Select({ label, value, options, onChange }) {
   return (
@@ -33,7 +37,7 @@ function toBrands(text) {
     .slice(0, 5)
 }
 
-export default function RequirementsForm({ initial, source, saving, onSave }) {
+export default function RequirementsForm({ initial, source, saving, onSave, submitLabel = 'Save corrections' }) {
   const [draft, setDraft] = useState(initial)
   const [brandText, setBrandText] = useState((initial.preferred_brands || []).join(', '))
   const dirty =
@@ -59,7 +63,7 @@ export default function RequirementsForm({ initial, source, saving, onSave }) {
       <div className="req-form__head">
         <h2>Your requirements</h2>
         <p className="req-form__source">
-          {source === 'customer_edit' ? 'Last changed by you' : 'Read from your words. Correct anything that is wrong.'}
+          {SOURCE_TEXT[source] ?? 'Read from your words. Correct anything that is wrong.'}
         </p>
       </div>
 
@@ -118,7 +122,7 @@ export default function RequirementsForm({ initial, source, saving, onSave }) {
       </label>
 
       <Button type="submit" variant="secondary" loading={saving} disabled={!dirty}>
-        Save corrections
+        {submitLabel}
       </Button>
     </form>
   )

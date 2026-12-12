@@ -87,5 +87,7 @@ describe('requirement collection', () => {
     await userEvent.type(screen.getByLabelText('Your needs'), 'laptop for coding')
     await userEvent.click(screen.getByRole('button', { name: 'Read my needs' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('GEMINI_API_KEY is missing')
+    expect(screen.getByText(/Fill in the form instead/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Use these requirements' })).toBeDisabled()
   })
 })

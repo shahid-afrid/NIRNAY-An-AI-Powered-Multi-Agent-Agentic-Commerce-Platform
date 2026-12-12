@@ -25,6 +25,12 @@ def understand_request(payload: AssistantMessage, user: CurrentUser, db: DbSessi
     return AssistantService(db).submit_message(user, payload.message, payload.session_id, llm)
 
 
+@router.post("/sessions", response_model=RequirementsResponse, status_code=201)
+def start_from_form(payload: RequirementsUpdate, user: CurrentUser, db: DbSession):
+    """Start a session from the customer's own form. Needs no AI: nothing is read or guessed."""
+    return AssistantService(db).start_from_form(user, payload.requirements)
+
+
 @router.get("/sessions/{session_id}", response_model=RequirementsResponse)
 def get_requirements(session_id: uuid.UUID, user: CurrentUser, db: DbSession):
     service = AssistantService(db)

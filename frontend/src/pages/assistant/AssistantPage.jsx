@@ -6,8 +6,24 @@ import { ESSENTIAL_LABELS } from '../../features/requirements/options.js'
 import RequirementsForm from '../../features/requirements/RequirementsForm.jsx'
 import { assistantService } from '../../services/assistantService.js'
 import './AssistantPage.css'
+import Shortlist from './Shortlist.jsx'
 
 const EXAMPLE = 'I am a CSE student. I need a laptop under ₹70,000 for coding, machine learning basics and college work.'
+const EMPTY = {
+  customer_type: null,
+  budget_max_inr: null,
+  budget_flexible: null,
+  primary_use: null,
+  secondary_uses: [],
+  ml_workload: null,
+  min_ram_gb: null,
+  needs_dedicated_gpu: null,
+  portability_importance: null,
+  battery_importance: null,
+  preferred_brands: [],
+  avoided_brands: [],
+  operating_system: null,
+}
 
 export default function AssistantPage() {
   const [params, setParams] = useSearchParams()
@@ -19,6 +35,8 @@ export default function AssistantPage() {
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [useForm, setUseForm] = useState(false)
+  const [aiDown, setAiDown] = useState(false)
 
   useEffect(() => {
     if (!sessionId || result) return undefined
@@ -51,8 +69,24 @@ export default function AssistantPage() {
       accept(data)
     } catch (err) {
       setError(err.message)
+      if (err.details?.code === 'ai_unavailable' && !sessionId) {
+        setAiDown(true)
+        setUseForm(true)
+      }
     } finally {
       setSending(false)
+    }
+  }
+
+  async function handleStart(requirements) {
+    setError('')
+    setSaving(true)
+    try {
+      accept(await assistantService.startFromForm(requirements))
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -99,6 +133,12 @@ export default function AssistantPage() {
         )}
 
         <Alert>{error}</Alert>
+        {aiDown && (
+          <Alert tone="info">
+            Reading free text needs Gemini, which is not available right now. Fill in the form instead: finding
+            laptops, verdicts and checkout work without it.
+          </Alert>
+        )}
 
         <form onSubmit={handleSend} className="assistant__form">
           <label htmlFor="assistant-message" className="assistant__label">
@@ -138,10 +178,25 @@ export default function AssistantPage() {
               onSave={handleSave}
             />
           </>
+        ) : useForm ? (
+          <RequirementsForm
+            initial={EMPTY}
+            source="customer_form"
+            saving={saving}
+            onSave={handleStart}
+            submitLabel="Use these requirements"
+          />
         ) : (
-          <p className="assistant__placeholder">Your requirements will appear here for you to check and correct.</p>
+          <div className="assistant__placeholder">
+            <p>Your requirements will appear here for you to check and correct.</p>
+            <Button variant="secondary" onClick={() => setUseForm(true)}>
+              Fill in a form instead
+            </Button>
+          </div>
         )}
       </aside>
+
+      {result?.is_complete && <Shortlist key={version} sessionId={result.session_id} />}
     </section>
   )
 }
