@@ -62,3 +62,15 @@ candidates (unchanged), and optionally a Gemini summary.
   candidates.
 - A summary that contains a number not present in the facts is rejected (`summary_status:
   rejected`). A Gemini failure or missing key gives `unavailable`; the research still returns.
+
+## Decision Agent (commit 25)
+
+`app/agents/decision_agent.py`. Input: requirements, the compared variants with their scores and
+evidence statuses, and optionally the laptop the customer is deciding on. Output: a verdict with
+reasons and confidence, and an explanation.
+
+- The verdict comes from `app/decision/verdict.py` (rules in `docs/DECISION_ENGINE.md`). Gemini
+  never sees a choice to make; it gets the computed result and the `decision.explain` prompt.
+- An explanation is replaced by a plain template built from the same facts when Gemini is not
+  configured or fails, when it names a number that is not in the facts, or when its headline
+  names a different verdict. `explanation_source` says which one the customer sees.

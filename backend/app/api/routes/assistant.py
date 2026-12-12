@@ -7,6 +7,7 @@ from app.api.deps import CurrentUser, DbSession
 from app.decision.scoring import ScoredComparison
 from app.llm.client import GeminiClient, get_llm_client, get_optional_llm_client
 from app.schemas.assistant import AssistantMessage, RequirementsResponse, RequirementsUpdate
+from app.schemas.decision import DecideRequest, DecisionResponse
 from app.schemas.research import CompareRequest, ResearchResponse
 from app.services.assistant_service import AssistantService
 
@@ -44,3 +45,9 @@ def research(session_id: uuid.UUID, user: CurrentUser, db: DbSession, llm: Optio
 def compare_variants(session_id: uuid.UUID, payload: CompareRequest, user: CurrentUser, db: DbSession):
     """Deterministic comparison of 2 to 4 exact variants against this session's requirements."""
     return AssistantService(db).compare(user, session_id, payload.variant_ids)
+
+
+@router.post("/sessions/{session_id}/decide", response_model=DecisionResponse)
+def decide(session_id: uuid.UUID, payload: DecideRequest, user: CurrentUser, db: DbSession, llm: OptionalLLM):
+    """Decision Agent: a rule-based verdict with its reasons; Gemini only words the explanation."""
+    return AssistantService(db).decide(user, session_id, payload, llm)

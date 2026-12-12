@@ -175,3 +175,12 @@ disadvantages. `scores` ranks the variants, highest first, with each score compo
 reasons and missing evidence, and any deducted limitations (see `docs/DECISION_ENGINE.md`).
 The result is saved. Errors: `400 duplicate_variants`, `404` unknown variant,
 `422` wrong number of variants.
+
+### `POST /api/v1/assistant/sessions/{session_id}/decide`
+
+Requires a bearer token. Request: `{"variant_ids": [...], "selected_variant_id": "..."}` (1 to
+4 variants; the selected one is optional and must be among them). Returns `verdict` (BUY, WAIT,
+ALTERNATIVE or AVOID, the selected and any alternative SKU, score, confidence, reasons with the
+rule that fired, missing evidence), `explanation` (headline, why, compromises, missing
+information), `explanation_source` (`gemini` or `template`), `warnings` and the scored
+`comparison`. Errors as for compare, plus `422` when the selected laptop is not compared.

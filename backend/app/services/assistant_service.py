@@ -3,6 +3,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.agents.decision_agent import DecisionAgent
 from app.agents.intent_agent import ESSENTIAL_QUESTIONS, IntentAgent
 from app.agents.research_agent import ResearchAgent
 from app.agents.schemas import IntentExtraction
@@ -13,9 +14,10 @@ from app.decision.scoring import ScoredComparison, score_comparison
 from app.llm.client import GeminiClient
 from app.models import CustomerRequirement, ProductComparison, ShoppingSession, User
 from app.repositories.product_repository import VariantRepository
-from app.services.catalogue_service import to_variant_with_product
 from app.schemas.assistant import RequirementsResponse
+from app.schemas.decision import DecideRequest, DecisionResponse
 from app.schemas.research import ResearchResponse
+from app.services.catalogue_service import to_variant_with_product
 from app.services.evidence_service import EvidenceService
 from app.services.research_service import ResearchService
 
@@ -124,7 +126,7 @@ class AssistantService:
             warnings=outcome.warnings,
         )
 
-    def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ScoredComparison:
+    def _scored(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]):
         session = self.get_session(user, session_id)
         requirements = self.to_response(session).requirements
         if len(set(variant_ids)) != len(variant_ids):
@@ -140,7 +142,11 @@ class AssistantService:
         statuses = {
             str(v.id): {c.claim: c.status for c in ledgers.ledger(v.id).claims} for v in variants
         }
-        result = score_comparison(requirements, variants, compare(requirements, variants), statuses)
+        scored = score_comparison(requirements, variants, compare(requirements, variants), statuses)
+        return session, requirements, variants, statuses, scored
+
+    def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ScoredComparison:
+        session, _, _, _, result = self._scored(user, session_id, variant_ids)
         with transaction(self.db):
             self.db.add(
                 ProductComparison(
@@ -150,3 +156,18 @@ class AssistantService:
                 )
             )
         return result
+
+    def decide(self, user: User, session_id: uuid.UUID, request: DecideRequest, llm: GeminiClient | None) -> DecisionResponse:
+        session, requirements, variants, statuses, scored = self._scored(user, session_id, request.variant_ids)
+        selected = str(request.selected_variant_id) if request.selected_variant_id else None
+        outcome = DecisionAgent(llm).run(requirements, variants, scored, statuses, selected)
+        with transaction(self.db):
+            session.status = "decided"
+        return DecisionResponse(
+            session_id=str(session.id),
+            verdict=outcome.verdict,
+            explanation=outcome.explanation,
+            explanation_source=outcome.explanation_source,
+            warnings=outcome.warnings,
+            comparison=scored,
+        )

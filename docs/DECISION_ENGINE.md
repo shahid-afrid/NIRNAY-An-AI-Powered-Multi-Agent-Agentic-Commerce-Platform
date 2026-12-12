@@ -67,9 +67,23 @@ Statuses: verified, partially verified, conflicting, unverified, outdated.
 - A key specification (processor, RAM, storage, GPU, display size, battery, weight, price) is
   **missing** when the variant has no value for it or no evidence backs the value.
 
-## Outcomes
+## Verdict (commit 25, `app/decision/verdict.py`)
 
-BUY, WAIT, ALTERNATIVE, AVOID.
+The laptop being decided on is the one the customer picked, or the highest score. Rules run in
+this order and every rule that fires is returned as a reason:
+
+1. **AVOID** when it misses a hard requirement (dedicated graphics, operating system), costs more
+   than 10% over budget, or scores under 35. If another compared laptop has none of these
+   problems and scores higher, the verdict is **ALTERNATIVE** with that laptop instead.
+2. **ALTERNATIVE** when another compared laptop without those problems scores at least 8 points
+   higher.
+3. **WAIT** when the price is unknown or its evidence is not verified or partially verified
+   (outdated, conflicting, unverified or missing), when it is out of stock, when any requirement
+   check is unknown, or when it scores under 60.
+4. **BUY** otherwise.
+
+Confidence is high when evidence quality earns at least 75% of its weight and nothing is
+missing, medium from 40%, and low below that.
 
 ## Decision Receipt contents
 
