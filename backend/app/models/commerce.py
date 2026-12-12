@@ -32,6 +32,12 @@ class CartItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     cart_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("carts.id", ondelete="CASCADE"), index=True)
     variant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("product_variants.id", ondelete="RESTRICT"))
     quantity: Mapped[int] = mapped_column(Integer, default=1)
+    # Price when added, so checkout can show any change since. Unknown prices stay unknown.
+    price_at_add: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
+    # The decision that led here, if any.
+    receipt_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("decision_receipts.id", ondelete="SET NULL")
+    )
 
     cart: Mapped[Cart] = relationship(back_populates="items")
 

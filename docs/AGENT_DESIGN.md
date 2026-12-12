@@ -113,3 +113,15 @@ matches in research order, and saves the receipt. After the verdict the run ends
 | WAIT | check again later, compare more |
 | ALTERNATIVE | decide on the alternative, keep my choice |
 | AVOID | change requirements, compare more |
+
+### Shopping in the workflow (commit 30)
+
+With the goal `buy`, the Shopping node adds the decided laptop to the cart, linked to its
+Decision Receipt and with the price at that moment, so checkout can show any change since.
+
+- A BUY verdict goes straight to the cart. Any other verdict stops with
+  `awaiting: confirm_despite_verdict`; the laptop is added only when the customer sends
+  `confirm_despite_verdict: true`. NIRNAY never pushes a laptop it did not recommend.
+- Adding is idempotent, so running the journey again never adds a duplicate.
+- Out-of-stock laptops are left out by research and refused by the cart.
+- A purchase always rests on a fresh verdict: the journey decides again before adding.

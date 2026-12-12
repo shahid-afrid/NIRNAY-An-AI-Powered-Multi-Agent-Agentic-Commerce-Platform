@@ -38,6 +38,7 @@ class JourneyState(TypedDict, total=False):
     receipt_id: str | None
     next_actions: list[str]
     # Shopping, checkout, ownership
+    confirmed_despite_verdict: bool
     cart: dict
     checkout: dict
     approved: bool

@@ -10,6 +10,7 @@ from app.llm.client import GeminiClient
 from app.models import User
 from app.schemas.decision import DecideRequest
 from app.services.assistant_service import AssistantService
+from app.services.cart_service import CartService
 from app.workflow.state import JourneyState
 
 MAX_DECISION_CANDIDATES = 4
@@ -25,6 +26,7 @@ NEXT_ACTIONS = {
 class AgentNodes:
     def __init__(self, db: Session, user: User, llm: GeminiClient | None):
         self.service = AssistantService(db)
+        self.carts = CartService(db)
         self.user = user
         self.llm = llm
 
@@ -90,3 +92,20 @@ class AgentNodes:
             "next_actions": NEXT_ACTIONS[verdict.verdict],
             "_detail": f"{verdict.verdict} for {verdict.selected_sku} ({verdict.score}/100)",
         }
+
+    def shopping(self, state: JourneyState) -> dict:
+        decision = state.get("decision") or {}
+        verdict = decision.get("verdict", {})
+        if verdict.get("verdict") != "BUY" and not state.get("confirmed_despite_verdict"):
+            # NIRNAY never pushes a laptop it did not recommend. The customer can still choose it.
+            return {
+                "awaiting": "confirm_despite_verdict",
+                "_detail": f"Verdict is {verdict.get('verdict', 'missing')}; waiting for the customer",
+            }
+        receipt_id = state.get("receipt_id")
+        cart = self.carts.add(
+            self.user,
+            uuid.UUID(verdict["selected_variant_id"]),
+            uuid.UUID(receipt_id) if receipt_id else None,
+        )
+        return {"cart": cart.model_dump(mode="json"), "_detail": f"{verdict['selected_sku']} in cart"}
