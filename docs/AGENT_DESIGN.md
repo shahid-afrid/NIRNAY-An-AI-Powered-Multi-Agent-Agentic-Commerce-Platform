@@ -74,3 +74,20 @@ reasons and confidence, and an explanation.
 - An explanation is replaced by a plain template built from the same facts when Gemini is not
   configured or fails, when it names a number that is not in the facts, or when its headline
   names a different verdict. `explanation_source` says which one the customer sees.
+
+## Workflow (commit 27, `app/workflow/`)
+
+LangGraph coordinates the agents. They share one `JourneyState` (`state.py`); each agent returns
+only the keys it changes, and `steps` collects an append-only record of every agent run.
+
+- **Routing** (`routing.py`): after every step the router picks the first stage, in journey
+  order, that still has work to do and that the customer's goal needs. `decide` stops after the
+  Decision Agent, `buy` after checkout, and `track` runs only the Ownership Agent. A returning
+  customer does not repeat finished stages.
+- **Stopping for the customer**: an agent that needs an answer, a choice or an approval sets
+  `awaiting` and the run ends there. Nothing is guessed on the customer's behalf.
+- **Failures** (`graph.py`): every node is wrapped. An application error becomes `error`
+  (agent, code, message) and stops the run; an unexpected exception is logged and reported with a
+  generic message, so internals never reach the customer.
+- LangGraph brings in `langchain-core`; NIRNAY keeps its own Gemini client and prompt registry
+  instead of adding a second model wrapper.

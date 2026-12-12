@@ -32,8 +32,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 23 | Decision | feat: implement product comparison engine | Done | 2026-12-12 05:37 | 76248c0 |
 | 24 | Decision | feat: implement decision scoring engine | Done | 2026-12-12 06:12 | 7a66f3a |
 | 25 | Decision | feat: build decision agent | Done | 2026-12-12 06:47 | 65070e6 |
-| 26 | Decision | feat: generate and store decision receipts | Done | see git log | see git log |
-| 27 | LangGraph | feat: add LangGraph foundation and shared state | Pending |  |  |
+| 26 | Decision | feat: generate and store decision receipts | Done | 2026-12-12 07:22 | d1cef12 |
+| 27 | LangGraph | feat: add LangGraph foundation and shared state | Done | see git log | see git log |
 | 28 | LangGraph | feat: connect intent and research workflow | Pending |  |  |
 | 29 | LangGraph | feat: add decision workflow routing | Pending |  |  |
 | 30 | LangGraph | feat: integrate shopping workflow | Pending |  |  |
@@ -86,3 +86,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 24: deterministic scoring engine (5 weighted components, limitations, missing evidence), scores in compare results. Checks: pytest (107 passed) incl. reproducibility, missing-data-scores-zero, over-budget value, student vs gamer ranking.
 - Commit 25: Decision Agent with rule-based verdicts (BUY/WAIT/ALTERNATIVE/AVOID), confidence, grounded explanations with template fallback, decide endpoint. Checks: pytest (117 passed) incl. each verdict, outdated price gives WAIT, contradicting or invented explanations replaced.
 - Commit 26: Decision Receipts saved with each verdict (snapshot incl. evidence sources), receipts list and detail pages, changes-since on revisit, print view, plain spec names. Checks: pytest (120 passed), Vitest (15 passed), lint and build clean; receipt page checked in Chrome at 1440px and 390px with a real receipt from the seed catalogue.
+- Commit 27: LangGraph foundation: JourneyState, goal-based routing (decide / buy / track), step recording, error handling. Checks: pytest (128 passed) incl. only-needed agents run, no repeated stages, stop for approval, errors not leaked.
