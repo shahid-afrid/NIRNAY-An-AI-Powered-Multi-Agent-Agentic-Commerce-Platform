@@ -48,7 +48,7 @@ class CartService:
                 )
         return self.view(user)
 
-    def _item(self, user: User, item_id: uuid.UUID) -> CartItem:
+    def item(self, user: User, item_id: uuid.UUID) -> CartItem:
         item = self.db.get(CartItem, item_id)
         if item is None or item.cart.user_id != user.id:
             raise NotFoundError("That item is not in your cart.")
@@ -57,13 +57,13 @@ class CartService:
     def set_quantity(self, user: User, item_id: uuid.UUID, quantity: int) -> CartView:
         if not 1 <= quantity <= MAX_QUANTITY:
             raise AppError(f"Choose a quantity from 1 to {MAX_QUANTITY}.", code="invalid_quantity")
-        item = self._item(user, item_id)
+        item = self.item(user, item_id)
         with transaction(self.db):
             item.quantity = quantity
         return self.view(user)
 
     def remove(self, user: User, item_id: uuid.UUID) -> CartView:
-        item = self._item(user, item_id)
+        item = self.item(user, item_id)
         with transaction(self.db):
             self.db.delete(item)
         self.db.expire_all()

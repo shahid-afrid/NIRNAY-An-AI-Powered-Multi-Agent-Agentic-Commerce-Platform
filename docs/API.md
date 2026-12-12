@@ -224,3 +224,15 @@ requirement) still count; check `error`. Without Gemini, a free-text message giv
 Requires a bearer token. The saved agent steps for the customer's own session, newest first:
 `run_id`, `agent`, `status`, `started_at`, `duration_ms`, `detail`, `error_code`. Another
 customer's session gives `404`.
+
+## Cart
+
+All cart endpoints need a bearer token and act only on the customer's own cart.
+
+| Method and path | What it does |
+| --- | --- |
+| `GET /api/v1/cart` | Items with today's price beside the price when added, `known_total`, and how many prices are unknown |
+| `POST /api/v1/cart/items` | `{"variant_id", "receipt_id"?}`; adding a laptop already in the cart changes nothing. `404` unknown laptop, `409 out_of_stock` |
+| `PATCH /api/v1/cart/items/{id}` | `{"quantity": 1-3}` |
+| `DELETE /api/v1/cart/items/{id}` | Removes the item |
+| `GET /api/v1/cart/items/{id}/price` | Observed shop offers and the deal check (see `docs/AGENT_DESIGN.md`) |
