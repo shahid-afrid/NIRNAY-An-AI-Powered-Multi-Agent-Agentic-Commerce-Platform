@@ -50,8 +50,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 41 | Ownership | feat: build ownership agent | Done | 2026-12-12 16:38 | c4c1c55 |
 | 42 | Ownership | feat: add order history | Done | 2026-12-12 17:13 | e94f35a |
 | 43 | Ownership | feat: build ownership dashboard | Done | 2026-12-12 17:48 | 6495edb |
-| 44 | Delivery | feat: complete frontend integration | Done | see git log | see git log |
-| 45 | Delivery | test: validate backend and API behaviour | Pending |  |  |
+| 44 | Delivery | feat: complete frontend integration | Done | 2026-12-12 18:23 | d408982 |
+| 45 | Delivery | test: validate backend and API behaviour | Done | see git log | see git log |
 | 46 | Delivery | test: verify frontend and end-to-end journeys | Pending |  |  |
 | 47 | Delivery | docs: security review and deployment preparation | Pending |  |  |
 | 48 | Delivery | chore: final integration and release | Pending |  |  |
@@ -104,3 +104,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 42: order history API (own orders and declined attempts, newest first; order detail with prices paid and sandbox payment), Orders page and order page (status, warranty and return cards from sources with unknowns shown as unknown, timeline, ask-about-this-order with suggested questions), Orders nav link, phone header keeps Log out on the brand row so nothing overflows at 360px, docs. Checks: pytest (191 passed) incl. orders are private and 401 without sign-in; Vitest (30 passed) incl. declined attempts labelled apart, no questions offered for a declined attempt.
 - Commit 43: ownership dashboard (GET /ownership: laptops from confirmed orders with their cover, warranty and return dates coming up soonest first with a "soon" flag, and gaps no source answers to check on the invoice), "What you own" section on the dashboard with sandbox note, Orders link in the dashboard ledger, docs. Checks: pytest (195 passed) incl. dates sorted soonest first, ended periods drop out, declined attempts add nothing; Vitest (31 passed).
 - Commit 44: the assistant page runs the whole journey: start from free text or from a form without AI (POST /assistant/sessions; offered automatically when Gemini is unavailable), find laptops with what was left out and why, pick up to 4, a rule-based verdict with its score, confidence and source of the wording, a link to the decision receipt and add to cart with that receipt; readable spec names; clearer wording for unknown checks; docs. Checks: pytest (198 passed) incl. a form-started session researches without AI; Vitest (32 passed); a real browser run against the dev database (form, 3 laptops found, WAIT 69/100, receipt and cart buttons).
+- Commit 45: access control tests over the whole API (every customer route in the OpenAPI schema needs a token, catalogue changes need the admin key, forged tokens refused, another customer's session, cart item, approval, order and ownership record are all 404, malformed input gets the usual error shape), docs/TESTING.md. Checks: pytest (232 passed).
