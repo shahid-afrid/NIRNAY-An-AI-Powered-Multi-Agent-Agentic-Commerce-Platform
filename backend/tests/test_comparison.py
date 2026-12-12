@@ -86,7 +86,10 @@ def test_compare_endpoint_saves_and_checks_input(client, db):
     body = client.post(url, headers=headers, json={"variant_ids": [str(a.id), str(b.id)]}).json()
     ram = {r["sku"]: next(c["status"] for c in r["checks"] if c["key"] == "ram") for r in body["candidates"]}
     assert ram == {"SKU-A": "met", "SKU-B": "not_met"}
-    assert db.query(ProductComparison).count() == 1
+    assert [s["sku"] for s in body["scores"]] == ["SKU-A", "SKU-B"]
+    assert "Source for listed price" in body["scores"][0]["missing_evidence"]
+    stored = db.query(ProductComparison).one()
+    assert stored.result["scores"][0]["sku"] == "SKU-A"
 
     assert client.post(url, headers=headers, json={"variant_ids": [str(a.id)]}).status_code == 422
     assert client.post(url, headers=headers, json={"variant_ids": [str(a.id), str(a.id)]}).status_code == 400

@@ -30,10 +30,27 @@ Advantages and disadvantages relative to the other compared variants (price, mem
 battery, weight, refresh rate, dedicated GPU, non-upgradeable memory) use only known values.
 Comparisons are saved in `product_comparisons`.
 
-## Planned score components
+## Score (commit 24, `app/decision/scoring.py`)
 
-Requirement fit, performance suitability, value for money, reliability evidence, battery and
-portability, and known limitations.
+Each component is a fraction from 0 to 1 times its weight, out of 100 in total. Any part of a
+component with no data scores 0 and is listed under `missing_evidence`, so unknowns never help.
+
+| Component | Base weight | How it is measured |
+| --- | --- | --- |
+| Requirement fit | 40 | Average of the comparison checks: met 1, partly 0.5, not met or unknown 0 |
+| Performance for your use | 20 | Memory against the target, processor cores against 4 (8 for heavy work), dedicated graphics when needed, 120 Hz for gaming |
+| Value for money | 15 | Requirement fit times 1 within budget, 0.5 up to 10% over, 0 beyond; needs a known price and budget |
+| Evidence quality | 15 | Per key spec: verified 1, partially verified 0.75, unverified or outdated 0.25, conflicting or missing 0 |
+| Battery and portability | 10 | Battery against 60 Wh; weight from 1.4 kg (full) down to 2.5 kg (none) |
+
+Weights shift with the customer (always summing to 100):
+
+- Portability or battery very important: battery and portability +10, performance −5, fit −5.
+- Gaming, video editing, design, ML or local training: performance +5, battery and portability −5.
+- Budget not flexible: value +5, fit −5.
+
+Limitations are deducted after the components: out of stock −10, memory that cannot be upgraded
+for heavy work −5, and −3 per conflicting claim (at most −9). The total never goes below 0.
 
 ## Evidence rules (implemented in commit 16, `app/services/evidence_service.py`)
 

@@ -171,5 +171,7 @@ summary passed the grounding check; otherwise it is `null` and `summary_status` 
 Requires a bearer token. Request: `{"variant_ids": ["...", "..."]}` (2 to 4 different exact
 variants). Returns the requirement targets with their reasons and, per variant, each check
 (`met`, `partly`, `not_met`, `unknown`) with the value that decided it, plus advantages and
-disadvantages. The result is saved. Errors: `400 duplicate_variants`, `404` unknown variant,
+disadvantages. `scores` ranks the variants, highest first, with each score component's points,
+reasons and missing evidence, and any deducted limitations (see `docs/DECISION_ENGINE.md`).
+The result is saved. Errors: `400 duplicate_variants`, `404` unknown variant,
 `422` wrong number of variants.

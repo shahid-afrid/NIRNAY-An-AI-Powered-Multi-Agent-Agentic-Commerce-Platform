@@ -29,8 +29,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 20 | AI | feat: build requirement collection interface | Done | 2026-12-12 03:52 | a1b6797 |
 | 21 | Decision | feat: implement product research service | Done | 2026-12-12 04:27 | 57078b0 |
 | 22 | Decision | feat: build research agent | Done | 2026-12-12 05:02 | 3d3bd96 |
-| 23 | Decision | feat: implement product comparison engine | Done | see git log | see git log |
-| 24 | Decision | feat: implement decision scoring engine | Pending |  |  |
+| 23 | Decision | feat: implement product comparison engine | Done | 2026-12-12 05:37 | 76248c0 |
+| 24 | Decision | feat: implement decision scoring engine | Done | see git log | see git log |
 | 25 | Decision | feat: build decision agent | Pending |  |  |
 | 26 | Decision | feat: generate and store decision receipts | Pending |  |  |
 | 27 | LangGraph | feat: add LangGraph foundation and shared state | Pending |  |  |
@@ -83,3 +83,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 21: catalogue research service with price fit, exclusions and evidence per candidate; research spec. Checks: pytest (88 passed) incl. budget stretch, exclusion, missing-data and evidence tests.
 - Commit 22: Research Agent with optional grounded summary, research endpoint. Checks: pytest (93 passed) incl. rejected ungrounded summary, AI failure and no-Gemini paths; scripted model, no live Gemini call.
 - Commit 23: deterministic comparison engine, requirement targets, saved comparisons, compare endpoint. Checks: pytest (99 passed) incl. customer-dependent targets, unknown-never-met, stretch budget and API validation.
+- Commit 24: deterministic scoring engine (5 weighted components, limitations, missing evidence), scores in compare results. Checks: pytest (107 passed) incl. reproducibility, missing-data-scores-zero, over-budget value, student vs gamer ranking.

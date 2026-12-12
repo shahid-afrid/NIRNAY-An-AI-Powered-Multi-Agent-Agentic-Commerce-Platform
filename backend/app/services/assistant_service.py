@@ -8,13 +8,15 @@ from app.agents.research_agent import ResearchAgent
 from app.agents.schemas import IntentExtraction
 from app.core.errors import AppError, NotFoundError
 from app.db.transaction import transaction
+from app.decision.comparison import compare
+from app.decision.scoring import ScoredComparison, score_comparison
 from app.llm.client import GeminiClient
-from app.decision.comparison import ComparisonResult, compare
 from app.models import CustomerRequirement, ProductComparison, ShoppingSession, User
 from app.repositories.product_repository import VariantRepository
 from app.services.catalogue_service import to_variant_with_product
 from app.schemas.assistant import RequirementsResponse
 from app.schemas.research import ResearchResponse
+from app.services.evidence_service import EvidenceService
 from app.services.research_service import ResearchService
 
 
@@ -122,7 +124,7 @@ class AssistantService:
             warnings=outcome.warnings,
         )
 
-    def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ComparisonResult:
+    def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ScoredComparison:
         session = self.get_session(user, session_id)
         requirements = self.to_response(session).requirements
         if len(set(variant_ids)) != len(variant_ids):
@@ -134,7 +136,11 @@ class AssistantService:
             if variant is None:
                 raise NotFoundError("One of the chosen laptop configurations does not exist.")
             variants.append(to_variant_with_product(variant))
-        result = compare(requirements, variants)
+        ledgers = EvidenceService(self.db)
+        statuses = {
+            str(v.id): {c.claim: c.status for c in ledgers.ledger(v.id).claims} for v in variants
+        }
+        result = score_comparison(requirements, variants, compare(requirements, variants), statuses)
         with transaction(self.db):
             self.db.add(
                 ProductComparison(
