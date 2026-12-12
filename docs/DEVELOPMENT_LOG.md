@@ -43,8 +43,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 34 | Cart | feat: add cart APIs | Done | 2026-12-12 12:33 | 6a2f4b5 |
 | 35 | Cart | feat: build cart frontend | Done | 2026-12-12 13:08 | 800da48 |
 | 36 | Cart | feat: add transactional inventory validation | Done | 2026-12-12 13:43 | a72aebd |
-| 37 | Checkout | feat: add checkout summary with revalidation | Done | see git log | see git log |
-| 38 | Checkout | feat: require explicit customer approval | Pending |  |  |
+| 37 | Checkout | feat: add checkout summary with revalidation | Done | 2026-12-12 14:18 | a5aad17 |
+| 38 | Checkout | feat: require explicit customer approval | Done | see git log | see git log |
 | 39 | Checkout | feat: implement sandbox checkout | Pending |  |  |
 | 40 | Checkout | feat: add idempotent order management | Pending |  |  |
 | 41 | Ownership | feat: build ownership agent | Pending |  |  |
@@ -97,3 +97,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 35: cart page (price change since added, deal check, quantity, remove, unchecked-price warning), nav link, phone header on two rows. Checks: Vitest (19 passed), lint and build clean, cart checked in Chrome at 1440px and 390px.
 - Commit 36: sandbox store stock with SELECT ... FOR UPDATE row locking, cart and checkout stock checks, seeded sandbox stock, admin stock endpoint, migration. Checks: pytest (161 passed) incl. a two-session race where only one buyer gets the last unit; migration upgrade, downgrade and alembic check.
 - Commit 37: checkout summary endpoint (revalidation, acknowledgement flag, fingerprint) and order review page. Checks: pytest (163 passed), Vitest (21 passed), lint and build clean, review page checked in Chrome at 1440px and 390px.
+- Commit 38: checkout approvals (explicit yes, fingerprint match, acknowledgement of price changes, 15-minute expiry) and the approval step in the UI, migration. Checks: pytest (167 passed), Vitest (23 passed), lint clean, approval panel checked in Chrome.

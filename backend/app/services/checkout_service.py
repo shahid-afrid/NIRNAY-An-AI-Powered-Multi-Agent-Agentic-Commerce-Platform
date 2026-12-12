@@ -3,14 +3,19 @@ sees today's price and stock, not what was true when they added the laptop."""
 
 import hashlib
 import json
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
-from app.models import ProductVariant, User
-from app.schemas.checkout import CheckoutLine, CheckoutSummary
+from app.core.errors import AppError, ConflictError
+from app.db.transaction import transaction
+from app.models import CheckoutApproval, ProductVariant, User
+from app.schemas.checkout import ApprovalRead, ApprovalRequest, CheckoutLine, CheckoutSummary
 from app.services.cart_service import CartService
 from app.services.inventory_service import stock_problem
+
+APPROVAL_VALID_FOR = timedelta(minutes=15)
 
 
 def _rupees(amount: Decimal) -> str:
@@ -65,3 +70,25 @@ class CheckoutService:
             requires_acknowledgement=any(line.price_change for line in lines),
             fingerprint=fingerprint(lines, total),
         )
+
+    def approve(self, user: User, request: ApprovalRequest) -> ApprovalRead:
+        summary = self.prepare(user)
+        if summary.blockers:
+            raise ConflictError(" ".join(summary.blockers), code="checkout_blocked")
+        if request.fingerprint != summary.fingerprint:
+            raise ConflictError(
+                "Prices or items changed since you reviewed this order. Review it again before approving.",
+                code="summary_changed",
+            )
+        if summary.requires_acknowledgement and not request.acknowledge_price_changes:
+            raise AppError("Confirm that you have seen the price changes first.", code="acknowledgement_required")
+        approval = CheckoutApproval(
+            user_id=user.id,
+            fingerprint=summary.fingerprint,
+            total_amount=summary.total,
+            acknowledged_changes=request.acknowledge_price_changes,
+            expires_at=datetime.now(UTC) + APPROVAL_VALID_FOR,
+        )
+        with transaction(self.db):
+            self.db.add(approval)
+        return ApprovalRead(approval_id=approval.id, total=approval.total_amount, expires_at=approval.expires_at)

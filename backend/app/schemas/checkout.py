@@ -1,7 +1,9 @@
 import uuid
+from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 SANDBOX_NOTICE = "This is a sandbox checkout. No real order is placed with any shop and no money moves."
 
@@ -30,3 +32,17 @@ class CheckoutSummary(BaseModel):
     fingerprint: str
     is_sandbox: bool = True
     sandbox_notice: str = SANDBOX_NOTICE
+
+
+class ApprovalRequest(BaseModel):
+    # Must match the summary the customer saw; any change since means they review again.
+    fingerprint: str = Field(min_length=8, max_length=64)
+    acknowledge_price_changes: bool = False
+    approve: Literal[True]  # an explicit yes, never a default
+
+
+class ApprovalRead(BaseModel):
+    approval_id: uuid.UUID
+    total: Decimal
+    expires_at: datetime
+    is_sandbox: bool = True

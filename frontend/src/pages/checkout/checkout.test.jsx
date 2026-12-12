@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import CheckoutPage from './CheckoutPage.jsx'
@@ -61,5 +61,48 @@ describe('checkout review', () => {
     renderPage()
     expect(await screen.findByText(/cannot go ahead yet/)).toBeInTheDocument()
     expect(screen.getByText(/sold out in the sandbox store/)).toBeInTheDocument()
+  })
+
+  it('needs the price changes acknowledged, then approves without paying', async () => {
+    const calls = []
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url, options = {}) => {
+      calls.push([options.method ?? 'GET', url.split('/api/v1')[1], options.body ? JSON.parse(options.body) : null])
+      const body = url.endsWith('/approve')
+        ? { approval_id: 'a1', total: '67490.00', expires_at: '2026-12-11T19:15:00Z', is_sandbox: true }
+        : SUMMARY
+      return Promise.resolve({
+        ok: true,
+        status: url.endsWith('/approve') ? 201 : 200,
+        json: () => Promise.resolve(body),
+      })
+    })
+    renderPage()
+    const button = await screen.findByRole('button', { name: 'Approve sandbox order of ₹67,490' })
+    expect(button).toBeDisabled()
+    fireEvent.click(screen.getByLabelText(/I have seen the price changes/))
+    fireEvent.click(button)
+    expect(await screen.findByRole('status')).toHaveTextContent('Nothing has been paid')
+    expect(calls).toContainEqual([
+      'POST',
+      '/checkout/approve',
+      { fingerprint: 'abc', approve: true, acknowledge_price_changes: true },
+    ])
+  })
+
+  it('reloads the summary when it changed since it was reviewed', async () => {
+    let summaries = 0
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
+      if (url.endsWith('/approve')) {
+        const error = { code: 'summary_changed', message: 'Prices or items changed since you reviewed this order.' }
+        return Promise.resolve({ ok: false, status: 409, json: () => Promise.resolve({ error }) })
+      }
+      summaries += 1
+      const body = { ...SUMMARY, requires_acknowledgement: false, fingerprint: `f${summaries}` }
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) })
+    })
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: /Approve sandbox order/ }))
+    expect(await screen.findByText(/changed since you reviewed/)).toBeInTheDocument()
+    expect(summaries).toBe(2)
   })
 })

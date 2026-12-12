@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alert from '../../components/ui/Alert.jsx'
-import { getCheckoutSummary } from '../../services/checkoutService.js'
+import { approveCheckout, getCheckoutSummary } from '../../services/checkoutService.js'
 import { rupees } from '../receipts/format.js'
 import './CheckoutPage.css'
 
@@ -18,9 +18,65 @@ function Change({ line }) {
   )
 }
 
+function time(iso) {
+  return new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
+}
+
+function Approval({ summary, onApproved, onChanged }) {
+  const [acknowledged, setAcknowledged] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const needsAck = summary.requires_acknowledgement
+
+  async function approve() {
+    setBusy(true)
+    setError('')
+    try {
+      onApproved(await approveCheckout(summary.fingerprint, acknowledged))
+    } catch (err) {
+      setError(err.message)
+      if (err.details?.code === 'summary_changed') onChanged()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="checkout__approve" aria-labelledby="approve-title">
+      <h2 id="approve-title">Approve this order</h2>
+      <p>
+        Nothing happens until you approve. Your approval covers exactly the order above, for 15 minutes, and does not
+        take a payment.
+      </p>
+      {needsAck && (
+        <label className="checkout__ack">
+          <input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} />I
+          have seen the price changes since I added these laptops.
+        </label>
+      )}
+      {error && <Alert>{error}</Alert>}
+      <button
+        type="button"
+        className="btn btn--primary"
+        disabled={busy || (needsAck && !acknowledged)}
+        onClick={approve}
+      >
+        {busy ? 'Approving…' : `Approve sandbox order of ${rupees(summary.total)}`}
+      </button>
+    </section>
+  )
+}
+
 export default function CheckoutPage() {
   const [summary, setSummary] = useState(null)
   const [error, setError] = useState('')
+  const [approval, setApproval] = useState(null)
+
+  function reload() {
+    getCheckoutSummary()
+      .then(setSummary)
+      .catch((err) => setError(err.message))
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -127,6 +183,15 @@ export default function CheckoutPage() {
             ))}
           </ul>
         </section>
+      )}
+
+      {approval && (
+        <p className="checkout__approved" role="status">
+          Approved: {rupees(approval.total)}, valid until {time(approval.expires_at)}. Nothing has been paid.
+        </p>
+      )}
+      {!approval && summary.lines.length > 0 && summary.blockers.length === 0 && (
+        <Approval summary={summary} onApproved={setApproval} onChanged={reload} />
       )}
 
       <p className="checkout__back">

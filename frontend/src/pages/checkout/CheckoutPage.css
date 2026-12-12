@@ -91,6 +91,47 @@
   margin-top: var(--space-6);
 }
 
+.checkout__approve {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.checkout__approve h2 {
+  font-size: 18px;
+  margin-bottom: var(--space-2);
+}
+
+.checkout__approve p {
+  color: var(--color-muted);
+  margin-bottom: var(--space-4);
+}
+
+.checkout__ack {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.checkout__ack input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.checkout__approved {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-buy);
+  border-radius: var(--radius);
+  color: var(--color-buy);
+  background: var(--color-surface);
+}
+
 /* On phones each line becomes a small card so nothing hides off-screen. */
 @media (max-width: 640px) {
   .checkout__table thead {

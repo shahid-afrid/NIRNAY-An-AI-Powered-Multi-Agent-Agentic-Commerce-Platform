@@ -1,8 +1,10 @@
 import uuid
+from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (
     CheckConstraint,
+    DateTime,
     ForeignKey,
     Integer,
     Numeric,
@@ -78,3 +80,18 @@ class OrderItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     quantity: Mapped[int] = mapped_column(Integer)
 
     order: Mapped[Order] = relationship(back_populates="items")
+
+
+class CheckoutApproval(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """The customer's explicit approval of one exact checkout summary. Nothing is ordered or paid
+    without one, it expires, and it can be used once."""
+
+    __tablename__ = "checkout_approvals"
+    __table_args__ = (CheckConstraint("total_amount >= 0", name="total_non_negative"),)
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    total_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    acknowledged_changes: Mapped[bool] = mapped_column(default=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

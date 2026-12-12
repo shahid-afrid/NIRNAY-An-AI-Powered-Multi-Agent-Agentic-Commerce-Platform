@@ -252,3 +252,13 @@ price, not enough sandbox stock, out of stock at shops, empty cart), `notices`,
 `requires_acknowledgement` (true when any price changed since it was added), a `fingerprint`
 that changes whenever a line, quantity or price changes, and the sandbox label. Reading the
 summary never places an order or starts a payment.
+
+### `POST /api/v1/checkout/approve`
+
+Requires a bearer token. Request: `{"fingerprint": "...", "approve": true,
+"acknowledge_price_changes": false}`. `approve` must be literally `true`. The fingerprint must
+match the summary as it is now, or the customer is asked to review again (`409
+summary_changed`); price changes since adding must be acknowledged (`400
+acknowledgement_required`); a summary with blockers cannot be approved (`409
+checkout_blocked`). Returns `approval_id`, `total` and `expires_at` (15 minutes). An approval
+can be used once and does not place an order or take a payment by itself.
