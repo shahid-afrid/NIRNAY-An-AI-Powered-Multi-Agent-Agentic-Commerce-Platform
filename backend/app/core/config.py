@@ -7,6 +7,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 DEV_JWT_SECRET = "dev-only-insecure-secret-change-me"
+# Secrets that ship in this repository. Any of them in production means nobody set a real one.
+KNOWN_PLACEHOLDER_SECRETS = {DEV_JWT_SECRET, "replace-with-a-long-random-secret-at-least-32-chars"}
 
 
 class Settings(BaseSettings):
@@ -50,8 +52,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def no_default_secret_in_production(self):
-        if self.app_env == "production" and self.jwt_secret_key == DEV_JWT_SECRET:
-            raise ValueError("Set JWT_SECRET_KEY before running in production")
+        if self.app_env == "production" and self.jwt_secret_key in KNOWN_PLACEHOLDER_SECRETS:
+            raise ValueError("Set JWT_SECRET_KEY to your own random value before running in production")
         return self
 
 

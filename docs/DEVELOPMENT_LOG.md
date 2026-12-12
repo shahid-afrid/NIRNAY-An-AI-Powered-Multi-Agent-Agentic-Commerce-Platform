@@ -52,8 +52,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 43 | Ownership | feat: build ownership dashboard | Done | 2026-12-12 17:48 | 6495edb |
 | 44 | Delivery | feat: complete frontend integration | Done | 2026-12-12 18:23 | d408982 |
 | 45 | Delivery | test: validate backend and API behaviour | Done | 2026-12-12 18:58 | 81ea365 |
-| 46 | Delivery | test: verify frontend and end-to-end journeys | Done | see git log | see git log |
-| 47 | Delivery | docs: security review and deployment preparation | Pending |  |  |
+| 46 | Delivery | test: verify frontend and end-to-end journeys | Done | 2026-12-12 19:33 | ce9236f |
+| 47 | Delivery | docs: security review and deployment preparation | Done | see git log | see git log |
 | 48 | Delivery | chore: final integration and release | Pending |  |  |
 
 ## Notes
@@ -106,3 +106,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 44: the assistant page runs the whole journey: start from free text or from a form without AI (POST /assistant/sessions; offered automatically when Gemini is unavailable), find laptops with what was left out and why, pick up to 4, a rule-based verdict with its score, confidence and source of the wording, a link to the decision receipt and add to cart with that receipt; readable spec names; clearer wording for unknown checks; docs. Checks: pytest (198 passed) incl. a form-started session researches without AI; Vitest (32 passed); a real browser run against the dev database (form, 3 laptops found, WAIT 69/100, receipt and cart buttons).
 - Commit 45: access control tests over the whole API (every customer route in the OpenAPI schema needs a token, catalogue changes need the admin key, forged tokens refused, another customer's session, cart item, approval, order and ownership record are all 404, malformed input gets the usual error shape), docs/TESTING.md. Checks: pytest (232 passed).
 - Commit 46: Playwright end-to-end journey at desktop and phone sizes (sign up, form requirements, find laptops, verdict, cart, approve and pay in the sandbox, order page, ownership dashboard) against the real backend on a freshly seeded database; e2e guide; fix found by it: CORS now allows the Idempotency-Key header (and exposes Idempotent-Replayed), with a preflight test. Checks: Playwright (2 passed: desktop, phone); pytest (233 passed); Vitest (32 passed).
+- Commit 47: security hardening (production refuses sample JWT secrets; nosniff, DENY framing, no-referrer, no-store and a strict CSP on API responses), Dockerfiles for the API (non-root, migrations on start, health check) and the web app (nginx serving the build, /api proxy, sign-in rate limit, CSP), compose profile for the whole app, SECURITY.md and docs/DEPLOYMENT.md, removed an unused CHECKOUT_MODE setting from the env example. Checks: pytest (239 passed) incl. headers and the secret check; Vitest (32 passed); Playwright journey (2 passed) with the hardened API; docker compose config validated and nginx config parsed. Images not built here: no Docker daemon in this environment.

@@ -1,4 +1,6 @@
-# Local PostgreSQL for development. Optional: a locally installed PostgreSQL works too.
+# Development: `docker compose up -d db` starts PostgreSQL only (a local PostgreSQL works too).
+# Whole app: copy backend/.env.example to backend/.env, set JWT_SECRET_KEY, then
+#   docker compose --profile app up --build      ->  http://localhost:8080
 services:
   db:
     image: postgres:16
@@ -11,6 +13,35 @@ services:
     volumes:
       - nirnay-pgdata:/var/lib/postgresql/data
       - ./backend/scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nirnay -d nirnay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: ["app"]
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: true
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://nirnay:nirnay@db:5432/nirnay
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  web:
+    profiles: ["app"]
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
 
 volumes:
   nirnay-pgdata:
