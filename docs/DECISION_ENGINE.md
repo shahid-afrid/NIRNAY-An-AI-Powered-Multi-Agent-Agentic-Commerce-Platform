@@ -10,6 +10,26 @@ Status: initial design (commit 01). Implemented in commits 23 to 26.
   student laptop by default.
 - Missing evidence is never treated as positive and is shown in the score breakdown.
 
+## Comparison engine (commit 23, `app/decision/`)
+
+Requirement targets come from what the customer said (`rules.py`), each with its reason:
+
+| Target | Rule |
+| --- | --- |
+| Budget | Price at or under budget is met; up to 10% over is partly met; unknown price is unknown |
+| Memory | Customer's minimum if given; 16 GB for gaming, video editing, local ML training, coding, ML or design; otherwise 8 GB |
+| Storage | 512 GB for coding and heavy work, otherwise 256 GB |
+| Dedicated graphics | Required when asked for, or for gaming or local model training |
+| Smooth display | 120 Hz or more for gaming |
+| Easy to carry | 1.5 kg or less when very important, 1.8 kg when somewhat important |
+| Battery | 55 Wh or more when very important, 45 Wh when somewhat important |
+| Operating system | Matches a stated Windows or macOS preference |
+
+Each variant gets met, partly, not met or **unknown** per target; unknown is never counted as met.
+Advantages and disadvantages relative to the other compared variants (price, memory, storage,
+battery, weight, refresh rate, dedicated GPU, non-upgradeable memory) use only known values.
+Comparisons are saved in `product_comparisons`.
+
 ## Planned score components
 
 Requirement fit, performance suitability, value for money, reliability evidence, battery and

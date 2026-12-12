@@ -165,3 +165,11 @@ Runs the Research Agent and returns the catalogue candidates with their evidence
 counts and notes. `summary` is a short written summary from Gemini when it is configured and the
 summary passed the grounding check; otherwise it is `null` and `summary_status` says why
 (`unavailable` or `rejected`). The candidates never depend on Gemini.
+
+### `POST /api/v1/assistant/sessions/{session_id}/compare`
+
+Requires a bearer token. Request: `{"variant_ids": ["...", "..."]}` (2 to 4 different exact
+variants). Returns the requirement targets with their reasons and, per variant, each check
+(`met`, `partly`, `not_met`, `unknown`) with the value that decided it, plus advantages and
+disadvantages. The result is saved. Errors: `400 duplicate_variants`, `404` unknown variant,
+`422` wrong number of variants.

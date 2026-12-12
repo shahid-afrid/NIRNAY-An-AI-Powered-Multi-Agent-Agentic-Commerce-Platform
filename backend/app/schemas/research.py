@@ -1,7 +1,8 @@
+import uuid
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.evidence import ClaimSummary
 from app.schemas.product import VariantWithProduct
@@ -33,3 +34,7 @@ class ResearchResponse(BaseModel):
     gaps: list[str]
     summary_status: str
     warnings: list[str]
+
+
+class CompareRequest(BaseModel):
+    variant_ids: list[uuid.UUID] = Field(min_length=2, max_length=4)

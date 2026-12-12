@@ -9,7 +9,10 @@ from app.agents.schemas import IntentExtraction
 from app.core.errors import AppError, NotFoundError
 from app.db.transaction import transaction
 from app.llm.client import GeminiClient
-from app.models import CustomerRequirement, ShoppingSession, User
+from app.decision.comparison import ComparisonResult, compare
+from app.models import CustomerRequirement, ProductComparison, ShoppingSession, User
+from app.repositories.product_repository import VariantRepository
+from app.services.catalogue_service import to_variant_with_product
 from app.schemas.assistant import RequirementsResponse
 from app.schemas.research import ResearchResponse
 from app.services.research_service import ResearchService
@@ -118,3 +121,26 @@ class AssistantService:
             summary_status=outcome.summary_status,
             warnings=outcome.warnings,
         )
+
+    def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ComparisonResult:
+        session = self.get_session(user, session_id)
+        requirements = self.to_response(session).requirements
+        if len(set(variant_ids)) != len(variant_ids):
+            raise AppError("Choose different laptops to compare.", code="duplicate_variants")
+        repo = VariantRepository(self.db)
+        variants = []
+        for variant_id in variant_ids:
+            variant = repo.get_with_product(variant_id)
+            if variant is None:
+                raise NotFoundError("One of the chosen laptop configurations does not exist.")
+            variants.append(to_variant_with_product(variant))
+        result = compare(requirements, variants)
+        with transaction(self.db):
+            self.db.add(
+                ProductComparison(
+                    session_id=session.id,
+                    variant_ids=[str(v) for v in variant_ids],
+                    result=result.model_dump(mode="json"),
+                )
+            )
+        return result

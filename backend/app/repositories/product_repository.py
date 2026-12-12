@@ -1,7 +1,7 @@
 import uuid
 
 from sqlalchemy import Select, func, or_, select
-from sqlalchemy.orm import Session, joinedload, selectinload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.models import Product, ProductVariant
 from app.repositories.base import Repository

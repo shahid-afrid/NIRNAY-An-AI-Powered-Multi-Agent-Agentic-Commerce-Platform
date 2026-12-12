@@ -6,7 +6,8 @@ from fastapi import APIRouter, Depends
 from app.api.deps import CurrentUser, DbSession
 from app.llm.client import GeminiClient, get_llm_client, get_optional_llm_client
 from app.schemas.assistant import AssistantMessage, RequirementsResponse, RequirementsUpdate
-from app.schemas.research import ResearchResponse
+from app.decision.comparison import ComparisonResult
+from app.schemas.research import CompareRequest, ResearchResponse
 from app.services.assistant_service import AssistantService
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
@@ -37,3 +38,9 @@ def correct_requirements(session_id: uuid.UUID, payload: RequirementsUpdate, use
 def research(session_id: uuid.UUID, user: CurrentUser, db: DbSession, llm: OptionalLLM):
     """Research Agent: catalogue candidates with evidence; a written summary when Gemini is available."""
     return AssistantService(db).research(user, session_id, llm)
+
+
+@router.post("/sessions/{session_id}/compare", response_model=ComparisonResult)
+def compare_variants(session_id: uuid.UUID, payload: CompareRequest, user: CurrentUser, db: DbSession):
+    """Deterministic comparison of 2 to 4 exact variants against this session's requirements."""
+    return AssistantService(db).compare(user, session_id, payload.variant_ids)

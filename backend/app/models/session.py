@@ -36,3 +36,15 @@ class CustomerRequirement(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     prompt_version: Mapped[str | None] = mapped_column(String(40))
 
     session: Mapped[ShoppingSession] = relationship(back_populates="requirements")
+
+
+class ProductComparison(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """A saved, deterministic comparison of exact variants against a session's requirements."""
+
+    __tablename__ = "product_comparisons"
+
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("shopping_sessions.id", ondelete="CASCADE"), index=True
+    )
+    variant_ids: Mapped[list] = mapped_column(JSONB)
+    result: Mapped[dict] = mapped_column(JSONB)
