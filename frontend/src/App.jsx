@@ -10,6 +10,8 @@ import RegisterPage from './pages/auth/RegisterPage.jsx'
 import DashboardPage from './pages/dashboard/DashboardPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import OrderPage from './pages/orders/OrderPage.jsx'
+import OrdersPage from './pages/orders/OrdersPage.jsx'
 import ReceiptPage from './pages/receipts/ReceiptPage.jsx'
 import ReceiptsPage from './pages/receipts/ReceiptsPage.jsx'
 
@@ -67,6 +69,22 @@ export default function App() {
               element={
                 <RequireAuth>
                   <ReceiptPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/orders"
+              element={
+                <RequireAuth>
+                  <OrdersPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/orders/:id"
+              element={
+                <RequireAuth>
+                  <OrderPage />
                 </RequireAuth>
               }
             />

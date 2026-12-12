@@ -18,7 +18,10 @@ function AccountNav() {
         <NavLink className="app-nav__link" to="/cart">
           Cart
         </NavLink>
-        <button type="button" className="btn btn--secondary" onClick={logout}>
+        <NavLink className="app-nav__link" to="/orders">
+          Orders
+        </NavLink>
+        <button type="button" className="btn btn--secondary app-nav__logout" onClick={logout}>
           Log out
         </button>
       </nav>

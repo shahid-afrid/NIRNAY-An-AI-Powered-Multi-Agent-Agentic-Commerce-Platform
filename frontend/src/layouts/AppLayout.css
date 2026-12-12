@@ -107,4 +107,17 @@
   .app-nav__link {
     padding: 0 var(--space-2);
   }
+
+  /* Log out moves up to the brand's row, so the four links fit on one row of a 360px phone. */
+  .app-header .app-header__inner {
+    position: relative;
+  }
+
+  .app-nav .app-nav__logout {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
+    min-height: 32px;
+    padding: 0 var(--space-3);
+  }
 }

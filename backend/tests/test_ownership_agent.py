@@ -94,7 +94,7 @@ def test_questions_are_answered_from_the_record_without_gemini(client, db):
     answer = client.post(f"/api/v1/ownership/orders/{order['id']}/questions", headers=headers,
                          json={"question": "When does my warranty end?"}).json()
     assert answer["answer_source"] == "template"
-    assert "12 months" in answer["answer"] and "sandbox order" in answer["answer"]
+    assert "12 months" in answer["answer"] and "Sandbox order: no shop received it" in answer["answer"]
 
     returns = client.post(f"/api/v1/ownership/orders/{order['id']}/questions", headers=headers,
                           json={"question": "Can I return it?"}).json()

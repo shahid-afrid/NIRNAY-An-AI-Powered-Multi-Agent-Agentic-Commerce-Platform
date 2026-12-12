@@ -284,6 +284,20 @@ different approval returns `409 idempotency_key_reused`. A declined attempt is r
 declined, so the next attempt needs a new key. The web app makes a new key for each attempt and
 keeps it only when the server never answered, so retrying after a dropped connection is safe.
 
+## Orders
+
+### `GET /api/v1/orders`
+
+Requires a bearer token. The customer's own sandbox orders and declined attempts, newest first:
+`[{"id", "status", "total_amount", "currency", "created_at", "is_sandbox", "item_count", "title"}]`.
+`status` is `confirmed` or `failed` (payment declined, nothing ordered). `title` is the first
+laptop's name, with "and N more" when the order holds several.
+
+### `GET /api/v1/orders/{order_id}`
+
+The order with each laptop's name and the unit price paid, as snapshotted at checkout, and its
+latest sandbox payment (`reference`, `status`, `failure_reason`). Another customer's order is `404`.
+
 ## Ownership
 
 ### `GET /api/v1/ownership/orders/{order_id}`

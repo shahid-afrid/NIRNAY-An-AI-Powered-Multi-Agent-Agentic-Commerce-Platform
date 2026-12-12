@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import ConflictError, NotFoundError
 from app.models import CheckoutApproval, Order, OrderItem, Payment, ProductVariant, User
-from app.schemas.order import OrderItemRead, OrderRead, PaymentRead, PlaceOrderRequest
+from app.schemas.order import OrderItemRead, OrderRead, OrderSummary, PaymentRead, PlaceOrderRequest
 from app.services.cart_service import CartService
 from app.services.checkout_service import CheckoutService
 from app.services.inventory_service import InventoryService
@@ -39,6 +39,19 @@ class OrderService:
             .order_by(Order.created_at.desc())
             .limit(limit)
         ))
+
+    def history(self, user: User, limit: int = 50) -> list[OrderSummary]:
+        """The customer's orders and declined attempts, newest first."""
+        summaries = []
+        for order in self.recent(user, limit):
+            names = [item.variant_name_snapshot for item in order.items]
+            title = names[0] if len(names) == 1 else f"{names[0]} and {len(names) - 1} more"
+            summaries.append(OrderSummary(
+                id=order.id, status=order.status, total_amount=order.total_amount, currency=order.currency,
+                created_at=order.created_at, is_sandbox=order.is_sandbox,
+                item_count=sum(item.quantity for item in order.items), title=title,
+            ))
+        return summaries
 
     def to_read(self, order: Order) -> OrderRead:
         payment = self.db.scalar(select(Payment).where(Payment.order_id == order.id).order_by(Payment.created_at.desc()))

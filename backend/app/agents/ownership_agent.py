@@ -31,6 +31,7 @@ SANDBOX_NOTE = (
     "This is a sandbox order: nothing was bought from a shop and no money moved, so no warranty or return "
     "window is really running. The dates show how NIRNAY would track a real purchase."
 )
+SANDBOX_REMINDER = "Sandbox order: no shop received it and no money moved."
 WHOLE_NUMBER = re.compile(r"^\s*(\d{1,3})\s*$")
 # Words a sandbox answer must not use about this order: nothing ships and nothing is refunded.
 REAL_WORLD_CLAIM = re.compile(r"\b(shipped|delivered|dispatched|out for delivery|refunded|will be refunded)\b", re.I)
@@ -130,7 +131,7 @@ def template_answer(record: OwnershipRead, question: str) -> str:
         parts.append(_status_sentence(record))
         parts += [f"{item.name}: {c.note}" for item in record.items for c in item.coverage]
     if record.is_sandbox:
-        parts.append(SANDBOX_NOTE)
+        parts.append(SANDBOX_REMINDER)
     return " ".join(parts)
 
 

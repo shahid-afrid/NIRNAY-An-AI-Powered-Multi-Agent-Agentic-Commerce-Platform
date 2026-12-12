@@ -43,3 +43,14 @@ class OrderRead(BaseModel):
     payment: PaymentRead | None
     is_sandbox: bool = True
     sandbox_notice: str = SANDBOX_NOTICE
+
+
+class OrderSummary(BaseModel):
+    id: uuid.UUID
+    status: str
+    total_amount: Decimal
+    currency: str
+    created_at: datetime
+    is_sandbox: bool
+    item_count: int
+    title: str
