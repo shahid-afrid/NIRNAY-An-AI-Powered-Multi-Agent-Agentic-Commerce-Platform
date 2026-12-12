@@ -1,0 +1,124 @@
+{
+  "about": "Curated starter catalogue. Every non-empty value has an evidence entry with its source. Unknown values are left empty on purpose. Prices are dated observations, not live prices.",
+  "sources": {
+    "apple_m4_specs": {"name": "Apple Support: MacBook Air (13-inch, M4, 2025) Tech Specs", "url": "https://support.apple.com/en-in/122209", "retrieved_at": "2026-12-11T04:14:00Z"},
+    "telecomtalk_m4_price": {"name": "TelecomTalk: MacBook Air M4 launched in India (published 2025-03-06)", "url": "https://telecomtalk.info/macbook-air-m4-launched-in-india-price/990995", "retrieved_at": "2026-12-11T17:50:00Z"},
+    "lenovo_psref_14imh9": {"name": "Lenovo PSREF: IdeaPad Slim 5 14IMH9 specifications", "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14IMH9/IdeaPad_Slim_5_14IMH9_Spec.pdf", "retrieved_at": "2026-12-10T04:41:00Z"},
+    "digit_victus_fa1317tx": {"name": "Digit: HP Victus 15-fa1317TX specifications (page last updated 2025-07-19)", "url": "https://www.digit.in/laptops/hp-victus-15-fa1317tx-gaming-laptop-13th-gen-core-i5-16gb-1tb-ssd-win11-home-rtx-4050.html", "retrieved_at": "2026-12-11T17:50:00Z"}
+  },
+  "products": [
+    {
+      "brand": "Apple", "family": "MacBook Air", "model": "13-inch (M4, 2025)",
+      "variants": [
+        {
+          "sku": "APPLE-MBA13-M4-8GPU-16-256", "variant_name": "M4 10-core CPU, 8-core GPU, 16GB, 256GB SSD",
+          "specs": {
+            "processor": ["Apple M4 (10-core CPU, 8-core GPU)", "apple_m4_specs", "verified"],
+            "cpu_cores": [10, "apple_m4_specs", "verified"],
+            "ram_gb": [16, "apple_m4_specs", "verified"],
+            "ram_upgradeable": [false, "apple_m4_specs", "partially_verified", "Unified memory is chosen at purchase; the page lists it as configurable only at order time."],
+            "storage_gb": [256, "apple_m4_specs", "verified"],
+            "storage_type": ["SSD", "apple_m4_specs", "verified"],
+            "gpu": ["Apple M4 integrated 8-core GPU", "apple_m4_specs", "verified"],
+            "display_size_in": [13.6, "apple_m4_specs", "verified"],
+            "display_resolution": ["2560x1664", "apple_m4_specs", "verified"],
+            "panel_type": ["IPS", "apple_m4_specs", "verified"],
+            "battery_wh": [53.8, "apple_m4_specs", "verified"],
+            "weight_kg": [1.24, "apple_m4_specs", "verified", "Apple notes weight varies by configuration."],
+            "operating_system": ["macOS", "apple_m4_specs", "verified"]
+          },
+          "conflicts": [
+            {"claim": "cpu_cores", "value": "10 (4 performance + 4 efficiency, as written)", "source": "telecomtalk_m4_price", "note": "Article's core split does not add up to 10; Apple lists 4 performance + 6 efficiency."}
+          ],
+          "prices": [{"amount": 99900, "merchant": "Apple India (launch price)", "observed_at": "2025-03-06T07:25:00Z", "source": "telecomtalk_m4_price"}]
+        },
+        {
+          "sku": "APPLE-MBA13-M4-10GPU-16-512", "variant_name": "M4 10-core CPU, 10-core GPU, 16GB, 512GB SSD",
+          "specs": {
+            "processor": ["Apple M4 (10-core CPU, 10-core GPU)", "apple_m4_specs", "verified"],
+            "cpu_cores": [10, "apple_m4_specs", "verified"],
+            "ram_gb": [16, "apple_m4_specs", "verified"],
+            "storage_gb": [512, "apple_m4_specs", "verified"],
+            "storage_type": ["SSD", "apple_m4_specs", "verified"],
+            "gpu": ["Apple M4 integrated 10-core GPU", "apple_m4_specs", "verified"],
+            "display_size_in": [13.6, "apple_m4_specs", "verified"],
+            "display_resolution": ["2560x1664", "apple_m4_specs", "verified"],
+            "panel_type": ["IPS", "apple_m4_specs", "verified"],
+            "battery_wh": [53.8, "apple_m4_specs", "verified"],
+            "weight_kg": [1.24, "apple_m4_specs", "partially_verified", "Apple notes weight varies by configuration."],
+            "operating_system": ["macOS", "apple_m4_specs", "verified"]
+          },
+          "prices": []
+        }
+      ]
+    },
+    {
+      "brand": "Lenovo", "family": "IdeaPad Slim 5", "model": "14IMH9",
+      "variants": [
+        {
+          "sku": "LENOVO-IPS5-14IMH9-U5-16-512", "variant_name": "Core Ultra 5 125H, 16GB LPDDR5x, 512GB SSD, WUXGA",
+          "specs": {
+            "processor": ["Intel Core Ultra 5 125H", "lenovo_psref_14imh9", "verified"],
+            "cpu_cores": [14, "lenovo_psref_14imh9", "verified"],
+            "ram_gb": [16, "lenovo_psref_14imh9", "verified"],
+            "ram_type": ["LPDDR5x-7467", "lenovo_psref_14imh9", "verified"],
+            "ram_upgradeable": [false, "lenovo_psref_14imh9", "verified", "Soldered to the system board."],
+            "storage_gb": [512, "lenovo_psref_14imh9", "verified"],
+            "storage_type": ["M.2 PCIe NVMe 4.0 SSD", "lenovo_psref_14imh9", "conflicting", "PSREF lists both M.2 2242 drives and an M.2 2280 slot."],
+            "gpu": ["Intel Arc Graphics (integrated)", "lenovo_psref_14imh9", "verified"],
+            "display_size_in": [14, "lenovo_psref_14imh9", "verified"],
+            "display_resolution": ["1920x1200", "lenovo_psref_14imh9", "verified"],
+            "refresh_rate_hz": [60, "lenovo_psref_14imh9", "verified"],
+            "weight_kg": [1.48, "lenovo_psref_14imh9", "partially_verified", "Listed as 'starting at'."]
+          },
+          "missing_notes": {"battery_wh": "PSREF lists 47Wh or 57Wh; which one this configuration ships with is not confirmed.", "panel_type": "PSREF lists IPS and OLED options for this model."},
+          "prices": []
+        },
+        {
+          "sku": "LENOVO-IPS5-14IMH9-U7-32-1TB", "variant_name": "Core Ultra 7 155H, 32GB LPDDR5x, 1TB SSD, WUXGA",
+          "specs": {
+            "processor": ["Intel Core Ultra 7 155H", "lenovo_psref_14imh9", "verified"],
+            "cpu_cores": [16, "lenovo_psref_14imh9", "verified"],
+            "ram_gb": [32, "lenovo_psref_14imh9", "verified"],
+            "ram_type": ["LPDDR5x-7467", "lenovo_psref_14imh9", "verified"],
+            "ram_upgradeable": [false, "lenovo_psref_14imh9", "verified", "Soldered to the system board."],
+            "storage_gb": [1024, "lenovo_psref_14imh9", "verified"],
+            "storage_type": ["M.2 PCIe NVMe 4.0 SSD", "lenovo_psref_14imh9", "conflicting", "PSREF lists both M.2 2242 drives and an M.2 2280 slot."],
+            "gpu": ["Intel Arc Graphics (integrated)", "lenovo_psref_14imh9", "verified"],
+            "display_size_in": [14, "lenovo_psref_14imh9", "verified"],
+            "display_resolution": ["1920x1200", "lenovo_psref_14imh9", "verified"],
+            "refresh_rate_hz": [60, "lenovo_psref_14imh9", "verified"],
+            "weight_kg": [1.48, "lenovo_psref_14imh9", "partially_verified", "Listed as 'starting at'."]
+          },
+          "missing_notes": {"battery_wh": "PSREF lists 47Wh or 57Wh; which one this configuration ships with is not confirmed.", "panel_type": "PSREF lists IPS and OLED options for this model."},
+          "prices": []
+        }
+      ]
+    },
+    {
+      "brand": "HP", "family": "Victus 15", "model": "15-fa1317TX",
+      "variants": [
+        {
+          "sku": "HP-VICTUS15-FA1317TX", "variant_name": "Core i5-13420H, 16GB DDR4, 1TB SSD, RTX 4050 6GB, 144Hz",
+          "specs": {
+            "processor": ["Intel Core i5-13420H", "digit_victus_fa1317tx", "partially_verified", "Third-party listing, not the manufacturer."],
+            "cpu_cores": [8, "digit_victus_fa1317tx", "partially_verified"],
+            "ram_gb": [16, "digit_victus_fa1317tx", "partially_verified"],
+            "ram_type": ["DDR4-3200", "digit_victus_fa1317tx", "partially_verified"],
+            "storage_gb": [1024, "digit_victus_fa1317tx", "partially_verified"],
+            "storage_type": ["SSD", "digit_victus_fa1317tx", "partially_verified"],
+            "gpu": ["NVIDIA GeForce RTX 4050 Laptop GPU", "digit_victus_fa1317tx", "partially_verified"],
+            "gpu_vram_gb": [6, "digit_victus_fa1317tx", "partially_verified"],
+            "display_size_in": [15.6, "digit_victus_fa1317tx", "partially_verified"],
+            "display_resolution": ["1920x1080", "digit_victus_fa1317tx", "partially_verified"],
+            "refresh_rate_hz": [144, "digit_victus_fa1317tx", "partially_verified"],
+            "panel_type": ["IPS", "digit_victus_fa1317tx", "partially_verified"],
+            "operating_system": ["Windows 11 Home", "digit_victus_fa1317tx", "partially_verified"]
+          },
+          "missing_notes": {"battery_wh": "Not stated by the source.", "weight_kg": "Not stated by the source.", "ram_upgradeable": "Source lists 2 RAM slots but does not state upgradeability."},
+          "prices": [{"amount": 79490, "merchant": "Listed on Digit (seller not named)", "observed_at": "2025-07-19T00:00:00Z", "source": "digit_victus_fa1317tx"}]
+        }
+      ]
+    }
+  ]
+}

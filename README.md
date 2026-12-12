@@ -95,6 +95,22 @@ Or install PostgreSQL yourself and create a `nirnay` user with databases `nirnay
 `nirnay_test`. Then create the schema from `backend/` with `alembic upgrade head`, and check the connection
 at `GET /api/v1/health/db` once the backend runs.
 
+Load the curated laptop catalogue (safe to run more than once):
+
+```bash
+python -m app.seed.load_catalogue
+```
+
+### About the catalogue data
+
+The starter catalogue (`backend/app/seed/laptops.json`) is deliberately small: 5 exact
+configurations from Apple, Lenovo and HP. Every value comes from a named source with the date it
+was read (Apple's and Lenovo's own spec pages, and a third-party listing for HP, marked
+"partially verified"). Values no source confirmed, such as the Lenovo battery size, are left empty
+with a note. Prices are dated observations: the ones in the seed are more than 30 days old and are
+marked **outdated**, not presented as today's price. No availability has been checked yet, so it is
+"unknown".
+
 ### Backend
 
 Requires Python 3.11 or newer.

@@ -20,8 +20,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 11 | Auth | feat: add frontend authentication pages | Done | 2026-12-11 22:37 | d6eae01 |
 | 12 | Auth | feat: build protected user dashboard | Done | 2026-12-11 23:12 | 661dd2b |
 | 13 | Catalogue | feat: complete product and variant models | Done | 2026-12-11 23:47 | 733d578 |
-| 14 | Catalogue | feat: add product catalogue APIs | Done | see git log | see git log |
-| 15 | Catalogue | feat: add curated laptop catalogue | Pending |  |  |
+| 14 | Catalogue | feat: add product catalogue APIs | Done | 2026-12-12 00:22 | 8bd3013 |
+| 15 | Catalogue | feat: add curated laptop catalogue | Done | see git log | see git log |
 | 16 | Catalogue | feat: implement evidence ledger | Pending |  |  |
 | 17 | AI | feat: integrate Gemini client | Pending |  |  |
 | 18 | AI | feat: add agent prompt management | Pending |  |  |
@@ -74,3 +74,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 12: dashboard summary API, protected dashboard, design direction (Unslop, Impeccable, UI UX Pro Max checks), Spec Kit constitution and accounts spec. Checks: pytest (36 passed), Vitest (7 passed), build and lint clean, rendered at 1440px and 390px in Chrome: register error, register, dashboard.
 - Commit 13: variant specifications, price history table, spec validation, migration with check constraints. Checks: pytest (41 passed), `alembic upgrade`, `downgrade -1`, `upgrade` and `alembic check` on PostgreSQL.
 - Commit 14: catalogue search, filters, pagination, exact variant lookup, admin-key protected writes. Checks: pytest (49 passed) incl. filter, pagination, GPU and permission tests.
+- Commit 15: curated catalogue (3 products, 5 exact variants) with per-claim sources, loader script. Checks: pytest (54 passed) incl. evidence coverage, idempotency, outdated price and conflict tests; loaded into the dev database and listed through the API.
