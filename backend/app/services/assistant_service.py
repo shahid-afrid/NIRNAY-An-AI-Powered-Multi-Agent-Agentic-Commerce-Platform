@@ -3,7 +3,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.agents.intent_agent import IntentAgent
+from app.agents.intent_agent import ESSENTIAL_QUESTIONS, IntentAgent
 from app.agents.schemas import IntentExtraction
 from app.core.errors import NotFoundError
 from app.db.transaction import transaction
@@ -62,3 +62,36 @@ class AssistantService:
             discarded=result.discarded,
             source="intent_agent",
         )
+
+    def to_response(self, session: ShoppingSession) -> RequirementsResponse:
+        latest = self.latest(session)
+        if latest is None:
+            raise NotFoundError("This session has no requirements yet.")
+        requirements = IntentExtraction.model_validate(latest.requirements)
+        missing = [k for k in ESSENTIAL_QUESTIONS if getattr(requirements, k) is None]
+        return RequirementsResponse(
+            session_id=session.id,
+            requirements=requirements,
+            follow_up_questions=latest.follow_up_questions,
+            missing_essentials=missing,
+            is_complete=not missing,
+            source=latest.source,
+        )
+
+    def correct(self, user: User, session_id: uuid.UUID, requirements: IntentExtraction) -> RequirementsResponse:
+        session = self.get_session(user, session_id)
+        cleaned = requirements.model_copy(update={"follow_up_questions": []})
+        missing = [k for k in ESSENTIAL_QUESTIONS if getattr(cleaned, k) is None]
+        questions = [ESSENTIAL_QUESTIONS[k] for k in missing]
+        with transaction(self.db):
+            session.requirements.append(
+                CustomerRequirement(
+                    source="customer_edit",
+                    raw_message=None,
+                    requirements=cleaned.model_dump(mode="json"),
+                    follow_up_questions=questions,
+                    is_complete=not missing,
+                )
+            )
+            session.status = "ready" if not missing else "collecting"
+        return self.to_response(session)

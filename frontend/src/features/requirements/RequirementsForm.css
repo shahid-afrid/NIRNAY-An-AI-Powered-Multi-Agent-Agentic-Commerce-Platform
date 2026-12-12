@@ -1,0 +1,93 @@
+.req-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+
+.req-form__head h2 {
+  font-size: 18px;
+  margin-bottom: var(--space-1);
+}
+
+.req-form__source {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-bottom: var(--space-5);
+}
+
+.req-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+
+.req-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.req-field__label {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0;
+}
+
+.req-field__control {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  color: var(--color-text);
+}
+
+.req-field__control:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Unknown values look unknown: the customer can see what NIRNAY did not hear. */
+.req-field__control--empty {
+  color: var(--color-subtle);
+  background: var(--color-bg);
+}
+
+.req-uses {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.req-uses legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+.req-uses__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  font-size: 15px;
+}
+
+.req-uses__option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-brand);
+}
+
+@media (max-width: 560px) {
+  .req-form__grid {
+    grid-template-columns: 1fr;
+  }
+}

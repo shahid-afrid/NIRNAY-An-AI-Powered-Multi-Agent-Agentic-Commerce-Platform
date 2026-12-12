@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthContext.jsx'
 import RequireAuth from './features/auth/RequireAuth.jsx'
 import AppLayout from './layouts/AppLayout.jsx'
+import AssistantPage from './pages/assistant/AssistantPage.jsx'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import RegisterPage from './pages/auth/RegisterPage.jsx'
 import DashboardPage from './pages/dashboard/DashboardPage.jsx'
@@ -22,6 +23,14 @@ export default function App() {
               element={
                 <RequireAuth>
                   <DashboardPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/assistant"
+              element={
+                <RequireAuth>
+                  <AssistantPage />
                 </RequireAuth>
               }
             />

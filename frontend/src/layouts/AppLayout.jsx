@@ -9,6 +9,9 @@ function AccountNav() {
   if (user) {
     return (
       <nav className="app-nav" aria-label="Account">
+        <NavLink className="app-nav__link" to="/assistant">
+          Find a laptop
+        </NavLink>
         <NavLink className="app-nav__link" to="/dashboard">
           Dashboard
         </NavLink>

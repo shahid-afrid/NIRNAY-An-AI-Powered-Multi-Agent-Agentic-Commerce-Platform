@@ -56,3 +56,45 @@ def test_missing_key_returns_503(client, monkeypatch):
     get_llm_client.cache_clear()
     response = client.post("/api/v1/assistant/intent", headers=login(client), json={"message": "laptop please"})
     assert response.status_code == 503
+
+
+def test_customer_can_correct_and_reload_requirements(client, db):
+    headers = login(client)
+    use_llm(ScriptedLLM({"primary_use": "programming", "budget_max_inr": 70000}))
+    first = client.post("/api/v1/assistant/intent", headers=headers, json={"message": "coding laptop under 70k"}).json()
+
+    corrected = {**first["requirements"], "budget_max_inr": 60000, "needs_dedicated_gpu": False}
+    response = client.put(
+        f"/api/v1/assistant/sessions/{first['session_id']}/requirements", headers=headers,
+        json={"requirements": corrected},
+    )
+    assert response.status_code == 200
+    assert response.json()["source"] == "customer_edit"
+
+    reloaded = client.get(f"/api/v1/assistant/sessions/{first['session_id']}", headers=headers).json()
+    assert reloaded["requirements"]["budget_max_inr"] == 60000
+    assert reloaded["requirements"]["needs_dedicated_gpu"] is False
+    assert db.query(CustomerRequirement).count() == 2  # history kept
+
+
+def test_clearing_an_essential_brings_back_its_question(client):
+    headers = login(client)
+    use_llm(ScriptedLLM({"primary_use": "programming", "budget_max_inr": 70000}))
+    first = client.post("/api/v1/assistant/intent", headers=headers, json={"message": "coding laptop under 70k"}).json()
+    body = client.put(
+        f"/api/v1/assistant/sessions/{first['session_id']}/requirements", headers=headers,
+        json={"requirements": {**first["requirements"], "budget_max_inr": None}},
+    ).json()
+    assert body["is_complete"] is False
+    assert body["missing_essentials"] == ["budget_max_inr"]
+
+
+def test_invalid_correction_is_rejected(client):
+    headers = login(client)
+    use_llm(ScriptedLLM({"primary_use": "programming"}))
+    first = client.post("/api/v1/assistant/intent", headers=headers, json={"message": "coding laptop"}).json()
+    response = client.put(
+        f"/api/v1/assistant/sessions/{first['session_id']}/requirements", headers=headers,
+        json={"requirements": {"budget_max_inr": 5}},
+    )
+    assert response.status_code == 422

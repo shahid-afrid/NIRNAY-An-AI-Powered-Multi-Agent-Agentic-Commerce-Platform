@@ -3,6 +3,13 @@
   padding-bottom: var(--space-8);
 }
 
+.dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
 .dashboard__header h1 {
   font-size: 28px;
   margin-bottom: var(--space-1);

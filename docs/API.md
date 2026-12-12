@@ -145,3 +145,15 @@ Response:
 
 `discarded` lists values the model gave that the customer never stated (they are removed).
 Errors: `404` for another user's session, `502`/`503 ai_unavailable`.
+
+### `GET /api/v1/assistant/sessions/{session_id}`
+
+Requires a bearer token. The latest requirements of one of your sessions. `404` for sessions
+that are not yours.
+
+### `PUT /api/v1/assistant/sessions/{session_id}/requirements`
+
+Requires a bearer token. Saves the customer's corrected requirements as a new snapshot with
+`source: "customer_edit"`; earlier snapshots are kept. Request: `{"requirements": {...}}` with the
+same fields as the Intent Agent output. Clearing an essential (budget, main use) makes the
+session incomplete again.

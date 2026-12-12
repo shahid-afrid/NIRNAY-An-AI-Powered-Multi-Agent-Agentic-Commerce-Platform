@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Alert from '../../components/ui/Alert.jsx'
 import { fetchDashboardSummary } from '../../services/dashboardService.js'
 import './DashboardPage.css'
@@ -54,8 +55,13 @@ export default function DashboardPage() {
   return (
     <section className="dashboard container">
       <header className="dashboard__header">
-        <h1>{summary.user.full_name}</h1>
-        <p className="dashboard__meta">{summary.user.email}</p>
+        <div>
+          <h1>{summary.user.full_name}</h1>
+          <p className="dashboard__meta">{summary.user.email}</p>
+        </div>
+        <Link className="btn btn--primary" to="/assistant">
+          Find a laptop
+        </Link>
       </header>
       <dl className="dashboard__ledger">
         {SECTIONS.map((section) => (

@@ -18,3 +18,9 @@ class RequirementsResponse(BaseModel):
     is_complete: bool
     discarded: list[str] = Field(default_factory=list)
     source: str
+
+
+class RequirementsUpdate(BaseModel):
+    """A customer's own correction. Replaces the whole requirement set for the session."""
+
+    requirements: IntentExtraction
