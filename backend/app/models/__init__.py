@@ -3,11 +3,13 @@
 from app.models.commerce import Cart, CartItem, Order, OrderItem
 from app.models.decision import DecisionReceipt
 from app.models.product import Product, ProductEvidence, ProductPrice, ProductVariant
+from app.models.session import CustomerRequirement, ShoppingSession
 from app.models.user import User, UserProfile
 
 __all__ = [
     "Cart",
     "CartItem",
+    "CustomerRequirement",
     "DecisionReceipt",
     "Order",
     "OrderItem",
@@ -15,6 +17,7 @@ __all__ = [
     "ProductEvidence",
     "ProductPrice",
     "ProductVariant",
+    "ShoppingSession",
     "User",
     "UserProfile",
 ]

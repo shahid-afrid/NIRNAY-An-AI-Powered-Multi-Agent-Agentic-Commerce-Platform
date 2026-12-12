@@ -127,3 +127,21 @@ It never calls Gemini and never returns the key.
 
 When an AI-backed endpoint cannot get a usable answer it returns `ai_unavailable`: `503` when no
 `GEMINI_API_KEY` is configured, `502` for timeouts, API errors or output that failed validation.
+
+## Assistant
+
+### `POST /api/v1/assistant/intent`
+
+Requires a bearer token. Runs the Intent Agent on the customer's message.
+
+Request: `{"message": "I need a laptop under 70k for coding", "session_id": null}` (send the
+returned `session_id` to continue the same conversation).
+
+Response:
+
+```json
+{"session_id": "...", "requirements": {"customer_type": "cs_student", "budget_max_inr": 70000, "primary_use": "programming", "secondary_uses": ["machine_learning"], "needs_dedicated_gpu": null, "follow_up_questions": []}, "follow_up_questions": [], "missing_essentials": [], "is_complete": true, "discarded": [], "source": "intent_agent"}
+```
+
+`discarded` lists values the model gave that the customer never stated (they are removed).
+Errors: `404` for another user's session, `502`/`503 ai_unavailable`.

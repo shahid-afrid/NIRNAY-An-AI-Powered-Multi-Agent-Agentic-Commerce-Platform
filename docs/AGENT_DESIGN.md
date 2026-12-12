@@ -40,3 +40,15 @@ Status: initial design (commit 01). Agents are implemented from commit 19 onward
   `ResearchSummary`, `DecisionExplanation`). They forbid unknown fields and bound every value.
 - `app/agents/grounding.py` finds numbers in generated text that do not appear in the computed
   facts, so an explanation that invents a figure can be rejected.
+
+## Intent Agent (commit 19)
+
+`app/agents/intent_agent.py`. Input: the message, earlier messages and the last requirements.
+Output: validated `IntentExtraction`, follow-up questions, missing essentials, discarded values.
+
+- Gemini extracts with the `intent.extract` prompt; the agent then checks the result.
+- A budget is kept only if the shopper actually wrote that amount (`app/agents/budget.py` reads
+  70000, 70,000, 70k, ₹70k and 1.2 lakh). Otherwise it is discarded and asked for.
+- Budget and main use are essential; missing ones always produce a plain question.
+- New answers merge into earlier requirements; an unsaid field never erases a known one.
+- Every turn is stored in `customer_requirements` with the prompt version.

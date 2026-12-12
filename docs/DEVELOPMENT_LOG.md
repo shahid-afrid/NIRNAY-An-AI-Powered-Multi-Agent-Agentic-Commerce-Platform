@@ -24,8 +24,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 15 | Catalogue | feat: add curated laptop catalogue | Done | 2026-12-12 00:57 | b248cc3 |
 | 16 | Catalogue | feat: implement evidence ledger | Done | 2026-12-12 01:32 | 3831e0d |
 | 17 | AI | feat: integrate Gemini client | Done | 2026-12-12 02:07 | fa638cb |
-| 18 | AI | feat: add agent prompt management | Done | see git log | see git log |
-| 19 | AI | feat: build intent agent | Pending |  |  |
+| 18 | AI | feat: add agent prompt management | Done | 2026-12-12 02:42 | d766ac1 |
+| 19 | AI | feat: build intent agent | Done | see git log | see git log |
 | 20 | AI | feat: build requirement collection interface | Pending |  |  |
 | 21 | Decision | feat: implement product research service | Pending |  |  |
 | 22 | Decision | feat: build research agent | Pending |  |  |
@@ -78,3 +78,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 16: evidence ledger service and endpoints. Checks: pytest (60 passed) incl. conflict, freshness, weakest-status and API tests; ledger read for a seeded Lenovo variant through the running API.
 - Commit 17: Gemini client (google-genai), structured output validation, error mapping, `/health/ai`. Checks: pytest (66 passed); client tests use a fake SDK, so no live Gemini call was made (no API key in the build environment).
 - Commit 18: versioned prompts per agent, strict output schemas, number-grounding check. Checks: pytest (71 passed).
+- Commit 19: Intent Agent, budget grounding, sessions and requirement snapshots, `POST /assistant/intent`. Checks: pytest (80 passed); agent tests use a scripted model (no live Gemini call); API tests cover session continuation, ownership, timeout and missing key.
