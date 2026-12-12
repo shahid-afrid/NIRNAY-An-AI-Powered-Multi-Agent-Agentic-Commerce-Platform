@@ -19,8 +19,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 10 | Auth | feat: implement login and access tokens | Done | 2026-12-11 22:02 | 28c76ae |
 | 11 | Auth | feat: add frontend authentication pages | Done | 2026-12-11 22:37 | d6eae01 |
 | 12 | Auth | feat: build protected user dashboard | Done | 2026-12-11 23:12 | 661dd2b |
-| 13 | Catalogue | feat: complete product and variant models | Done | see git log | see git log |
-| 14 | Catalogue | feat: add product catalogue APIs | Pending |  |  |
+| 13 | Catalogue | feat: complete product and variant models | Done | 2026-12-11 23:47 | 733d578 |
+| 14 | Catalogue | feat: add product catalogue APIs | Done | see git log | see git log |
 | 15 | Catalogue | feat: add curated laptop catalogue | Pending |  |  |
 | 16 | Catalogue | feat: implement evidence ledger | Pending |  |  |
 | 17 | AI | feat: integrate Gemini client | Pending |  |  |
@@ -73,3 +73,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 11: React Router, auth context, login and register pages, logout. Checks: Vitest (4 passed: login and logout, wrong password, field errors, rejected stored token), build and lint clean.
 - Commit 12: dashboard summary API, protected dashboard, design direction (Unslop, Impeccable, UI UX Pro Max checks), Spec Kit constitution and accounts spec. Checks: pytest (36 passed), Vitest (7 passed), build and lint clean, rendered at 1440px and 390px in Chrome: register error, register, dashboard.
 - Commit 13: variant specifications, price history table, spec validation, migration with check constraints. Checks: pytest (41 passed), `alembic upgrade`, `downgrade -1`, `upgrade` and `alembic check` on PostgreSQL.
+- Commit 14: catalogue search, filters, pagination, exact variant lookup, admin-key protected writes. Checks: pytest (49 passed) incl. filter, pagination, GPU and permission tests.

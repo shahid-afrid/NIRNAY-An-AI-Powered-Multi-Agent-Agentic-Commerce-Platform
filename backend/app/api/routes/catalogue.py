@@ -1,0 +1,60 @@
+import secrets
+import uuid
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, Query, status
+
+from app.api.deps import DbSession
+from app.core.config import get_settings
+from app.core.errors import ForbiddenError
+from app.schemas.product import (
+    ProductCreate,
+    ProductRead,
+    VariantCreate,
+    VariantFilters,
+    VariantPage,
+    VariantRead,
+    VariantWithProduct,
+)
+from app.services.catalogue_service import CatalogueService
+
+router = APIRouter(prefix="/catalogue", tags=["catalogue"])
+
+
+def require_admin_key(x_admin_key: Annotated[str | None, Header()] = None) -> None:
+    expected = get_settings().catalogue_admin_key
+    if not expected or not x_admin_key or not secrets.compare_digest(x_admin_key, expected):
+        raise ForbiddenError("Catalogue changes need an administrator key.", code="admin_key_required")
+
+
+AdminOnly = Depends(require_admin_key)
+
+
+@router.get("/variants", response_model=VariantPage)
+def search_variants(db: DbSession, filters: Annotated[VariantFilters, Query()]):
+    return CatalogueService(db).search(filters)
+
+
+@router.get("/variants/{variant_id}", response_model=VariantWithProduct)
+def get_variant(variant_id: uuid.UUID, db: DbSession):
+    return CatalogueService(db).get_variant(variant_id)
+
+
+@router.get("/products/{product_id}", response_model=ProductRead)
+def get_product(product_id: uuid.UUID, db: DbSession):
+    return CatalogueService(db).get_product(product_id)
+
+
+@router.post("/products", response_model=ProductRead, status_code=status.HTTP_201_CREATED, dependencies=[AdminOnly])
+def create_product(payload: ProductCreate, db: DbSession):
+    return CatalogueService(db).create_product(payload)
+
+
+@router.post(
+    "/products/{product_id}/variants",
+    response_model=VariantRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[AdminOnly],
+)
+def add_variant(product_id: uuid.UUID, payload: VariantCreate, db: DbSession):
+    return CatalogueService(db).add_variant(product_id, payload)

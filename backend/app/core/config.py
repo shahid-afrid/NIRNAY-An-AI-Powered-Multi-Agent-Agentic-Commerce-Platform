@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     jwt_secret_key: str = DEV_JWT_SECRET
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
+    # Catalogue writes need this key in the X-Admin-Key header. Empty disables writes.
+    catalogue_admin_key: str = ""
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     @field_validator("cors_origins", mode="before")

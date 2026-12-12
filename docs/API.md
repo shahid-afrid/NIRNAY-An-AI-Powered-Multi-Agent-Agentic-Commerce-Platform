@@ -71,3 +71,36 @@ Requires a bearer token. Returns counts for the signed-in user only:
 ```json
 {"user": {"id": "...", "email": "...", "full_name": "...", "created_at": "..."}, "customer_type": null, "decision_receipts": 0, "orders": 0, "cart_items": 0}
 ```
+
+## Catalogue
+
+Reading the catalogue needs no login. Writing needs the `X-Admin-Key` header to match
+`CATALOGUE_ADMIN_KEY` (writes are disabled when it is empty).
+
+### `GET /api/v1/catalogue/variants`
+
+Query parameters (all optional): `brand`, `min_price`, `max_price`, `min_ram_gb`,
+`min_storage_gb`, `dedicated_gpu` (unknown GPUs never count as dedicated), `max_weight_kg`,
+`availability`, `sort` (`price_asc` default, `price_desc`, `ram_desc`, `newest`), `page`
+(default 1), `page_size` (default 20, max 100). Variants with an unknown price sort last.
+
+```json
+{"items": [{"id": "...", "sku": "...", "brand": "...", "family": "...", "model": "...", "ram_gb": 16, "listed_price": "52000.00", "missing_specs": ["battery_wh"], "data_status": "unverified"}], "total": 1, "page": 1, "page_size": 20}
+```
+
+### `GET /api/v1/catalogue/variants/{variant_id}`
+
+One exact configuration with its brand, family and model. `404` if it does not exist.
+
+### `GET /api/v1/catalogue/products/{product_id}`
+
+A product family with all its variants.
+
+### `POST /api/v1/catalogue/products` (admin key)
+
+Creates a product with optional variants. `409 product_exists`, `409 sku_exists`,
+`403 admin_key_required`.
+
+### `POST /api/v1/catalogue/products/{product_id}/variants` (admin key)
+
+Adds one variant to an existing product.

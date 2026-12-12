@@ -94,3 +94,30 @@ class ProductRead(BaseModel):
     model: str
     description: str | None
     variants: list[VariantRead]
+
+
+class VariantWithProduct(VariantRead):
+    brand: str
+    family: str
+    model: str
+
+
+class VariantFilters(BaseModel):
+    brand: str | None = None
+    min_price: Decimal | None = Field(default=None, ge=0)
+    max_price: Decimal | None = Field(default=None, gt=0)
+    min_ram_gb: int | None = Field(default=None, ge=2)
+    min_storage_gb: int | None = Field(default=None, ge=32)
+    dedicated_gpu: bool | None = None
+    max_weight_kg: Decimal | None = Field(default=None, gt=0)
+    availability: Availability | None = None
+    sort: Literal["price_asc", "price_desc", "ram_desc", "newest"] = "price_asc"
+    page: int = Field(default=1, ge=1)
+    page_size: int = Field(default=20, ge=1, le=100)
+
+
+class VariantPage(BaseModel):
+    items: list[VariantWithProduct]
+    total: int
+    page: int
+    page_size: int
