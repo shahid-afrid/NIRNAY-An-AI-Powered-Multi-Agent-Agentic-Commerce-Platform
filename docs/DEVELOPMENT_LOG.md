@@ -53,8 +53,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 44 | Delivery | feat: complete frontend integration | Done | 2026-12-12 18:23 | d408982 |
 | 45 | Delivery | test: validate backend and API behaviour | Done | 2026-12-12 18:58 | 81ea365 |
 | 46 | Delivery | test: verify frontend and end-to-end journeys | Done | 2026-12-12 19:33 | ce9236f |
-| 47 | Delivery | docs: security review and deployment preparation | Done | see git log | see git log |
-| 48 | Delivery | chore: final integration and release | Pending |  |  |
+| 47 | Delivery | docs: security review and deployment preparation | Done | 2026-12-12 20:08 | 3aa9c94 |
+| 48 | Delivery | chore: final integration and release | Done | see git log | see git log |
 
 ## Notes
 
@@ -107,3 +107,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 45: access control tests over the whole API (every customer route in the OpenAPI schema needs a token, catalogue changes need the admin key, forged tokens refused, another customer's session, cart item, approval, order and ownership record are all 404, malformed input gets the usual error shape), docs/TESTING.md. Checks: pytest (232 passed).
 - Commit 46: Playwright end-to-end journey at desktop and phone sizes (sign up, form requirements, find laptops, verdict, cart, approve and pay in the sandbox, order page, ownership dashboard) against the real backend on a freshly seeded database; e2e guide; fix found by it: CORS now allows the Idempotency-Key header (and exposes Idempotent-Replayed), with a preflight test. Checks: Playwright (2 passed: desktop, phone); pytest (233 passed); Vitest (32 passed).
 - Commit 47: security hardening (production refuses sample JWT secrets; nosniff, DENY framing, no-referrer, no-store and a strict CSP on API responses), Dockerfiles for the API (non-root, migrations on start, health check) and the web app (nginx serving the build, /api proxy, sign-in rate limit, CSP), compose profile for the whole app, SECURITY.md and docs/DEPLOYMENT.md, removed an unused CHECKOUT_MODE setting from the env example. Checks: pytest (239 passed) incl. headers and the secret check; Vitest (32 passed); Playwright journey (2 passed) with the hardened API; docker compose config validated and nginx config parsed. Images not built here: no Docker daemon in this environment.
+- Commit 48: release 1.0.0 (version in the API, the health endpoint and the web app), CHANGELOG.md, README status, features, Docker quick start and links to the testing, deployment and security guides; removed the CHECKOUT_MODE row from the README's settings table; the dashboard header wraps on narrow phones so a long name no longer pushes the button off screen; checkout calls its price column "Price on record" and points out a price on record that is not current (more than 30 days old, unconfirmed, disputed or unsourced); the shortlist shows the score with one decimal, as the receipt does. Checks: pytest (242 passed); Vitest (32 passed); Playwright journeys (2 passed); lint and build clean.

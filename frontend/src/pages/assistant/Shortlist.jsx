@@ -72,7 +72,7 @@ function Verdict({ decision, name }) {
       <div className="verdict__top">
         <VerdictStamp verdict={verdict.verdict} />
         <span className="verdict__score num">
-          {Number(verdict.score).toFixed(0)}/100 · {verdict.confidence} confidence
+          {verdict.score}/100 · {verdict.confidence} confidence
         </span>
       </div>
       <h2 id="verdict-title">{explanation.headline}</h2>

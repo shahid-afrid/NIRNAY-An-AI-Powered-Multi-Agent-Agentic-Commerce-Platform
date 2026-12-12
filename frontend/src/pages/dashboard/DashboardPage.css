@@ -63,6 +63,11 @@
 }
 
 @media (max-width: 720px) {
+  /* A long name and the button share a row only when there is room for both. */
+  .dashboard__header {
+    flex-wrap: wrap;
+  }
+
   .dashboard__entry {
     grid-template-columns: 1fr auto;
   }

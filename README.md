@@ -4,9 +4,9 @@
 
 *Make Every Purchase a Wise Decision. Don't just buy. Know why.*
 
-> Status: early development. This repository is being built in 48 small, verified commits.
-> Progress is tracked in [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md). Features listed
-> below are planned unless the log marks them complete.
+> Status: **1.0.0**. The whole journey works end to end, from requirements to a sandbox order and
+> an ownership dashboard. Checkout is a sandbox: no money moves. Built in small, verified
+> commits; see [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## What NIRNAY is
 
@@ -33,9 +33,10 @@ research to checkout to after-sales support is fragmented.
 NIRNAY addresses this through coordinated AI agents, structured product evidence, transparent
 decision-making and a customer-controlled shopping journey.
 
-## Planned features
+## Features
 
-- Natural-language requirement capture with follow-up questions for missing essentials.
+- Natural-language requirement capture with follow-up questions for missing essentials, or a
+  form that needs no AI.
 - Curated catalogue of **exact laptop variants**, each claim linked to an evidence record
   (source, retrieval time, verification and freshness status).
 - Deterministic, configurable scoring in Python; Gemini only explains computed results.
@@ -43,7 +44,8 @@ decision-making and a customer-controlled shopping journey.
   evidence and missing information, and can be revisited.
 - Cart, inventory validation and a clearly labelled **sandbox** checkout that needs explicit
   customer approval and is idempotent.
-- Order history and an ownership dashboard for post-purchase support.
+- Order history and an ownership dashboard for post-purchase support: warranty and return dates
+  from sources only, what is coming up, and what no source answers yet.
 
 ## Architecture
 
@@ -136,6 +138,16 @@ cp .env.example .env.local
 npm run dev                        # http://localhost:5173
 ```
 
+### Everything with Docker
+
+```bash
+cp backend/.env.example backend/.env      # set JWT_SECRET_KEY (and GEMINI_API_KEY if you have one)
+docker compose --profile app up --build   # http://localhost:8080
+docker compose exec api python -m app.seed.load_catalogue
+```
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) before putting it on a server.
+
 ### Environment variables
 
 Copy the examples and fill in real values. Real `.env` files are git-ignored.
@@ -151,7 +163,7 @@ cp frontend/.env.example frontend/.env.local
 | `JWT_SECRET_KEY`, `JWT_ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | backend | Access tokens |
 | `CORS_ORIGINS` | backend | Allowed frontend origins |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SECONDS` | backend | Gemini client (backend only) |
-| `CHECKOUT_MODE` | backend | `sandbox` until a payment provider test mode is configured |
+| `CATALOGUE_ADMIN_KEY` | backend | Turns on catalogue editing through the API (empty: off) |
 | `VITE_API_BASE_URL` | frontend | Backend API base URL |
 
 ## Honesty rules
@@ -171,4 +183,8 @@ live in `PRODUCT.md` and `DESIGN.md`.
 - [Agent design](docs/AGENT_DESIGN.md)
 - [Decision engine](docs/DECISION_ENGINE.md)
 - [API](docs/API.md)
+- [Testing](docs/TESTING.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 - [Development log](docs/DEVELOPMENT_LOG.md)

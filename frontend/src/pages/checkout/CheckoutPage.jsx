@@ -148,7 +148,7 @@ export default function CheckoutPage() {
   if (!summary) {
     return (
       <p className="container page-loading" role="status">
-        Checking today&apos;s prices and stock…
+        Checking prices and stock…
       </p>
     )
   }
@@ -159,7 +159,10 @@ export default function CheckoutPage() {
         <strong>Sandbox.</strong> {summary.sandbox_notice}
       </p>
       <h1>Review your order</h1>
-      <p className="checkout__lead">Prices and stock below were checked just now, not when you added the laptops.</p>
+      <p className="checkout__lead">
+        Prices and stock below were read from NIRNAY&apos;s records just now, not when you added the laptops. A price on
+        record is not always today&apos;s shop price.
+      </p>
 
       {summary.blockers.length > 0 && (
         <Alert>
@@ -179,7 +182,7 @@ export default function CheckoutPage() {
               <tr>
                 <th scope="col">Laptop</th>
                 <th scope="col">Qty</th>
-                <th scope="col">Price today</th>
+                <th scope="col">Price on record</th>
                 <th scope="col">Since you added it</th>
                 <th scope="col">Line total</th>
               </tr>
@@ -194,7 +197,7 @@ export default function CheckoutPage() {
                   <td className="num" data-label="Qty">
                     {line.quantity}
                   </td>
-                  <td className="num" data-label="Price today">
+                  <td className="num" data-label="Price on record">
                     {line.unit_price === null ? (
                       <span className="checkout__muted">Not checked</span>
                     ) : (

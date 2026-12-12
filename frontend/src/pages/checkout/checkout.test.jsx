@@ -47,11 +47,12 @@ beforeEach(() => localStorage.setItem('nirnay.accessToken', 'tok'))
 afterEach(() => vi.restoreAllMocks())
 
 describe('checkout review', () => {
-  it('labels the sandbox and shows today’s prices with changes since adding', async () => {
+  it('labels the sandbox and shows the prices on record with changes since adding', async () => {
     respond(SUMMARY)
     renderPage()
     expect(await screen.findByRole('heading', { name: 'Review your order' })).toBeInTheDocument()
     expect(screen.getByRole('note')).toHaveTextContent('No real order is placed')
+    expect(screen.getByRole('columnheader', { name: 'Price on record' })).toBeInTheDocument()
     expect(screen.getByText('+₹2,490')).toHaveClass('checkout__up')
     expect(screen.getByText(/₹2,490 up since you added it/)).toBeInTheDocument()
   })

@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app import __version__
 from app.core.config import get_settings
 from app.db.session import check_database, get_db
 
@@ -15,7 +16,7 @@ logger = logging.getLogger(__name__)
 @router.get("/health")
 def health() -> dict:
     settings = get_settings()
-    return {"status": "ok", "service": settings.app_name, "environment": settings.app_env}
+    return {"status": "ok", "service": settings.app_name, "version": __version__, "environment": settings.app_env}
 
 
 @router.get("/health/db")

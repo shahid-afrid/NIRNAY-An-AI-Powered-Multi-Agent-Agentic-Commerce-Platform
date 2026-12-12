@@ -1,6 +1,7 @@
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from app.models import Order
+from app.models import Order, ProductEvidence
 from tests.test_shopping_workflow import laptop, sign_in
 
 
@@ -26,3 +27,24 @@ def test_summary_revalidates_and_fingerprints(client, db):
 
 def test_summary_needs_sign_in(client, db):
     assert client.get("/api/v1/checkout/summary").status_code == 401
+
+
+def test_summary_says_when_the_price_on_record_is_not_current(client, db):
+    variant = laptop(db)
+    price = db.query(ProductEvidence).filter_by(variant_id=variant.id, claim="listed_price").one()
+    price.retrieved_at = datetime.now(UTC) - timedelta(days=45)
+    db.commit()
+    headers = sign_in(client)
+    client.post("/api/v1/cart/items", headers=headers, json={"variant_id": str(variant.id)})
+
+    summary = client.get("/api/v1/checkout/summary", headers=headers).json()
+    assert summary["blockers"] == [] and summary["requires_acknowledgement"] is False
+    assert any("more than 30 days old, so it may not be today's shop price" in n for n in summary["notices"])
+
+
+def test_summary_is_quiet_about_a_current_price(client, db):
+    variant = laptop(db)
+    headers = sign_in(client)
+    client.post("/api/v1/cart/items", headers=headers, json={"variant_id": str(variant.id)})
+
+    assert client.get("/api/v1/checkout/summary", headers=headers).json()["notices"] == []

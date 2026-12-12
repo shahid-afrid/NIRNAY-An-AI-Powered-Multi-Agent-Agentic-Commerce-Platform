@@ -104,6 +104,7 @@ describe('shortlist', () => {
     expect(await screen.findByRole('heading', { name: DECISION.explanation.headline })).toBeInTheDocument()
     expect(bodies.decide).toEqual({ variant_ids: ['v1', 'v2'], selected_variant_id: 'v1' })
     expect(screen.getByText('Verdict, score and explanation from NIRNAY’s rules.')).toBeInTheDocument()
+    expect(screen.getByText('58.5/100 · medium confidence')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Open the decision receipt' })).toHaveAttribute('href', '/receipts/r1')
 
     fireEvent.click(screen.getByRole('button', { name: 'Add to cart anyway' }))

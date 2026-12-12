@@ -1,5 +1,6 @@
 """Checkout preparation. Everything is re-read from the catalogue at this moment, so the customer
-sees today's price and stock, not what was true when they added the laptop."""
+sees the latest price and stock on record, not what was true when they added the laptop. A price
+on record is not always today's shop price, so a price without current evidence is pointed out."""
 
 import hashlib
 import json
@@ -13,9 +14,16 @@ from app.db.transaction import transaction
 from app.models import CheckoutApproval, ProductVariant, User
 from app.schemas.checkout import ApprovalRead, ApprovalRequest, CheckoutLine, CheckoutSummary
 from app.services.cart_service import CartService
+from app.services.evidence_service import EvidenceService
 from app.services.inventory_service import stock_problem
 
 APPROVAL_VALID_FOR = timedelta(minutes=15)
+CURRENT_PRICE = {"verified", "partially_verified"}
+PRICE_STATUS_TEXT = {
+    "outdated": "more than 30 days old",
+    "unverified": "not confirmed by a source",
+    "conflicting": "disputed by its sources",
+}
 
 
 def _rupees(amount: Decimal) -> str:
@@ -45,6 +53,10 @@ class CheckoutService:
                 blockers.append(f"The price of {name} has not been checked, so it cannot be paid for.")
             else:
                 total += price * item.quantity
+                status = self._price_status(v)
+                if status not in CURRENT_PRICE:
+                    reason = PRICE_STATUS_TEXT.get(status, "not backed by any source")
+                    notices.append(f"The price on record for {name} is {reason}, so it may not be today's shop price.")
                 if item.price_at_add is not None and price != item.price_at_add:
                     change = price - item.price_at_add
                     direction = "up" if change > 0 else "down"
@@ -70,6 +82,10 @@ class CheckoutService:
             requires_acknowledgement=any(line.price_change for line in lines),
             fingerprint=fingerprint(lines, total),
         )
+
+    def _price_status(self, variant: ProductVariant) -> str | None:
+        ledger = EvidenceService(self.db).ledger(variant.id)
+        return next((c.status for c in ledger.claims if c.claim == "listed_price"), None)
 
     def approve(self, user: User, request: ApprovalRequest) -> ApprovalRead:
         summary = self.prepare(user)
