@@ -23,6 +23,32 @@ KEY_SPECS = (
     "listed_price",
 )
 
+# Plain names for spec fields, used wherever a spec is shown to a customer.
+SPEC_LABELS = {
+    "processor": "Processor",
+    "cpu_cores": "CPU cores",
+    "ram_gb": "Memory",
+    "ram_type": "Memory type",
+    "ram_upgradeable": "Memory upgradeable",
+    "storage_gb": "Storage",
+    "storage_type": "Storage type",
+    "gpu": "Graphics",
+    "gpu_vram_gb": "Graphics memory",
+    "display_size_in": "Screen size",
+    "display_resolution": "Resolution",
+    "refresh_rate_hz": "Refresh rate",
+    "panel_type": "Panel",
+    "battery_wh": "Battery",
+    "weight_kg": "Weight",
+    "operating_system": "Operating system",
+    "listed_price": "Price",
+}
+
+
+def spec_label(field: str) -> str:
+    return SPEC_LABELS.get(field, field.replace("_", " ").capitalize())
+
+
 RESOLUTION = re.compile(r"^\d{3,4}x\d{3,4}$")
 
 

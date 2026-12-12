@@ -1,0 +1,245 @@
+.receipts,
+.receipt {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+}
+
+.receipts h1 {
+  font-size: 28px;
+  margin-bottom: var(--space-5);
+}
+
+.receipts__empty {
+  color: var(--color-muted);
+}
+
+.receipts__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.receipts__list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.receipts__row {
+  display: grid;
+  grid-template-columns: 128px 1fr auto auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.receipts__row:hover .receipts__name {
+  text-decoration: underline;
+}
+
+.receipts__row .stamp {
+  justify-self: start;
+}
+
+.receipts__score,
+.receipts__date {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.receipt__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.receipt__meta {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.receipt__head {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.receipt__head h1 {
+  font-size: 26px;
+  margin: var(--space-3) 0 var(--space-2);
+  max-width: 40ch;
+}
+
+.receipt__product {
+  color: var(--color-muted);
+  margin-bottom: var(--space-4);
+}
+
+.receipt__product .num {
+  margin-left: var(--space-2);
+  font-size: 14px;
+}
+
+.receipt__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.receipt__facts dt,
+.receipt__specs dt {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.receipt__facts dd,
+.receipt__specs dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.receipt__section {
+  margin-top: var(--space-6);
+}
+
+.receipt__section h2 {
+  font-size: 18px;
+  margin-bottom: var(--space-3);
+}
+
+.receipt__section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.receipt__points {
+  white-space: nowrap;
+}
+
+.receipt__scroll {
+  overflow-x: auto;
+}
+
+.receipt__source,
+.receipt__none {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.receipt__list {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.receipt__list li + li {
+  margin-top: var(--space-1);
+}
+
+.receipt__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-6);
+}
+
+.receipt__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+
+.receipt__table th,
+.receipt__table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.receipt__table thead th {
+  border-top: 0;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.receipt__check--met { color: var(--color-buy); }
+.receipt__check--partly { color: var(--color-wait); }
+.receipt__check--not_met { color: var(--color-avoid); }
+.receipt__check--unknown { color: var(--color-muted); }
+
+.receipt__specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.receipt > a:last-child {
+  display: inline-block;
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 720px) {
+  .receipts__row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .receipts__date {
+    grid-column: 1 / -1;
+  }
+
+  .receipt__facts,
+  .receipt__specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receipt__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .receipt__table--wide {
+    min-width: 640px;
+  }
+}
+
+/* A receipt is something people show to a parent or friend: print it cleanly. */
+@media print {
+  .app-header,
+  .app-footer,
+  .receipt__print,
+  .receipt > a:last-child {
+    display: none;
+  }
+
+  .receipt {
+    padding: 0;
+  }
+
+  .receipt__head,
+  .receipt__table {
+    border-color: #999;
+  }
+
+  .receipt__section {
+    break-inside: avoid;
+  }
+}

@@ -19,6 +19,7 @@ from app.schemas.decision import DecideRequest, DecisionResponse
 from app.schemas.research import ResearchResponse
 from app.services.catalogue_service import to_variant_with_product
 from app.services.evidence_service import EvidenceService
+from app.services.receipt_service import ReceiptService, build_content
 from app.services.research_service import ResearchService
 
 
@@ -138,12 +139,11 @@ class AssistantService:
             if variant is None:
                 raise NotFoundError("One of the chosen laptop configurations does not exist.")
             variants.append(to_variant_with_product(variant))
-        ledgers = EvidenceService(self.db)
-        statuses = {
-            str(v.id): {c.claim: c.status for c in ledgers.ledger(v.id).claims} for v in variants
-        }
+        evidence = EvidenceService(self.db)
+        ledgers = {str(v.id): evidence.ledger(v.id) for v in variants}
+        statuses = {vid: {c.claim: c.status for c in ledger.claims} for vid, ledger in ledgers.items()}
         scored = score_comparison(requirements, variants, compare(requirements, variants), statuses)
-        return session, requirements, variants, statuses, scored
+        return session, requirements, variants, ledgers, scored
 
     def compare(self, user: User, session_id: uuid.UUID, variant_ids: list[uuid.UUID]) -> ScoredComparison:
         session, _, _, _, result = self._scored(user, session_id, variant_ids)
@@ -158,13 +158,17 @@ class AssistantService:
         return result
 
     def decide(self, user: User, session_id: uuid.UUID, request: DecideRequest, llm: GeminiClient | None) -> DecisionResponse:
-        session, requirements, variants, statuses, scored = self._scored(user, session_id, request.variant_ids)
+        session, requirements, variants, ledgers, scored = self._scored(user, session_id, request.variant_ids)
+        statuses = {vid: {c.claim: c.status for c in ledger.claims} for vid, ledger in ledgers.items()}
         selected = str(request.selected_variant_id) if request.selected_variant_id else None
         outcome = DecisionAgent(llm).run(requirements, variants, scored, statuses, selected)
+        content = build_content(requirements, variants, scored, ledgers, outcome)
         with transaction(self.db):
             session.status = "decided"
+        receipt = ReceiptService(self.db).save(user, session.id, content)
         return DecisionResponse(
             session_id=str(session.id),
+            receipt_id=str(receipt.id),
             verdict=outcome.verdict,
             explanation=outcome.explanation,
             explanation_source=outcome.explanation_source,

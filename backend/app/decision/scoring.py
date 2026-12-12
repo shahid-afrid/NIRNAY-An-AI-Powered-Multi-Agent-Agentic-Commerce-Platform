@@ -13,7 +13,7 @@ from pydantic import BaseModel
 from app.agents.schemas import IntentExtraction
 from app.decision.comparison import STRETCH, CandidateComparison, ComparisonResult
 from app.decision.rules import HEAVY_USES, derive_targets, target_number, uses
-from app.schemas.product import KEY_SPECS, VariantWithProduct
+from app.schemas.product import KEY_SPECS, VariantWithProduct, spec_label
 from app.services.research_service import has_dedicated_gpu
 
 BASE_WEIGHTS = {
@@ -165,10 +165,11 @@ def evidence_quality(v: VariantWithProduct, claim_statuses: dict[str, str]) -> _
     part = _Part()
     for spec in KEY_SPECS:
         status = claim_statuses.get(spec)
+        name = spec_label(spec)
         if getattr(v, spec) is None or status is None:
-            part.add(None, "", f"Source for {spec.replace('_', ' ')}")
+            part.add(None, "", f"Source for {name.lower()}")
         else:
-            part.add(EVIDENCE_CREDIT[status], f"{spec.replace('_', ' ')}: {status.replace('_', ' ')}", "")
+            part.add(EVIDENCE_CREDIT[status], f"{name}: {status.replace('_', ' ')}", "")
     return part
 
 
@@ -194,7 +195,8 @@ def limitations(req: IntentExtraction, v: VariantWithProduct, claim_statuses: di
     conflicts = sorted(c for c, s in claim_statuses.items() if s == "conflicting")
     if conflicts:
         points = min(len(conflicts) * LIMITATION_POINTS["conflicting_claim"], MAX_CONFLICT_PENALTY)
-        found.append(Limitation(reason=f"Sources disagree on: {', '.join(conflicts)}", points=points))
+        names = ", ".join(spec_label(c).lower() for c in conflicts)
+        found.append(Limitation(reason=f"Sources disagree on: {names}", points=points))
     return found
 
 

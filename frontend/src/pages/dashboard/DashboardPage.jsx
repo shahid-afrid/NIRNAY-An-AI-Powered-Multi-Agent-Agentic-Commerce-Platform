@@ -9,6 +9,7 @@ const SECTIONS = [
     key: 'decision_receipts',
     title: 'Decision receipts',
     empty: 'No receipts yet. Each time NIRNAY gives you a verdict, its receipt is saved here so you can come back to it.',
+    link: { to: '/receipts', text: 'View receipts' },
   },
   {
     key: 'cart_items',
@@ -69,6 +70,11 @@ export default function DashboardPage() {
             <dt>{section.title}</dt>
             <dd className="num dashboard__count">{summary[section.key]}</dd>
             {summary[section.key] === 0 && <dd className="dashboard__empty">{section.empty}</dd>}
+            {summary[section.key] > 0 && section.link && (
+              <dd>
+                <Link to={section.link.to}>{section.link.text}</Link>
+              </dd>
+            )}
           </div>
         ))}
       </dl>

@@ -18,6 +18,9 @@ class DecisionReceipt(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("shopping_sessions.id", ondelete="SET NULL"), index=True
+    )
     variant_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("product_variants.id", ondelete="SET NULL")
     )

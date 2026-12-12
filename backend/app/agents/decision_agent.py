@@ -21,11 +21,23 @@ from app.schemas.product import VariantWithProduct
 
 logger = logging.getLogger(__name__)
 
-HEADLINES = {
-    "BUY": "{sku} fits what you asked for.",
-    "WAIT": "{sku} could fit, but wait until the open points are checked.",
-    "ALTERNATIVE": "{alt} is a better choice for you than {sku}.",
-    "AVOID": "{sku} does not fit what you asked for.",
+TEMPLATES = {
+    "BUY": (
+        "This laptop fits what you asked for.",
+        "It meets the needs you stated, and its price and key specifications are backed by sources.",
+    ),
+    "WAIT": (
+        "This laptop could fit. Check the open points first.",
+        "It may suit you, but some facts that matter for this decision are not confirmed yet.",
+    ),
+    "ALTERNATIVE": (
+        "Another laptop you compared fits you better.",
+        "Among the laptops you compared, another one meets your needs with fewer problems.",
+    ),
+    "AVOID": (
+        "This laptop does not fit what you asked for.",
+        "It misses something you said you need, and none of the laptops compared avoids that.",
+    ),
 }
 
 
@@ -58,10 +70,10 @@ def decision_facts(verdict: VerdictResult, scored: ScoredComparison) -> str:
 
 def template_explanation(verdict: VerdictResult, scored: ScoredComparison) -> DecisionExplanation:
     row = next(c for c in scored.candidates if c.variant_id == verdict.selected_variant_id)
-    headline = HEADLINES[verdict.verdict].format(sku=row.name, alt=verdict.alternative_sku)
+    headline, why = TEMPLATES[verdict.verdict]
     return DecisionExplanation(
-        headline=headline[:160],
-        why=" ".join(f"{r.detail}." for r in verdict.reasons)[:1500],
+        headline=headline,
+        why=why,
         compromises=row.disadvantages[:6],
         missing_information=verdict.missing_evidence[:8],
     )

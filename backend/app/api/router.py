@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routes import assistant, auth, catalogue, dashboard, health
+from app.api.routes import assistant, auth, catalogue, dashboard, health, receipts
 
 api_router = APIRouter()
 api_router.include_router(health.router)
@@ -8,3 +8,4 @@ api_router.include_router(auth.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(catalogue.router)
 api_router.include_router(assistant.router)
+api_router.include_router(receipts.router)

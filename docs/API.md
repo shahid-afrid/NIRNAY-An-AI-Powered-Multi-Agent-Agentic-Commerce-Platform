@@ -183,4 +183,18 @@ Requires a bearer token. Request: `{"variant_ids": [...], "selected_variant_id":
 ALTERNATIVE or AVOID, the selected and any alternative SKU, score, confidence, reasons with the
 rule that fired, missing evidence), `explanation` (headline, why, compromises, missing
 information), `explanation_source` (`gemini` or `template`), `warnings` and the scored
-`comparison`. Errors as for compare, plus `422` when the selected laptop is not compared.
+`comparison`, and `receipt_id` of the Decision Receipt saved for it. Errors as for compare,
+plus `422` when the selected laptop is not compared.
+
+## Decision Receipts
+
+### `GET /api/v1/receipts`
+
+Requires a bearer token. The customer's own receipts, newest first: `id`, `verdict`,
+`created_at`, `product_name`, `score`.
+
+### `GET /api/v1/receipts/{receipt_id}`
+
+Requires a bearer token. The saved receipt (`content`, see `docs/DECISION_ENGINE.md`) and
+`changes_since`: what is different in the catalogue now. Another customer's receipt gives
+`404`.

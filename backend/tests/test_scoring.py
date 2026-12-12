@@ -72,7 +72,7 @@ def test_limitations_are_listed_and_deducted():
     result = scored(req, v, statuses)
     reasons = [item.reason for item in result.limitations]
     assert "Out of stock" in reasons and any("upgraded" in r for r in reasons)
-    assert any("ram_gb" in r for r in reasons)
+    assert "Sources disagree on: memory" in reasons
     assert result.total == sum(c.points for c in result.components) - sum(i.points for i in result.limitations)
 
 

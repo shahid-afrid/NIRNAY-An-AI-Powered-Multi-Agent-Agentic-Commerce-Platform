@@ -85,8 +85,21 @@ this order and every rule that fires is returned as a reason:
 Confidence is high when evidence quality earns at least 75% of its weight and nothing is
 missing, medium from 40%, and low below that.
 
-## Decision Receipt contents
+## Decision Receipts (commit 26, `app/services/receipt_service.py`)
 
-Requirements, budget, intended usage, selected product and exact variant, specifications,
-requirement matching, advantages, disadvantages, risks, price and value assessment,
-alternatives, evidence sources, missing information, final recommendation, reasoning.
+Every verdict saves a receipt in `decision_receipts`, linked to the customer, the shopping
+session and the exact variant. The receipt is a snapshot and is never edited. It records:
+
+- the requirements as they stood, the product and exact variant, and its specifications;
+- each requirement check, the score components with their points, and deducted limitations;
+- advantages, disadvantages and risks (limitations, unconfirmed requirements, price problems);
+- the price on record with its evidence status and the value-for-money assessment;
+- the other laptops compared, with their scores;
+- every evidence record behind the laptop: claim, value, source, link, check date and status;
+- missing information, the verdict with every rule that fired, and the explanation with where it
+  came from (`gemini` or `template`);
+- `rules_version`, so a receipt can be read against the rules that produced it.
+
+Reopening a receipt compares it with the catalogue today and lists what changed (price,
+stock, or the configuration being removed), because an old verdict must not pass for a
+current one. Receipts can be printed or saved as PDF from the receipt page.

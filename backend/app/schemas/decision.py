@@ -20,6 +20,7 @@ class DecideRequest(BaseModel):
 
 class DecisionResponse(BaseModel):
     session_id: str
+    receipt_id: str
     verdict: VerdictResult
     explanation: DecisionExplanation
     explanation_source: str

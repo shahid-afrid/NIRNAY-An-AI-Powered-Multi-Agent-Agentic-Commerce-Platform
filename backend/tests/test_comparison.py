@@ -87,7 +87,7 @@ def test_compare_endpoint_saves_and_checks_input(client, db):
     ram = {r["sku"]: next(c["status"] for c in r["checks"] if c["key"] == "ram") for r in body["candidates"]}
     assert ram == {"SKU-A": "met", "SKU-B": "not_met"}
     assert [s["sku"] for s in body["scores"]] == ["SKU-A", "SKU-B"]
-    assert "Source for listed price" in body["scores"][0]["missing_evidence"]
+    assert "Source for price" in body["scores"][0]["missing_evidence"]
     stored = db.query(ProductComparison).one()
     assert stored.result["scores"][0]["sku"] == "SKU-A"
 
