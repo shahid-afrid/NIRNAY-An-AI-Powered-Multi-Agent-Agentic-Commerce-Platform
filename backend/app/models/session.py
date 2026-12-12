@@ -1,6 +1,7 @@
 import uuid
+from datetime import datetime
 
-from sqlalchemy import Boolean, ForeignKey, String, Text
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -48,3 +49,25 @@ class ProductComparison(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     variant_ids: Mapped[list] = mapped_column(JSONB)
     result: Mapped[dict] = mapped_column(JSONB)
+
+
+class AgentExecutionLog(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """One agent step of one journey run, kept so a customer (and we) can see what ran and why."""
+
+    __tablename__ = "agent_execution_logs"
+    __table_args__ = (
+        CheckConstraint("status IN ('completed','failed','skipped')", name="status_valid"),
+        CheckConstraint("duration_ms >= 0", name="duration_non_negative"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("shopping_sessions.id", ondelete="CASCADE"), index=True
+    )
+    run_id: Mapped[uuid.UUID] = mapped_column(index=True)
+    agent: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(12))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    duration_ms: Mapped[int] = mapped_column(Integer)
+    detail: Mapped[str] = mapped_column(String(300), default="")
+    error_code: Mapped[str | None] = mapped_column(String(50))

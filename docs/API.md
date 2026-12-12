@@ -212,8 +212,15 @@ result, the `decision` with its `receipt_id`, `next_actions` for the verdict, th
 a purchase step, the `checkout` summary (lines, total, blockers, notices, sandbox notice), the
 `ownership` overview for `track`, `awaiting` (what NIRNAY needs from the customer to go on, such as
 `requirements` or `change_requirements`), `error` (agent, code and message when a step failed)
-and `steps` (each agent that ran, its status, start time, duration and a short detail).
+and `steps` (each agent that ran, its status, start time, duration and a short detail), plus the
+`run_id` under which the steps are saved.
 
 The response is `200` even when a step fails, because earlier steps (for example a saved
 requirement) still count; check `error`. Without Gemini, a free-text message gives the error
 `ai_unavailable`; the requirement form keeps working.
+
+### `GET /api/v1/assistant/sessions/{session_id}/activity`
+
+Requires a bearer token. The saved agent steps for the customer's own session, newest first:
+`run_id`, `agent`, `status`, `started_at`, `duration_ms`, `detail`, `error_code`. Another
+customer's session gives `404`.

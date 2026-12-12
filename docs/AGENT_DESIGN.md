@@ -134,3 +134,10 @@ Decision Receipt and with the price at that moment, so checkout can show any cha
   `awaiting: approval`. The journey never places an order or starts a payment by itself.
 - Every summary is marked as a sandbox checkout: no real order is placed and no money moves.
 - With the goal `track`, only the Ownership node runs and lists the customer's own orders.
+
+### Execution tracking (commit 32)
+
+Every journey run gets a `run_id`, and each agent step is saved in `agent_execution_logs`
+(agent, status, start time, duration, short detail, error code on failure), linked to the
+customer and the session. `GET /assistant/sessions/{id}/activity` shows a session's steps to its
+owner only. The log never stores prompts, model output or personal details beyond the ids.

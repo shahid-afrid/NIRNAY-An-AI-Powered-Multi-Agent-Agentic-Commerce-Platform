@@ -1,10 +1,16 @@
-"""Runs a customer request through the LangGraph workflow and reports what happened."""
+"""Runs a customer request through the LangGraph workflow, records every step, and reports
+what happened."""
 
+import uuid
+from datetime import datetime
+
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db.transaction import transaction
 from app.llm.client import GeminiClient
-from app.models import User
-from app.schemas.journey import JourneyRequest, JourneyResponse
+from app.models import AgentExecutionLog, User
+from app.schemas.journey import ActivityStep, JourneyRequest, JourneyResponse
 from app.workflow.graph import build_workflow
 from app.workflow.nodes import AgentNodes
 
@@ -33,7 +39,10 @@ class JourneyService:
             "confirmed_despite_verdict": request.confirm_despite_verdict,
             "steps": [],
         })
+        run_id = uuid.uuid4()
+        self.record(user, state, run_id)
         return JourneyResponse(
+            run_id=str(run_id),
             session_id=state.get("session_id"),
             goal=request.goal,
             requirements=state.get("requirements") or None,
@@ -50,3 +59,28 @@ class JourneyService:
             error=state.get("error"),
             steps=state["steps"],
         )
+
+    def record(self, user: User, state: dict, run_id: uuid.UUID) -> None:
+        session_id = uuid.UUID(state["session_id"]) if state.get("session_id") else None
+        error = state.get("error") or {}
+        with transaction(self.db):
+            for step in state["steps"]:
+                self.db.add(AgentExecutionLog(
+                    user_id=user.id,
+                    session_id=session_id,
+                    run_id=run_id,
+                    agent=step["agent"],
+                    status=step["status"],
+                    started_at=datetime.fromisoformat(step["started_at"]),
+                    duration_ms=step["duration_ms"],
+                    detail=step["detail"][:300],
+                    error_code=error.get("code") if step["status"] == "failed" else None,
+                ))
+
+    def activity(self, session_id: uuid.UUID) -> list[ActivityStep]:
+        logs = self.db.scalars(
+            select(AgentExecutionLog)
+            .where(AgentExecutionLog.session_id == session_id)
+            .order_by(AgentExecutionLog.started_at.desc())
+        )
+        return [ActivityStep.model_validate(log) for log in logs]

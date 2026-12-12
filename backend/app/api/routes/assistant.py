@@ -8,7 +8,7 @@ from app.decision.scoring import ScoredComparison
 from app.llm.client import GeminiClient, get_llm_client, get_optional_llm_client
 from app.schemas.assistant import AssistantMessage, RequirementsResponse, RequirementsUpdate
 from app.schemas.decision import DecideRequest, DecisionResponse
-from app.schemas.journey import JourneyRequest, JourneyResponse
+from app.schemas.journey import ActivityStep, JourneyRequest, JourneyResponse
 from app.schemas.research import CompareRequest, ResearchResponse
 from app.services.assistant_service import AssistantService
 from app.services.journey_service import JourneyService
@@ -59,3 +59,10 @@ def decide(session_id: uuid.UUID, payload: DecideRequest, user: CurrentUser, db:
 def journey(payload: JourneyRequest, user: CurrentUser, db: DbSession, llm: OptionalLLM):
     """Run the request through the agent workflow. Partial progress and any error are reported."""
     return JourneyService(db).run(user, payload, llm)
+
+
+@router.get("/sessions/{session_id}/activity", response_model=list[ActivityStep])
+def session_activity(session_id: uuid.UUID, user: CurrentUser, db: DbSession):
+    """Which agents ran for this session, newest first, with how each step ended."""
+    AssistantService(db).get_session(user, session_id)  # 404 unless it is the customer's own session
+    return JourneyService(db).activity(session_id)

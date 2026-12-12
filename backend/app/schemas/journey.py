@@ -1,7 +1,8 @@
 import uuid
+from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class JourneyRequest(BaseModel):
@@ -31,6 +32,7 @@ class JourneyStep(BaseModel):
 
 
 class JourneyResponse(BaseModel):
+    run_id: str
     session_id: str | None
     goal: str
     requirements: dict | None
@@ -46,3 +48,15 @@ class JourneyResponse(BaseModel):
     awaiting: str | None
     error: dict | None
     steps: list[JourneyStep]
+
+
+class ActivityStep(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    run_id: uuid.UUID
+    agent: str
+    status: str
+    started_at: datetime
+    duration_ms: int
+    detail: str
+    error_code: str | None
