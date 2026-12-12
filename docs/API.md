@@ -236,3 +236,8 @@ All cart endpoints need a bearer token and act only on the customer's own cart.
 | `PATCH /api/v1/cart/items/{id}` | `{"quantity": 1-3}` |
 | `DELETE /api/v1/cart/items/{id}` | Removes the item |
 | `GET /api/v1/cart/items/{id}/price` | Observed shop offers and the deal check (see `docs/AGENT_DESIGN.md`) |
+
+### `PUT /api/v1/catalogue/variants/{variant_id}/sandbox-stock`
+
+Admin key required (`X-Admin-Key`). Request: `{"units": 0-1000}`. Sets the sandbox store's test
+stock for a laptop and returns the variant.

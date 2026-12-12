@@ -3,6 +3,7 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Query, status
+from pydantic import BaseModel, Field
 
 from app.api.deps import DbSession
 from app.core.config import get_settings
@@ -75,3 +76,13 @@ def get_evidence(variant_id: uuid.UUID, db: DbSession):
 )
 def add_evidence(variant_id: uuid.UUID, payload: EvidenceCreate, db: DbSession):
     return EvidenceService(db).add(variant_id, payload)
+
+
+class SandboxStock(BaseModel):
+    units: int = Field(ge=0, le=1000)
+
+
+@router.put("/variants/{variant_id}/sandbox-stock", response_model=VariantRead, dependencies=[AdminOnly])
+def set_sandbox_stock(variant_id: uuid.UUID, payload: SandboxStock, db: DbSession):
+    """Set how many units the sandbox store holds. This is test inventory, not real shop stock."""
+    return CatalogueService(db).set_sandbox_stock(variant_id, payload.units)

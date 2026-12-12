@@ -9,7 +9,7 @@ from tests.fakes.llm import ScriptedLLM
 SLOW = LLMTimeoutError("slow")
 SPECS = dict(processor="Intel Core Ultra 5 125H", cpu_cores=14, ram_gb=16, storage_gb=512, gpu="Intel Arc Graphics",
              display_size_in=Decimal("14"), battery_wh=Decimal("57"), weight_kg=Decimal("1.46"),
-             listed_price=Decimal("65000"), availability="in_stock")
+             listed_price=Decimal("65000"), availability="in_stock", sandbox_stock_units=5)
 
 
 def sign_in(client):

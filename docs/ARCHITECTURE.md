@@ -85,3 +85,16 @@ GPU, out of stock) exclude a variant only when its data clearly fails them; unkn
 excludes. Each candidate carries its price fit (`within_budget`, `over_budget_stretch`,
 `price_unknown`, `no_budget`), its evidence claims, and its missing, conflicting and outdated
 claims.
+
+## Sandbox store inventory (commit 36)
+
+`product_variants.sandbox_stock_units` is the stock of the NIRNAY sandbox store, which exists so
+the sandbox checkout can be tried end to end. It is test inventory, not real shop stock (that is
+`availability`, taken from sources). `NULL` means the sandbox store does not sell the laptop.
+The seed gives each seeded laptop 5 units; admins can change it with
+`PUT /catalogue/variants/{id}/sandbox-stock`.
+
+`InventoryService.take` locks the variant rows with `SELECT ... FOR UPDATE`, always in id order
+so two checkouts cannot deadlock, checks every line and only then decrements, all inside the
+order's transaction. A second buyer of the last unit waits for the first and is then refused.
+The cart refuses quantities above what is left, and checkout lists stock problems as blockers.

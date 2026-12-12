@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.models import ProductVariant, User
 from app.schemas.checkout import CheckoutLine, CheckoutSummary
 from app.services.cart_service import CartService
+from app.services.inventory_service import stock_problem
 
 
 def _rupees(amount: Decimal) -> str:
@@ -39,10 +40,11 @@ class CheckoutService:
                         f"{name} is {_rupees(abs(change))} {direction} since you added it "
                         f"({_rupees(item.price_at_add)} to {_rupees(price)})."
                     )
+            problem = stock_problem(v, item.quantity)
+            if problem:
+                blockers.append(problem)
             if v.availability == "out_of_stock":
-                blockers.append(f"{name} is out of stock.")
-            elif v.availability in ("limited", "unknown"):
-                notices.append(f"Stock for {name} is {v.availability.replace('_', ' ')}.")
+                blockers.append(f"Shops list {name} as out of stock.")
             lines.append(CheckoutLine(
                 variant_id=v.id, sku=v.sku, name=name, quantity=item.quantity, unit_price=price,
                 price_at_add=item.price_at_add, price_change=change,

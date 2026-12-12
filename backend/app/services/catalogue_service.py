@@ -72,3 +72,11 @@ class CatalogueService:
         skus = [v.sku for v in variants]
         if len(skus) != len(set(skus)) or any(self.variants.sku_exists(s) for s in skus):
             raise ConflictError("A variant with this SKU already exists.", code="sku_exists")
+
+    def set_sandbox_stock(self, variant_id: uuid.UUID, units: int) -> ProductVariant:
+        variant = self.db.get(ProductVariant, variant_id)
+        if variant is None:
+            raise NotFoundError("Laptop configuration not found.")
+        with transaction(self.db):
+            variant.sandbox_stock_units = units
+        return variant

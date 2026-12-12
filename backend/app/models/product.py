@@ -56,6 +56,9 @@ class ProductVariant(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "availability IN ('in_stock','limited','out_of_stock','unknown')", name="availability_valid"
         ),
         CheckConstraint("data_status IN ('complete','incomplete','unverified')", name="data_status_valid"),
+        CheckConstraint(
+            "sandbox_stock_units IS NULL OR sandbox_stock_units >= 0", name="sandbox_stock_non_negative"
+        ),
     )
 
     product_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("products.id", ondelete="CASCADE"), index=True)
@@ -83,6 +86,8 @@ class ProductVariant(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     currency: Mapped[str] = mapped_column(String(3), default="INR", server_default="INR")
     merchant: Mapped[str | None] = mapped_column(String(120))
     availability: Mapped[str] = mapped_column(String(20), default="unknown", server_default="unknown")
+    # Units the NIRNAY sandbox store can sell. Not real shop stock; None means not sold here.
+    sandbox_stock_units: Mapped[int | None] = mapped_column(Integer)
     image_url: Mapped[str | None] = mapped_column(Text)
     data_status: Mapped[str] = mapped_column(String(20), default="unverified", server_default="unverified")
     last_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

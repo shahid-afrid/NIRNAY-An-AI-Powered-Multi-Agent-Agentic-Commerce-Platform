@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 DATA_FILE = Path(__file__).with_name("laptops.json")
 PRICE_FRESH_FOR = timedelta(days=30)
 
+SANDBOX_STOCK_UNITS = 5
+
 
 def _ts(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -96,6 +98,8 @@ def build_variant(raw: dict, sources: dict, now: datetime) -> ProductVariant:
     variant = ProductVariant(
         **validated.model_dump(exclude={"data_status", "last_verified_at", "availability"}),
         availability="unknown",
+        # Stock of the sandbox store only, so the sandbox checkout can be tried. Not real shop stock.
+        sandbox_stock_units=SANDBOX_STOCK_UNITS,
         data_status=data_status,
         last_verified_at=max(e.retrieved_at for e in evidence),
     )

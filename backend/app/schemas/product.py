@@ -95,6 +95,7 @@ class VariantRead(VariantCreate):
     id: uuid.UUID
     product_id: uuid.UUID
     currency: str
+    sandbox_stock_units: int | None = None  # test inventory of the sandbox store, not shop stock
 
     @computed_field
     @property

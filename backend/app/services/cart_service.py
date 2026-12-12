@@ -10,6 +10,7 @@ from app.core.errors import AppError, ConflictError, NotFoundError
 from app.db.transaction import transaction
 from app.models import Cart, CartItem, DecisionReceipt, ProductVariant, User
 from app.schemas.cart import CartLine, CartView
+from app.services.inventory_service import stock_problem
 
 # A laptop is rarely bought in bulk; a low cap stops a slipped digit from becoming a large order.
 MAX_QUANTITY = 3
@@ -58,6 +59,10 @@ class CartService:
         if not 1 <= quantity <= MAX_QUANTITY:
             raise AppError(f"Choose a quantity from 1 to {MAX_QUANTITY}.", code="invalid_quantity")
         item = self.item(user, item_id)
+        variant = self.db.get(ProductVariant, item.variant_id)
+        problem = stock_problem(variant, quantity)
+        if problem and variant.sandbox_stock_units:  # only refuse more than is left; checkout reports the rest
+            raise ConflictError(problem, code="insufficient_stock")
         with transaction(self.db):
             item.quantity = quantity
         return self.view(user)
