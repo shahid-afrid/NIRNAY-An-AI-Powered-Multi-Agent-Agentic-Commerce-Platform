@@ -27,8 +27,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 18 | AI | feat: add agent prompt management | Done | 2026-12-12 02:42 | d766ac1 |
 | 19 | AI | feat: build intent agent | Done | 2026-12-12 03:17 | 76d43ef |
 | 20 | AI | feat: build requirement collection interface | Done | 2026-12-12 03:52 | a1b6797 |
-| 21 | Decision | feat: implement product research service | Done | see git log | see git log |
-| 22 | Decision | feat: build research agent | Pending |  |  |
+| 21 | Decision | feat: implement product research service | Done | 2026-12-12 04:27 | 57078b0 |
+| 22 | Decision | feat: build research agent | Done | see git log | see git log |
 | 23 | Decision | feat: implement product comparison engine | Pending |  |  |
 | 24 | Decision | feat: implement decision scoring engine | Pending |  |  |
 | 25 | Decision | feat: build decision agent | Pending |  |  |
@@ -81,3 +81,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 19: Intent Agent, budget grounding, sessions and requirement snapshots, `POST /assistant/intent`. Checks: pytest (80 passed); agent tests use a scripted model (no live Gemini call); API tests cover session continuation, ownership, timeout and missing key.
 - Commit 20: requirement collection screen, session read and correction endpoints. Checks: pytest (83 passed), Vitest (10 passed), build and lint clean, screen rendered in Chrome at 1440px and 390px with a mocked API response.
 - Commit 21: catalogue research service with price fit, exclusions and evidence per candidate; research spec. Checks: pytest (88 passed) incl. budget stretch, exclusion, missing-data and evidence tests.
+- Commit 22: Research Agent with optional grounded summary, research endpoint. Checks: pytest (93 passed) incl. rejected ungrounded summary, AI failure and no-Gemini paths; scripted model, no live Gemini call.

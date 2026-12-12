@@ -81,3 +81,11 @@ class GeminiClient:
 def get_llm_client() -> GeminiClient:
     """FastAPI dependency. Raises LLMNotConfiguredError when no API key is set."""
     return GeminiClient()
+
+
+def get_optional_llm_client() -> GeminiClient | None:
+    """For features that work without AI (they just skip the generated text)."""
+    try:
+        return get_llm_client()
+    except LLMNotConfiguredError:
+        return None

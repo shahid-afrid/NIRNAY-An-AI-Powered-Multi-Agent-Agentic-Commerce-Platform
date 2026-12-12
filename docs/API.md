@@ -157,3 +157,11 @@ Requires a bearer token. Saves the customer's corrected requirements as a new sn
 `source: "customer_edit"`; earlier snapshots are kept. Request: `{"requirements": {...}}` with the
 same fields as the Intent Agent output. Clearing an essential (budget, main use) makes the
 session incomplete again.
+
+### `POST /api/v1/assistant/sessions/{session_id}/research`
+
+Requires a bearer token and complete requirements (`400 requirements_incomplete` otherwise).
+Runs the Research Agent and returns the catalogue candidates with their evidence, exclusion
+counts and notes. `summary` is a short written summary from Gemini when it is configured and the
+summary passed the grounding check; otherwise it is `null` and `summary_status` says why
+(`unavailable` or `rejected`). The candidates never depend on Gemini.

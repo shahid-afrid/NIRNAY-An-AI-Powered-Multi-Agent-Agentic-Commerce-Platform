@@ -52,3 +52,13 @@ Output: validated `IntentExtraction`, follow-up questions, missing essentials, d
 - Budget and main use are essential; missing ones always produce a plain question.
 - New answers merge into earlier requirements; an unsaid field never erases a known one.
 - Every turn is stored in `customer_requirements` with the prompt version.
+
+## Research Agent (commit 22)
+
+`app/agents/research_agent.py`. Input: complete requirements. Output: the research service's
+candidates (unchanged), and optionally a Gemini summary.
+
+- Gemini receives only the candidates' facts and may describe them; it cannot add or remove
+  candidates.
+- A summary that contains a number not present in the facts is rejected (`summary_status:
+  rejected`). A Gemini failure or missing key gives `unavailable`; the research still returns.

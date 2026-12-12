@@ -4,13 +4,15 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.api.deps import CurrentUser, DbSession
-from app.llm.client import GeminiClient, get_llm_client
+from app.llm.client import GeminiClient, get_llm_client, get_optional_llm_client
 from app.schemas.assistant import AssistantMessage, RequirementsResponse, RequirementsUpdate
+from app.schemas.research import ResearchResponse
 from app.services.assistant_service import AssistantService
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
 LLM = Annotated[GeminiClient, Depends(get_llm_client)]
+OptionalLLM = Annotated[GeminiClient | None, Depends(get_optional_llm_client)]
 
 
 @router.post("/intent", response_model=RequirementsResponse)
@@ -29,3 +31,9 @@ def get_requirements(session_id: uuid.UUID, user: CurrentUser, db: DbSession):
 def correct_requirements(session_id: uuid.UUID, payload: RequirementsUpdate, user: CurrentUser, db: DbSession):
     """The customer's own correction. Stored as a new snapshot; nothing is overwritten."""
     return AssistantService(db).correct(user, session_id, payload.requirements)
+
+
+@router.post("/sessions/{session_id}/research", response_model=ResearchResponse)
+def research(session_id: uuid.UUID, user: CurrentUser, db: DbSession, llm: OptionalLLM):
+    """Research Agent: catalogue candidates with evidence; a written summary when Gemini is available."""
+    return AssistantService(db).research(user, session_id, llm)

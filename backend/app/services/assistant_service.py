@@ -4,12 +4,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents.intent_agent import ESSENTIAL_QUESTIONS, IntentAgent
+from app.agents.research_agent import ResearchAgent
 from app.agents.schemas import IntentExtraction
-from app.core.errors import NotFoundError
+from app.core.errors import AppError, NotFoundError
 from app.db.transaction import transaction
 from app.llm.client import GeminiClient
 from app.models import CustomerRequirement, ShoppingSession, User
 from app.schemas.assistant import RequirementsResponse
+from app.schemas.research import ResearchResponse
+from app.services.research_service import ResearchService
 
 
 class AssistantService:
@@ -95,3 +98,23 @@ class AssistantService:
             )
             session.status = "ready" if not missing else "collecting"
         return self.to_response(session)
+
+    def research(self, user: User, session_id: uuid.UUID, llm: GeminiClient | None) -> ResearchResponse:
+        session = self.get_session(user, session_id)
+        current = self.to_response(session)
+        if not current.is_complete:
+            raise AppError(
+                "NIRNAY needs your budget and main use before it can research laptops.",
+                code="requirements_incomplete",
+            )
+        outcome = ResearchAgent(ResearchService(self.db), llm).run(current.requirements)
+        with transaction(self.db):
+            session.status = "researched"
+        return ResearchResponse(
+            session_id=str(session.id),
+            research=outcome.research,
+            summary=outcome.summary.summary if outcome.summary else None,
+            gaps=outcome.summary.gaps if outcome.summary else [],
+            summary_status=outcome.summary_status,
+            warnings=outcome.warnings,
+        )

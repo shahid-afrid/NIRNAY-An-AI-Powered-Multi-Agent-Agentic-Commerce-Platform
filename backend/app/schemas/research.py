@@ -24,3 +24,12 @@ class ResearchResult(BaseModel):
     catalogue_size: int
     notes: list[str]
     budget_stretch_inr: Decimal | None = None
+
+
+class ResearchResponse(BaseModel):
+    session_id: str
+    research: ResearchResult
+    summary: str | None
+    gaps: list[str]
+    summary_status: str
+    warnings: list[str]
