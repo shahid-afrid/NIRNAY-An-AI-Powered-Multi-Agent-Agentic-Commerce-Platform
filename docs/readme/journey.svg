@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="title desc">
+  <title id="title">One journey, six agents</title>
+  <desc id="desc">Intent, Research and Decision turn your needs into a verdict and a Decision Receipt. Shopping, Checkout and Ownership take you from the cart to a sandbox order you approved and then to warranty and return tracking. Python decides; Gemini only reads and writes words.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#58616b"/>
+    </marker>
+    <style>
+      .sans { font-family: 'IBM Plex Sans', 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .card { fill: #ffffff; stroke: #dde1e5; }
+      .num { fill: #123c46; }
+      .name { font-size: 21px; font-weight: 600; fill: #14181c; }
+      .role { font-size: 15px; fill: #3b434b; }
+      .label { font-size: 12px; fill: #7a838d; }
+      .out { font-size: 15px; font-weight: 600; fill: #123c46; }
+      .flow { stroke: #58616b; stroke-width: 1.5; fill: none; }
+      .tag { font-size: 12px; fill: #58616b; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="660" rx="16" fill="#f3f4f5"/>
+  <text x="56" y="62" class="sans" font-size="26" font-weight="600" fill="#14181c">One journey, six agents</text>
+  <text x="56" y="90" class="sans" font-size="16" fill="#58616b">Each agent does one job. Python makes every decision; Gemini only reads and writes words.</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="56" y="120" width="344" height="180" rx="8" class="card"/>
+    <rect x="80" y="144" width="26" height="26" rx="4" class="num"/>
+    <text x="93" y="162" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">1</text>
+    <text x="118" y="164" class="sans name">Intent</text>
+    <circle cx="256" cy="157" r="4" fill="#123c46"/><text x="266" y="161" class="sans tag">Gemini reads</text>
+    <text x="80" y="204" class="sans role">Turns your words into exact needs</text>
+    <text x="80" y="226" class="sans role">and asks about anything missing.</text>
+    <text x="80" y="262" class="mono label">produces</text>
+    <text x="80" y="282" class="sans out">Requirements</text>
+  </g>
+  <path d="M404 210H460" class="flow" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="464" y="120" width="344" height="180" rx="8" class="card"/>
+    <rect x="488" y="144" width="26" height="26" rx="4" class="num"/>
+    <text x="501" y="162" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">2</text>
+    <text x="526" y="164" class="sans name">Research</text>
+    <circle cx="664" cy="157" r="4" fill="#123c46"/><text x="674" y="161" class="sans tag">Gemini summarises</text>
+    <text x="488" y="204" class="sans role">Finds exact configurations, with</text>
+    <text x="488" y="226" class="sans role">a source for every spec and price.</text>
+    <text x="488" y="262" class="mono label">produces</text>
+    <text x="488" y="282" class="sans out">Candidates and evidence</text>
+  </g>
+  <path d="M812 210H868" class="flow" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="872" y="120" width="344" height="180" rx="8" fill="#ffffff" stroke="#123c46" stroke-width="2"/>
+    <rect x="896" y="144" width="26" height="26" rx="4" class="num"/>
+    <text x="909" y="162" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">3</text>
+    <text x="934" y="164" class="sans name">Decision</text>
+    <circle cx="1072" cy="157" r="4" fill="#123c46"/><text x="1082" y="161" class="sans tag">Gemini explains</text>
+    <text x="896" y="204" class="sans role">Scores each one with fixed weights</text>
+    <text x="896" y="226" class="sans role">and stamps exactly one verdict.</text>
+    <text x="896" y="262" class="mono label">produces</text>
+    <text x="896" y="282" class="sans out">Verdict and Decision Receipt</text>
+  </g>
+
+  <!-- Row change -->
+  <path d="M1044 304V330H228V352" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="56" y="356" width="344" height="180" rx="8" class="card"/>
+    <rect x="80" y="380" width="26" height="26" rx="4" class="num"/>
+    <text x="93" y="398" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">4</text>
+    <text x="118" y="400" class="sans name">Shopping</text>
+    <circle cx="256" cy="393" r="4" fill="none" stroke="#7a838d" stroke-width="1.5"/><text x="266" y="397" class="sans tag">No AI</text>
+    <text x="80" y="440" class="sans role">Keeps the exact variant, its stock</text>
+    <text x="80" y="462" class="sans role">and the age of its price in view.</text>
+    <text x="80" y="498" class="mono label">produces</text>
+    <text x="80" y="518" class="sans out">Cart with price checks</text>
+  </g>
+  <path d="M404 446H416M452 446H460" class="flow"/>
+  <path d="M452 446H460" class="flow" marker-end="url(#arrow)"/>
+  <!-- Approval gate -->
+  <circle cx="434" cy="446" r="17" fill="#123c46"/>
+  <path d="M428 444v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="425" y="443" width="18" height="12" rx="2" fill="#ffffff"/>
+  <g>
+    <rect x="464" y="356" width="344" height="180" rx="8" class="card"/>
+    <rect x="488" y="380" width="26" height="26" rx="4" class="num"/>
+    <text x="501" y="398" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">5</text>
+    <text x="526" y="400" class="sans name">Checkout</text>
+    <circle cx="664" cy="393" r="4" fill="none" stroke="#7a838d" stroke-width="1.5"/><text x="674" y="397" class="sans tag">No AI</text>
+    <text x="488" y="440" class="sans role">Rechecks price and stock, then</text>
+    <text x="488" y="462" class="sans role">places only the order you approved.</text>
+    <text x="488" y="498" class="mono label">produces</text>
+    <text x="488" y="518" class="sans out">Sandbox order, no money moves</text>
+  </g>
+  <path d="M812 446H868" class="flow" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="872" y="356" width="344" height="180" rx="8" class="card"/>
+    <rect x="896" y="380" width="26" height="26" rx="4" class="num"/>
+    <text x="909" y="398" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">6</text>
+    <text x="934" y="400" class="sans name">Ownership</text>
+    <circle cx="1072" cy="393" r="4" fill="#123c46"/><text x="1082" y="397" class="sans tag">Gemini answers</text>
+    <text x="896" y="440" class="sans role">Tracks warranty and return dates</text>
+    <text x="896" y="462" class="sans role">and answers questions from records.</text>
+    <text x="896" y="498" class="mono label">produces</text>
+    <text x="896" y="518" class="sans out">Ownership dashboard</text>
+  </g>
+
+  <!-- Approval note -->
+  <path d="M434 466V576" stroke="#123c46" stroke-width="1.5"/>
+  <circle cx="434" cy="576" r="3" fill="#123c46"/>
+  <text x="446" y="582" class="sans" font-size="15" font-weight="600" fill="#123c46">You approve the exact cart first.</text>
+  <text x="446" y="604" class="sans" font-size="14" fill="#58616b">Approval lasts 15 minutes, works once, and covers only that cart. Repeated clicks never create a second order.</text>
+
+  <!-- Legend -->
+  <circle cx="64" cy="637" r="4" fill="#123c46"/>
+  <text x="76" y="641" class="sans" font-size="13" fill="#58616b">Gemini only turns words into data or data into words, and its output is checked</text>
+  <circle cx="574" cy="637" r="4" fill="none" stroke="#7a838d" stroke-width="1.5"/>
+  <text x="586" y="641" class="sans" font-size="13" fill="#58616b">No AI: rules, SQL and Python</text>
+  <text x="1224" y="641" text-anchor="end" class="mono" font-size="12" fill="#7a838d">coordinated by a LangGraph workflow</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc">
+  <title id="title">NIRNAY: Don't just buy. Know why.</title>
+  <desc id="desc">NIRNAY gives every laptop it reviews one of four verdicts: BUY, WAIT, ALTERNATIVE or AVOID, each backed by evidence and fixed rules.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+    <style>
+      .sans { font-family: 'IBM Plex Sans', 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="440" rx="16" fill="#123c46"/>
+  <rect width="1280" height="440" rx="16" fill="url(#grid)"/>
+
+  <!-- Brand -->
+  <rect x="72" y="64" width="40" height="40" rx="6" fill="#ffffff"/>
+  <text x="92" y="92" text-anchor="middle" class="sans" font-size="21" font-weight="600" fill="#123c46">N</text>
+  <text x="128" y="93" class="sans" font-size="22" font-weight="600" letter-spacing="5" fill="#ffffff">NIRNAY</text>
+
+  <!-- Headline -->
+  <text x="70" y="192" class="sans" font-size="62" font-weight="600" fill="#ffffff">Don't just buy.</text>
+  <text x="70" y="262" class="sans" font-size="62" font-weight="600" fill="#9fd3c7">Know why.</text>
+
+  <text x="72" y="314" class="sans" font-size="19" fill="#cfe0e3">Six agents turn what you need into a verdict on an</text>
+  <text x="72" y="342" class="sans" font-size="19" fill="#cfe0e3">exact laptop, with a source behind every claim.</text>
+  <text x="72" y="388" class="mono" font-size="13" letter-spacing="0.5" fill="#8fb3bb">FastAPI · React · PostgreSQL · LangGraph · Gemini · laptops for India</text>
+
+  <!-- Receipt sheet -->
+  <g transform="rotate(-1.5 954 220)">
+    <rect x="684" y="62" width="548" height="328" rx="8" fill="#0a262d" opacity="0.55"/>
+    <rect x="676" y="52" width="548" height="328" rx="8" fill="#ffffff"/>
+    <text x="704" y="90" class="mono" font-size="12" fill="#58616b">Decision receipt</text>
+    <text x="1196" y="90" text-anchor="end" class="mono" font-size="12" fill="#7a838d">one of four verdicts</text>
+    <line x1="704" y1="106" x2="1196" y2="106" stroke="#dde1e5"/>
+
+    <rect x="704" y="124" width="140" height="32" rx="3" fill="#2b6e4a" fill-opacity="0.07" stroke="#2b6e4a" stroke-width="2"/>
+    <text x="774" y="145" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="2" fill="#2b6e4a">BUY</text>
+    <text x="864" y="137" class="sans" font-size="16" font-weight="600" fill="#14181c">It fits you, on checked evidence</text>
+    <text x="864" y="157" class="sans" font-size="13" fill="#58616b">scores 60+, current price, every need confirmed</text>
+    <line x1="704" y1="174" x2="1196" y2="174" stroke="#eef0f2"/>
+
+    <rect x="704" y="190" width="140" height="32" rx="3" fill="#8a5a00" fill-opacity="0.07" stroke="#8a5a00" stroke-width="2"/>
+    <text x="774" y="211" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="2" fill="#8a5a00">WAIT</text>
+    <text x="864" y="203" class="sans" font-size="16" font-weight="600" fill="#14181c">Right laptop, not yet</text>
+    <text x="864" y="223" class="sans" font-size="13" fill="#58616b">price not current, a need unconfirmed, or under 60</text>
+    <line x1="704" y1="240" x2="1196" y2="240" stroke="#eef0f2"/>
+
+    <rect x="704" y="256" width="140" height="32" rx="3" fill="#2a5592" fill-opacity="0.07" stroke="#2a5592" stroke-width="2"/>
+    <text x="774" y="277" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="1" fill="#2a5592">ALTERNATIVE</text>
+    <text x="864" y="269" class="sans" font-size="16" font-weight="600" fill="#14181c">Another one fits you better</text>
+    <text x="864" y="289" class="sans" font-size="13" fill="#58616b">a laptop you compared scores 8+ points higher</text>
+    <line x1="704" y1="306" x2="1196" y2="306" stroke="#eef0f2"/>
+
+    <rect x="704" y="322" width="140" height="32" rx="3" fill="#a83b37" fill-opacity="0.07" stroke="#a83b37" stroke-width="2"/>
+    <text x="774" y="343" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="2" fill="#a83b37">AVOID</text>
+    <text x="864" y="335" class="sans" font-size="16" font-weight="600" fill="#14181c">Do not buy this one</text>
+    <text x="864" y="355" class="sans" font-size="13" fill="#58616b">misses a must-have, 10%+ over budget, or under 35</text>
+  </g>
+</svg>

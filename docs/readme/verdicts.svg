@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="632" viewBox="0 0 1280 632" role="img" aria-labelledby="title desc">
+  <title id="title">Four verdicts, checked in order</title>
+  <desc id="desc">Rule 1: if your pick misses a must-have, costs over 10% more than your budget or scores under 35, the verdict is ALTERNATIVE when a compared laptop avoids those problems and scores higher, otherwise AVOID. Rule 2: if another compared laptop without those problems scores 8 or more points higher, ALTERNATIVE. Rule 3: if the price is unknown or not current, the laptop is out of stock, a need is unconfirmed or the score is under 60, WAIT. Otherwise BUY.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#58616b"/>
+    </marker>
+    <style>
+      .sans { font-family: 'IBM Plex Sans', 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .card { fill: #ffffff; stroke: #dde1e5; }
+      .q { font-size: 17px; fill: #14181c; }
+      .muted { font-size: 13px; fill: #58616b; }
+      .flow { stroke: #58616b; stroke-width: 1.5; fill: none; }
+      .yes, .no { font-size: 13px; fill: #58616b; }
+      .stamp { font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="632" rx="16" fill="#f3f4f5"/>
+  <text x="56" y="62" class="sans" font-size="26" font-weight="600" fill="#14181c">Four verdicts, checked in order</text>
+  <text x="56" y="90" class="sans" font-size="16" fill="#58616b">The first rule that applies decides. Gemini may explain a verdict, but it can never choose or change one.</text>
+
+  <rect x="56" y="116" width="380" height="38" rx="19" fill="#123c46"/>
+  <text x="246" y="140" text-anchor="middle" class="sans" font-size="15" fill="#ffffff">Scores for every laptop you compared</text>
+  <path d="M100 154V178" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Rule 1 -->
+  <rect x="56" y="182" width="728" height="100" rx="8" class="card"/>
+  <rect x="78" y="204" width="26" height="26" rx="4" fill="#123c46"/>
+  <text x="91" y="222" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">1</text>
+  <text x="122" y="222" class="sans q">Does your pick miss a must-have, cost over 10% more than your</text>
+  <text x="122" y="246" class="sans q">budget, or score under 35?</text>
+  <text x="122" y="268" class="sans muted">A must-have is a dedicated graphics card or an operating system you asked for.</text>
+  <path d="M784 214H834" class="flow" marker-end="url(#arrow)"/>
+  <text x="808" y="206" text-anchor="middle" class="sans yes">yes</text>
+  <path d="M784 214H810V258H834" class="flow" marker-end="url(#arrow)"/>
+  <rect x="840" y="199" width="136" height="30" rx="3" fill="#2a5592" fill-opacity="0.07" stroke="#2a5592" stroke-width="2"/>
+  <text x="908" y="219" text-anchor="middle" class="mono stamp" fill="#2a5592">ALTERNATIVE</text>
+  <text x="992" y="211" class="sans muted">if a laptop you compared avoids</text>
+  <text x="992" y="228" class="sans muted">those problems and scores higher</text>
+  <rect x="840" y="243" width="136" height="30" rx="3" fill="#a83b37" fill-opacity="0.07" stroke="#a83b37" stroke-width="2"/>
+  <text x="908" y="263" text-anchor="middle" class="mono stamp" fill="#a83b37">AVOID</text>
+  <text x="992" y="263" class="sans muted">if none does</text>
+
+  <path d="M100 282V318" class="flow" marker-end="url(#arrow)"/>
+  <text x="110" y="305" class="sans no">no</text>
+
+  <!-- Rule 2 -->
+  <rect x="56" y="322" width="728" height="84" rx="8" class="card"/>
+  <rect x="78" y="344" width="26" height="26" rx="4" fill="#123c46"/>
+  <text x="91" y="362" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">2</text>
+  <text x="122" y="362" class="sans q">Does another laptop you compared, without those problems,</text>
+  <text x="122" y="386" class="sans q">score 8 or more points higher?</text>
+  <path d="M784 364H834" class="flow" marker-end="url(#arrow)"/>
+  <text x="808" y="356" text-anchor="middle" class="sans yes">yes</text>
+  <rect x="840" y="349" width="136" height="30" rx="3" fill="#2a5592" fill-opacity="0.07" stroke="#2a5592" stroke-width="2"/>
+  <text x="908" y="369" text-anchor="middle" class="mono stamp" fill="#2a5592">ALTERNATIVE</text>
+  <text x="992" y="361" class="sans muted">the receipt names the better</text>
+  <text x="992" y="378" class="sans muted">laptop and both scores</text>
+
+  <path d="M100 406V442" class="flow" marker-end="url(#arrow)"/>
+  <text x="110" y="429" class="sans no">no</text>
+
+  <!-- Rule 3 -->
+  <rect x="56" y="446" width="728" height="84" rx="8" class="card"/>
+  <rect x="78" y="468" width="26" height="26" rx="4" fill="#123c46"/>
+  <text x="91" y="486" text-anchor="middle" class="mono" font-size="13" fill="#ffffff">3</text>
+  <text x="122" y="486" class="sans q">Is the price unknown or not current, the laptop out of stock,</text>
+  <text x="122" y="510" class="sans q">a need unconfirmed, or the score under 60?</text>
+  <path d="M784 488H834" class="flow" marker-end="url(#arrow)"/>
+  <text x="808" y="480" text-anchor="middle" class="sans yes">yes</text>
+  <rect x="840" y="473" width="136" height="30" rx="3" fill="#8a5a00" fill-opacity="0.07" stroke="#8a5a00" stroke-width="2"/>
+  <text x="908" y="493" text-anchor="middle" class="mono stamp" fill="#8a5a00">WAIT</text>
+  <text x="992" y="485" class="sans muted">the receipt lists exactly what</text>
+  <text x="992" y="502" class="sans muted">to check before buying</text>
+
+  <path d="M100 530V566" class="flow" marker-end="url(#arrow)"/>
+  <text x="110" y="553" class="sans no">no</text>
+
+  <!-- BUY -->
+  <rect x="56" y="572" width="136" height="34" rx="3" fill="#2b6e4a" fill-opacity="0.07" stroke="#2b6e4a" stroke-width="2"/>
+  <text x="124" y="594" text-anchor="middle" class="mono stamp" fill="#2b6e4a">BUY</text>
+  <text x="212" y="594" class="sans" font-size="16" fill="#14181c">It meets your stated needs on checked evidence, and the receipt shows the score.</text>
+</svg>

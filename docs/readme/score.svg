@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580" viewBox="0 0 1280 580" role="img" aria-labelledby="title desc">
+  <title id="title">How the score is built: 68.8 of 100 for the HP Victus 15</title>
+  <desc id="desc">Requirement fit 30.0 of 40, performance for your use 20.0 of 20, value for money 11.3 of 15, evidence quality 7.5 of 15, battery and portability 0.0 of 10. No deductions. A MacBook Air in the same comparison scored 81.4, so the verdict was ALTERNATIVE.</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'IBM Plex Sans', 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .row { font-size: 17px; font-weight: 600; fill: #14181c; }
+      .note { font-size: 13px; fill: #58616b; }
+      .val { font-size: 16px; font-weight: 600; fill: #14181c; }
+      .tick { font-size: 12px; fill: #7a838d; }
+      .grid { stroke: #e2e5e8; stroke-width: 1; }
+      .track { fill: #dde1e5; }
+      .fill { fill: #123c46; }
+    </style>
+  </defs>
+  <rect width="1280" height="580" rx="16" fill="#f3f4f5"/>
+  <text x="56" y="62" class="sans" font-size="26" font-weight="600" fill="#14181c">How the score is built</text>
+  <text x="56" y="90" class="sans" font-size="16" fill="#58616b">A real breakdown from the HP Victus 15 receipt below. Track length is the weight; the filled part is what it earned.</text>
+  <text x="1224" y="70" text-anchor="end" class="sans" font-size="52" font-weight="600" fill="#123c46">68.8</text>
+  <text x="1224" y="94" text-anchor="end" class="sans" font-size="14" fill="#58616b">of 100</text>
+  <line x1="448" y1="152" x2="448" y2="460" class="grid"/>
+  <text x="448" y="142" text-anchor="middle" class="mono tick">0</text>
+  <line x1="608" y1="152" x2="608" y2="460" class="grid"/>
+  <text x="608" y="142" text-anchor="middle" class="mono tick">10</text>
+  <line x1="768" y1="152" x2="768" y2="460" class="grid"/>
+  <text x="768" y="142" text-anchor="middle" class="mono tick">20</text>
+  <line x1="928" y1="152" x2="928" y2="460" class="grid"/>
+  <text x="928" y="142" text-anchor="middle" class="mono tick">30</text>
+  <line x1="1088" y1="152" x2="1088" y2="460" class="grid"/>
+  <text x="1088" y="142" text-anchor="middle" class="mono tick">40</text>
+  <text x="1140" y="142" class="mono tick">points</text>
+  <text x="56" y="181" class="sans row">Requirement fit</text>
+  <text x="56" y="201" class="sans note">weight 40 · 3 of 4 needs met, carrying weight not confirmed</text>
+  <path class="track" d="M448 176.0H1084Q1088 176.0 1088 180.0V188.0Q1088 192.0 1084 192.0H448Z"/>
+  <path class="fill" d="M448 176.0H924.0Q928.0 176.0 928.0 180.0V188.0Q928.0 192.0 924.0 192.0H448Z"/>
+  <text x="1102" y="189" class="mono val">30.0</text>
+  <text x="56" y="243" class="sans row">Performance for your use</text>
+  <text x="56" y="263" class="sans note">weight 20 · 16 GB and 8 cores against 16 GB and 4 needed</text>
+  <path class="track" d="M448 238.0H764Q768 238.0 768 242.0V250.0Q768 254.0 764 254.0H448Z"/>
+  <path class="fill" d="M448 238.0H764.0Q768.0 238.0 768.0 242.0V250.0Q768.0 254.0 764.0 254.0H448Z"/>
+  <text x="782" y="251" class="mono val">20.0</text>
+  <text x="56" y="305" class="sans row">Value for money</text>
+  <text x="56" y="325" class="sans note">weight 15 · ₹79,490, within budget, scaled by the fit above</text>
+  <path class="track" d="M448 300.0H684Q688 300.0 688 304.0V312.0Q688 316.0 684 316.0H448Z"/>
+  <path class="fill" d="M448 300.0H624.8Q628.8 300.0 628.8 304.0V312.0Q628.8 316.0 624.8 316.0H448Z"/>
+  <text x="702" y="313" class="mono val">11.3</text>
+  <text x="56" y="367" class="sans row">Evidence quality</text>
+  <text x="56" y="387" class="sans note">weight 15 · specs partly verified, price outdated</text>
+  <path class="track" d="M448 362.0H684Q688 362.0 688 366.0V374.0Q688 378.0 684 378.0H448Z"/>
+  <path class="fill" d="M448 362.0H564.0Q568.0 362.0 568.0 366.0V374.0Q568.0 378.0 564.0 378.0H448Z"/>
+  <text x="702" y="375" class="mono val">7.5</text>
+  <text x="56" y="429" class="sans row">Battery and portability</text>
+  <text x="56" y="449" class="sans note">weight 10 · no source yet for battery or weight</text>
+  <path class="track" d="M448 424.0H604Q608 424.0 608 428.0V436.0Q608 440.0 604 440.0H448Z"/>
+  <text x="622" y="437" class="mono val">0.0</text>
+  <line x1="56" y1="486" x2="1224" y2="486" stroke="#dde1e5"/>
+  <text x="56" y="514" class="sans" font-size="14" fill="#58616b">No deductions here. Out of stock costs 10 points, memory that cannot be upgraded for heavy work 5, and each conflicting source 3 (at most 9).</text>
+  <rect x="56" y="530" width="124" height="28" rx="3" fill="#2a5592" fill-opacity="0.07" stroke="#2a5592" stroke-width="2"/>
+  <text x="118" y="549" text-anchor="middle" class="mono" font-size="13" font-weight="600" letter-spacing="1" fill="#2a5592">ALTERNATIVE</text>
+  <text x="196" y="549" class="sans" font-size="15" fill="#14181c">The MacBook Air it was compared with scored 81.4, at least 8 points higher, so the verdict is not BUY.</text>
+</svg>
