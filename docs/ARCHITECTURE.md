@@ -76,3 +76,12 @@ alembic check                                     # fails if models and migratio
   `details` with the field names. Unexpected exceptions are logged and return a generic 500.
 - Repositories (`app/repositories/`) contain all queries. Services wrap each unit of work in
   `app.db.transaction.transaction(db)` so it commits or rolls back as a whole.
+
+## Research service (commit 21)
+
+`app/services/research_service.py` turns requirements into candidates. Hard requirements
+(avoided or non-preferred brand, operating system, budget + 10% stretch, minimum RAM, dedicated
+GPU, out of stock) exclude a variant only when its data clearly fails them; unknown data never
+excludes. Each candidate carries its price fit (`within_budget`, `over_budget_stretch`,
+`price_unknown`, `no_budget`), its evidence claims, and its missing, conflicting and outdated
+claims.
