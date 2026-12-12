@@ -1,6 +1,8 @@
 """Checkout preparation. Everything is re-read from the catalogue at this moment, so the customer
 sees today's price and stock, not what was true when they added the laptop."""
 
+import hashlib
+import json
 from decimal import Decimal
 
 from sqlalchemy.orm import Session
@@ -13,6 +15,11 @@ from app.services.inventory_service import stock_problem
 
 def _rupees(amount: Decimal) -> str:
     return f"₹{amount:,.0f}"
+
+
+def fingerprint(lines: list[CheckoutLine], total: Decimal) -> str:
+    content = [[str(line.variant_id), line.quantity, str(line.unit_price)] for line in lines] + [str(total)]
+    return hashlib.sha256(json.dumps(content).encode()).hexdigest()[:32]
 
 
 class CheckoutService:
@@ -50,4 +57,11 @@ class CheckoutService:
                 price_at_add=item.price_at_add, price_change=change,
                 line_total=None if price is None else price * item.quantity, availability=v.availability,
             ))
-        return CheckoutSummary(lines=lines, total=total, blockers=blockers, notices=notices)
+        return CheckoutSummary(
+            lines=lines,
+            total=total,
+            blockers=blockers,
+            notices=notices,
+            requires_acknowledgement=any(line.price_change for line in lines),
+            fingerprint=fingerprint(lines, total),
+        )

@@ -1,0 +1,134 @@
+.checkout {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+  max-width: 920px;
+}
+
+.checkout__sandbox {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-wait);
+  border-radius: var(--radius);
+  color: var(--color-wait);
+  background: var(--color-surface);
+  margin-bottom: var(--space-5);
+}
+
+.checkout h1 {
+  font-size: 28px;
+  margin-bottom: var(--space-2);
+}
+
+.checkout__lead {
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.checkout__scroll {
+  overflow-x: auto;
+}
+
+.checkout__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.checkout__table th,
+.checkout__table td {
+  text-align: left;
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.checkout__table thead th {
+  border-top: 0;
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.checkout__table tfoot th,
+.checkout__table tfoot td {
+  font-weight: 600;
+}
+
+.checkout__table tfoot th {
+  text-align: right;
+}
+
+.checkout__sku {
+  display: block;
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-top: var(--space-1);
+}
+
+.checkout__up {
+  color: var(--color-avoid);
+}
+
+.checkout__down {
+  color: var(--color-buy);
+}
+
+.checkout__muted {
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+}
+
+.checkout__notices {
+  margin-top: var(--space-5);
+}
+
+.checkout__notices h2 {
+  font-size: 18px;
+  margin-bottom: var(--space-2);
+}
+
+.checkout__back {
+  margin-top: var(--space-6);
+}
+
+/* On phones each line becomes a small card so nothing hides off-screen. */
+@media (max-width: 640px) {
+  .checkout__table thead {
+    display: none;
+  }
+
+  .checkout__table,
+  .checkout__table tbody,
+  .checkout__table tfoot,
+  .checkout__table tr,
+  .checkout__table th,
+  .checkout__table td {
+    display: block;
+  }
+
+  .checkout__table tr {
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-2) 0;
+  }
+
+  .checkout__table td,
+  .checkout__table th {
+    border-top: 0;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .checkout__table td[data-label]:not([data-label='Laptop']) {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .checkout__table td[data-label]:not([data-label='Laptop'])::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+  }
+
+  .checkout__table tfoot th {
+    display: none;
+  }
+}

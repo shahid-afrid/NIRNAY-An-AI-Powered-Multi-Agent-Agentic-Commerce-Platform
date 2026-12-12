@@ -4,6 +4,7 @@ import RequireAuth from './features/auth/RequireAuth.jsx'
 import AppLayout from './layouts/AppLayout.jsx'
 import AssistantPage from './pages/assistant/AssistantPage.jsx'
 import CartPage from './pages/cart/CartPage.jsx'
+import CheckoutPage from './pages/checkout/CheckoutPage.jsx'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import RegisterPage from './pages/auth/RegisterPage.jsx'
 import DashboardPage from './pages/dashboard/DashboardPage.jsx'
@@ -42,6 +43,14 @@ export default function App() {
               element={
                 <RequireAuth>
                   <CartPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/checkout"
+              element={
+                <RequireAuth>
+                  <CheckoutPage />
                 </RequireAuth>
               }
             />

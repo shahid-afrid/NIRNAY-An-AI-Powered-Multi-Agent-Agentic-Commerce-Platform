@@ -150,6 +150,11 @@ export default function CartPage() {
             <span>Total of checked prices</span>
             <span className="num">{rupees(cart.known_total)}</span>
           </div>
+          <p className="cart__next">
+            <Link className="btn btn--primary" to="/checkout">
+              Review order
+            </Link>
+          </p>
           {cart.unknown_prices > 0 && (
             <Alert>
               {cart.unknown_prices === 1 ? 'One price has' : `${cart.unknown_prices} prices have`} not been checked.

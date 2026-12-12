@@ -241,3 +241,14 @@ All cart endpoints need a bearer token and act only on the customer's own cart.
 
 Admin key required (`X-Admin-Key`). Request: `{"units": 0-1000}`. Sets the sandbox store's test
 stock for a laptop and returns the variant.
+
+## Checkout
+
+### `GET /api/v1/checkout/summary`
+
+Requires a bearer token. Re-reads price and stock for every cart line now and returns `lines`
+(price today, price when added, `price_change`, line total), `total`, `blockers` (unchecked
+price, not enough sandbox stock, out of stock at shops, empty cart), `notices`,
+`requires_acknowledgement` (true when any price changed since it was added), a `fingerprint`
+that changes whenever a line, quantity or price changes, and the sandbox label. Reading the
+summary never places an order or starts a payment.
