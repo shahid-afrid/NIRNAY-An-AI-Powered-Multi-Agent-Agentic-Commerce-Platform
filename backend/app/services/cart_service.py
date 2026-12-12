@@ -11,6 +11,9 @@ from app.db.transaction import transaction
 from app.models import Cart, CartItem, DecisionReceipt, ProductVariant, User
 from app.schemas.cart import CartLine, CartView
 
+# A laptop is rarely bought in bulk; a low cap stops a slipped digit from becoming a large order.
+MAX_QUANTITY = 3
+
 
 class CartService:
     def __init__(self, db: Session):
@@ -43,6 +46,27 @@ class CartService:
                 cart.items.append(
                     CartItem(variant_id=variant.id, quantity=1, price_at_add=variant.listed_price, receipt_id=receipt_id)
                 )
+        return self.view(user)
+
+    def _item(self, user: User, item_id: uuid.UUID) -> CartItem:
+        item = self.db.get(CartItem, item_id)
+        if item is None or item.cart.user_id != user.id:
+            raise NotFoundError("That item is not in your cart.")
+        return item
+
+    def set_quantity(self, user: User, item_id: uuid.UUID, quantity: int) -> CartView:
+        if not 1 <= quantity <= MAX_QUANTITY:
+            raise AppError(f"Choose a quantity from 1 to {MAX_QUANTITY}.", code="invalid_quantity")
+        item = self._item(user, item_id)
+        with transaction(self.db):
+            item.quantity = quantity
+        return self.view(user)
+
+    def remove(self, user: User, item_id: uuid.UUID) -> CartView:
+        item = self._item(user, item_id)
+        with transaction(self.db):
+            self.db.delete(item)
+        self.db.expire_all()
         return self.view(user)
 
     def view(self, user: User) -> CartView:

@@ -141,3 +141,16 @@ Every journey run gets a `run_id`, and each agent step is saved in `agent_execut
 (agent, status, start time, duration, short detail, error code on failure), linked to the
 customer and the session. `GET /assistant/sessions/{id}/activity` shows a session's steps to its
 owner only. The log never stores prompts, model output or personal details beyond the ids.
+
+## Shopping Agent (commit 33, `app/agents/shopping_agent.py`)
+
+Cart operations (add, change quantity, remove) and an honest read of the price. Shops price the
+same laptop differently and sale prices are often measured against an inflated list price, so
+the agent uses only prices NIRNAY observed (`product_prices`):
+
+- **Offers**: the latest price per shop from the last 30 days, cheapest first.
+- **Deal check** against the lowest price seen in the last 90 days: `good_price` (within 2% of
+  that low), `above_recent_low` (says by how much), `not_enough_history` (fewer than 3 prices
+  on record) or `no_recent_offer`.
+- Quantity is 1 to 3 per laptop, so a slipped digit cannot become a large order. Customers can
+  only change their own cart.

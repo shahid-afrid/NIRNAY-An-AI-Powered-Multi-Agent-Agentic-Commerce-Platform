@@ -5,12 +5,12 @@ import uuid
 
 from sqlalchemy.orm import Session
 
+from app.agents.shopping_agent import ShoppingAgent
 from app.core.errors import AppError
 from app.llm.client import GeminiClient
 from app.models import User
 from app.schemas.decision import DecideRequest
 from app.services.assistant_service import AssistantService
-from app.services.cart_service import CartService
 from app.services.checkout_service import CheckoutService
 from app.services.order_service import OrderService
 from app.workflow.state import JourneyState
@@ -28,7 +28,7 @@ NEXT_ACTIONS = {
 class AgentNodes:
     def __init__(self, db: Session, user: User, llm: GeminiClient | None):
         self.service = AssistantService(db)
-        self.carts = CartService(db)
+        self.shopper = ShoppingAgent(db)
         self.checkout_service = CheckoutService(db)
         self.orders = OrderService(db)
         self.user = user
@@ -107,12 +107,13 @@ class AgentNodes:
                 "_detail": f"Verdict is {verdict.get('verdict', 'missing')}; waiting for the customer",
             }
         receipt_id = state.get("receipt_id")
-        cart = self.carts.add(
-            self.user,
-            uuid.UUID(verdict["selected_variant_id"]),
-            uuid.UUID(receipt_id) if receipt_id else None,
-        )
-        return {"cart": cart.model_dump(mode="json"), "_detail": f"{verdict['selected_sku']} in cart"}
+        variant_id = uuid.UUID(verdict["selected_variant_id"])
+        cart = self.shopper.add(self.user, variant_id, uuid.UUID(receipt_id) if receipt_id else None)
+        insight = self.shopper.insight(variant_id)
+        return {
+            "cart": {**cart.model_dump(mode="json"), "price_insight": insight.model_dump(mode="json")},
+            "_detail": f"{verdict['selected_sku']} in cart; price {insight.status.replace('_', ' ')}",
+        }
 
     def checkout(self, state: JourneyState) -> dict:
         summary = self.checkout_service.prepare(self.user)

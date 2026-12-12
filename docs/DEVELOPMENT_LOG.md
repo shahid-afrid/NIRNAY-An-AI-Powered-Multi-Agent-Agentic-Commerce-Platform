@@ -38,8 +38,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 29 | LangGraph | feat: add decision workflow routing | Done | 2026-12-12 09:38 | 9696925 |
 | 30 | LangGraph | feat: integrate shopping workflow | Done | 2026-12-12 10:13 | df5e0e7 |
 | 31 | LangGraph | feat: integrate checkout and ownership workflow | Done | 2026-12-12 10:48 | 2754854 |
-| 32 | LangGraph | feat: complete agentic journey with execution tracking | Done | see git log | see git log |
-| 33 | Cart | feat: build shopping agent operations | Pending |  |  |
+| 32 | LangGraph | feat: complete agentic journey with execution tracking | Done | 2026-12-12 11:23 | 5ed0ac2 |
+| 33 | Cart | feat: build shopping agent operations | Done | see git log | see git log |
 | 34 | Cart | feat: add cart APIs | Pending |  |  |
 | 35 | Cart | feat: build cart frontend | Pending |  |  |
 | 36 | Cart | feat: add transactional inventory validation | Pending |  |  |
@@ -92,3 +92,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 30: Shopping node with verdict gate, idempotent cart add with price-at-add and receipt link, migration. Checks: pytest (138 passed) incl. BUY to cart, WAIT needs confirmation, no duplicates, out of stock refused.
 - Commit 31: Checkout node (revalidated prices and stock, blockers, stops for approval, sandbox label) and Ownership node for tracking. Checks: pytest (143 passed) incl. no order without approval, price-change notice, blockers, orders private to their owner.
 - Commit 32: agent_execution_logs table and migration, steps saved per run, session activity endpoint. Checks: pytest (146 passed) incl. steps recorded in order, failures recorded with code, activity private to its owner.
+- Commit 33: Shopping Agent: cart operations and price insight (best recent offer, 90-day low, deal status). Checks: pytest (152 passed) incl. stale offers ignored, above-recent-low called out, too-little-history, quantity limits, other customers' carts untouchable.
