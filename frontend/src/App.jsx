@@ -3,6 +3,7 @@ import { AuthProvider } from './features/auth/AuthContext.jsx'
 import RequireAuth from './features/auth/RequireAuth.jsx'
 import AppLayout from './layouts/AppLayout.jsx'
 import AssistantPage from './pages/assistant/AssistantPage.jsx'
+import CartPage from './pages/cart/CartPage.jsx'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import RegisterPage from './pages/auth/RegisterPage.jsx'
 import DashboardPage from './pages/dashboard/DashboardPage.jsx'
@@ -33,6 +34,14 @@ export default function App() {
               element={
                 <RequireAuth>
                   <AssistantPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/cart"
+              element={
+                <RequireAuth>
+                  <CartPage />
                 </RequireAuth>
               }
             />

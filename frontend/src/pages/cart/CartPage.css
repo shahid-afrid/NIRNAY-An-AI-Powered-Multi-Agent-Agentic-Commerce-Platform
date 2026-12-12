@@ -1,0 +1,119 @@
+.cart {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+  max-width: 880px;
+}
+
+.cart h1 {
+  font-size: 28px;
+  margin-bottom: var(--space-5);
+}
+
+.cart__empty {
+  color: var(--color-muted);
+}
+
+.cart__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.cart-line + .cart-line {
+  border-top: 1px solid var(--color-border);
+}
+
+.cart-line__name {
+  font-size: 17px;
+  margin-bottom: var(--space-1);
+}
+
+.cart-line__meta {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.cart-line__price {
+  font-size: 18px;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.cart-line__price--unknown {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.cart-line__actions .btn {
+  padding: 0 var(--space-2);
+}
+
+.cart-line__change,
+.cart-line__insight,
+.cart-line__error {
+  font-size: 15px;
+  margin-top: var(--space-2);
+}
+
+.cart-line__change--up,
+.cart-line__insight--above_recent_low,
+.cart-line__error {
+  color: var(--color-avoid);
+}
+
+.cart-line__change--down,
+.cart-line__insight--good_price {
+  color: var(--color-buy);
+}
+
+.cart-line__insight--not_enough_history,
+.cart-line__insight--no_recent_offer {
+  color: var(--color-wait);
+}
+
+.cart-line__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.cart-line__actions select {
+  min-height: 44px;
+  margin-left: var(--space-1);
+  padding: 0 var(--space-2);
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .cart-line {
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  .cart-line__actions .btn {
+    padding: 0;
+  }
+}

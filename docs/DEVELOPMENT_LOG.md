@@ -40,8 +40,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 31 | LangGraph | feat: integrate checkout and ownership workflow | Done | 2026-12-12 10:48 | 2754854 |
 | 32 | LangGraph | feat: complete agentic journey with execution tracking | Done | 2026-12-12 11:23 | 5ed0ac2 |
 | 33 | Cart | feat: build shopping agent operations | Done | 2026-12-12 11:58 | f055e68 |
-| 34 | Cart | feat: add cart APIs | Done | see git log | see git log |
-| 35 | Cart | feat: build cart frontend | Pending |  |  |
+| 34 | Cart | feat: add cart APIs | Done | 2026-12-12 12:33 | 6a2f4b5 |
+| 35 | Cart | feat: build cart frontend | Done | see git log | see git log |
 | 36 | Cart | feat: add transactional inventory validation | Pending |  |  |
 | 37 | Checkout | feat: add checkout summary with revalidation | Pending |  |  |
 | 38 | Checkout | feat: require explicit customer approval | Pending |  |  |
@@ -94,3 +94,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 32: agent_execution_logs table and migration, steps saved per run, session activity endpoint. Checks: pytest (146 passed) incl. steps recorded in order, failures recorded with code, activity private to its owner.
 - Commit 33: Shopping Agent: cart operations and price insight (best recent offer, 90-day low, deal status). Checks: pytest (152 passed) incl. stale offers ignored, above-recent-low called out, too-little-history, quantity limits, other customers' carts untouchable.
 - Commit 34: cart REST endpoints and per-item price check. Checks: pytest (155 passed) incl. idempotent add, quantity limits, removal, out-of-stock 409, auth required.
+- Commit 35: cart page (price change since added, deal check, quantity, remove, unchecked-price warning), nav link, phone header on two rows. Checks: Vitest (19 passed), lint and build clean, cart checked in Chrome at 1440px and 390px.

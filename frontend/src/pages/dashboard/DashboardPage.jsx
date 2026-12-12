@@ -15,6 +15,7 @@ const SECTIONS = [
     key: 'cart_items',
     title: 'In your cart',
     empty: 'Your cart is empty. Laptops you choose after a decision will wait here.',
+    link: { to: '/cart', text: 'View cart' },
   },
   {
     key: 'orders',
