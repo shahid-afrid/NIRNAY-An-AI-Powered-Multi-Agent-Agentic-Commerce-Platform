@@ -71,3 +71,42 @@ class OwnershipAnswer(BaseModel):
     answer: str
     answer_source: Literal["gemini", "template"]
     warnings: list[str] = []
+
+
+class OwnedLaptop(BaseModel):
+    order_id: uuid.UUID
+    variant_id: uuid.UUID
+    name: str
+    quantity: int
+    unit_price: Decimal
+    placed_at: datetime
+    is_sandbox: bool
+    coverage: list[Coverage]
+
+
+class Deadline(BaseModel):
+    order_id: uuid.UUID
+    name: str
+    kind: CoverageKind
+    label: str
+    status: CoverageStatus
+    ends_on: date
+    days_left: int
+    soon: bool
+
+
+class OpenQuestion(BaseModel):
+    order_id: uuid.UUID
+    name: str
+    kind: CoverageKind
+    label: str
+    status: CoverageStatus
+    note: str
+
+
+class OwnershipOverview(BaseModel):
+    laptops: list[OwnedLaptop]
+    coming_up: list[Deadline]
+    open_questions: list[OpenQuestion]
+    total_paid: Decimal
+    any_sandbox: bool

@@ -15,3 +15,7 @@ export function getOwnership(id, signal) {
 export function askAboutOrder(id, question) {
   return apiRequest(`/ownership/orders/${id}/questions`, { method: 'POST', body: { question } })
 }
+
+export function getOwnershipOverview(signal) {
+  return apiRequest('/ownership', { signal })
+}

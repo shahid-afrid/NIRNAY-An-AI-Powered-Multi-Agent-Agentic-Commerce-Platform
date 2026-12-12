@@ -300,6 +300,18 @@ latest sandbox payment (`reference`, `status`, `failure_reason`). Another custom
 
 ## Ownership
 
+### `GET /api/v1/ownership`
+
+Requires a bearer token. The ownership dashboard: every laptop from the customer's confirmed
+orders with its coverage, and two lists built from it:
+
+- `coming_up`: periods still running with a known end date, soonest first, each with
+  `days_left` and `soon` (a return window with 7 days or fewer left, a warranty with 30 or fewer).
+- `open_questions`: periods no source answers (`unknown`) or where sources disagree
+  (`conflicting`), with the note on what to check.
+
+Also `total_paid` (confirmed orders only) and `any_sandbox`. Declined attempts add nothing.
+
 ### `GET /api/v1/ownership/orders/{order_id}`
 
 Requires a bearer token; another customer's order is `404`. Returns the order's items, each with

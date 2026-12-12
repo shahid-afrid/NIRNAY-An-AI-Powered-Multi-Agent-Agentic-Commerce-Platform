@@ -56,6 +56,63 @@ describe('dashboard', () => {
     expect(screen.getByText(/No orders yet/)).toBeInTheDocument()
   })
 
+  it('tracks what the customer owns: dates coming up and gaps to check', async () => {
+    localStorage.setItem('nirnay.accessToken', 'tok')
+    const name = 'Lenovo IdeaPad Slim 5 (16GB)'
+    const unknownWarranty = {
+      kind: 'warranty',
+      label: 'Warranty',
+      status: 'unknown',
+      ends_on: null,
+      days_left: null,
+      sources: [],
+      note: "No source we hold states the warranty for this laptop. Check the invoice or the brand's support site.",
+    }
+    const returns = {
+      kind: 'returns',
+      label: 'Return window',
+      status: 'active',
+      ends_on: '2026-12-18',
+      days_left: 5,
+      sources: [],
+      note: '',
+    }
+    respond({
+      '/auth/me': [200, USER],
+      '/dashboard/summary': [200, { user: USER, customer_type: null, decision_receipts: 1, orders: 1, cart_items: 0 }],
+      '/ownership': [
+        200,
+        {
+          laptops: [
+            {
+              order_id: 'o1',
+              variant_id: 'v1',
+              name,
+              quantity: 1,
+              unit_price: '67490.00',
+              placed_at: '2026-12-11T18:00:00Z',
+              is_sandbox: true,
+              coverage: [unknownWarranty, returns],
+            },
+          ],
+          coming_up: [{ order_id: 'o1', name, ...returns, soon: true }],
+          open_questions: [{ order_id: 'o1', name, ...unknownWarranty }],
+          total_paid: '67490.00',
+          any_sandbox: true,
+        },
+      ],
+    })
+    renderDashboard()
+    expect(await screen.findByRole('heading', { name: 'What you own' })).toBeInTheDocument()
+    expect(await screen.findByText(`Return window for ${name} closes in 5 days`)).toBeInTheDocument()
+    expect(screen.getByText('Soon')).toBeInTheDocument()
+    expect(screen.getByText(/No source we hold states the warranty/)).toBeInTheDocument()
+    expect(screen.getByText('Warranty: unknown')).toBeInTheDocument()
+    expect(screen.getByText('Return window: until 18 Dec 2026')).toBeInTheDocument()
+    expect(screen.getByText(/no warranty or return window is really running/)).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Order details' })[0]).toHaveAttribute('href', '/orders/o1')
+  })
+
   it('shows an error when the summary cannot load', async () => {
     localStorage.setItem('nirnay.accessToken', 'tok')
     respond({

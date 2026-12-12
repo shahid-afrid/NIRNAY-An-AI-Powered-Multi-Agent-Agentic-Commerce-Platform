@@ -5,11 +5,17 @@ from fastapi import APIRouter, Depends
 
 from app.api.deps import CurrentUser, DbSession
 from app.llm.client import GeminiClient, get_optional_llm_client
-from app.schemas.ownership import OwnershipAnswer, OwnershipQuestion, OwnershipRead
+from app.schemas.ownership import OwnershipAnswer, OwnershipOverview, OwnershipQuestion, OwnershipRead
 from app.services.ownership_service import OwnershipService
 
 router = APIRouter(prefix="/ownership", tags=["ownership"])
 OptionalLLM = Annotated[GeminiClient | None, Depends(get_optional_llm_client)]
+
+
+@router.get("", response_model=OwnershipOverview)
+def overview(user: CurrentUser, db: DbSession):
+    """Everything the customer owns: laptops with their cover, dates coming up, and gaps no source answers."""
+    return OwnershipService(db).overview(user)
 
 
 @router.get("/orders/{order_id}", response_model=OwnershipRead)

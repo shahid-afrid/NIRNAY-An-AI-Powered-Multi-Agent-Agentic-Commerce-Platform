@@ -2,22 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Alert from '../../components/ui/Alert.jsx'
 import { askAboutOrder, getOrder, getOwnership } from '../../services/orderService.js'
-import { rupees, when } from '../receipts/format.js'
+import { day, rupees, when } from '../receipts/format.js'
+import { COVER_TEXT } from './cover.js'
 import { OrderStatus } from './OrdersPage.jsx'
 import './Orders.css'
 
-const COVER_TEXT = {
-  active: 'Active',
-  ended: 'Ended',
-  unconfirmed: 'Not confirmed',
-  conflicting: 'Sources disagree',
-  unknown: 'Unknown',
-}
 const SUGGESTED = ['When does my warranty end?', 'Can I still return it?', 'What did I pay?']
-
-function day(iso) {
-  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-}
 
 function Cover({ cover }) {
   return (

@@ -48,8 +48,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 39 | Checkout | feat: implement sandbox checkout | Done | 2026-12-12 15:28 | e475e82 |
 | 40 | Checkout | feat: add idempotent order management | Done | 2026-12-12 16:03 | 269b91f |
 | 41 | Ownership | feat: build ownership agent | Done | 2026-12-12 16:38 | c4c1c55 |
-| 42 | Ownership | feat: add order history | Done | see git log | see git log |
-| 43 | Ownership | feat: build ownership dashboard | Pending |  |  |
+| 42 | Ownership | feat: add order history | Done | 2026-12-12 17:13 | e94f35a |
+| 43 | Ownership | feat: build ownership dashboard | Done | see git log | see git log |
 | 44 | Delivery | feat: complete frontend integration | Pending |  |  |
 | 45 | Delivery | test: validate backend and API behaviour | Pending |  |  |
 | 46 | Delivery | test: verify frontend and end-to-end journeys | Pending |  |  |
@@ -102,3 +102,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 40: Idempotency-Key on order placement (same key and approval replays the first order with 200 and Idempotent-Replayed, no second charge or stock change; a key reused for another approval is refused), per-attempt keys in the pay step that survive only a dropped connection, API docs. Checks: pytest (179 passed) incl. two simultaneous requests with one key make one order; Vitest (25 passed) incl. a retry after a lost connection reuses its key.
 - Commit 41: Ownership Agent (warranty and return window only from evidence records: unknown without a source, conflicting sources listed without a date, unverified ones flagged; counted from the order date), order timeline, grounded answers to ownership questions with template fallback, ownership endpoints, track journey returns these records, docs. Checks: pytest (189 passed) incl. calendar month maths, no-source and conflicting cases, invented numbers and "delivered" claims on sandbox orders rejected, another customer's order is 404.
 - Commit 42: order history API (own orders and declined attempts, newest first; order detail with prices paid and sandbox payment), Orders page and order page (status, warranty and return cards from sources with unknowns shown as unknown, timeline, ask-about-this-order with suggested questions), Orders nav link, phone header keeps Log out on the brand row so nothing overflows at 360px, docs. Checks: pytest (191 passed) incl. orders are private and 401 without sign-in; Vitest (30 passed) incl. declined attempts labelled apart, no questions offered for a declined attempt.
+- Commit 43: ownership dashboard (GET /ownership: laptops from confirmed orders with their cover, warranty and return dates coming up soonest first with a "soon" flag, and gaps no source answers to check on the invoice), "What you own" section on the dashboard with sandbox note, Orders link in the dashboard ledger, docs. Checks: pytest (195 passed) incl. dates sorted soonest first, ended periods drop out, declined attempts add nothing; Vitest (31 passed).

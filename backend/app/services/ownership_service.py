@@ -1,6 +1,7 @@
 import uuid
 from collections import defaultdict
 from datetime import UTC, date, datetime
+from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -9,7 +10,19 @@ from app.agents.ownership_agent import COVERAGE_CLAIMS, PERIODS, SANDBOX_NOTE, O
 from app.core.errors import NotFoundError
 from app.llm.client import GeminiClient
 from app.models import Order, Payment, ProductEvidence, User
-from app.schemas.ownership import OwnedItem, OwnershipAnswer, OwnershipRead, TimelineEvent
+from app.schemas.ownership import (
+    Deadline,
+    OpenQuestion,
+    OwnedItem,
+    OwnedLaptop,
+    OwnershipAnswer,
+    OwnershipOverview,
+    OwnershipRead,
+    TimelineEvent,
+)
+
+# A running period is flagged as soon when this few days are left.
+SOON_DAYS = {"returns": 7, "warranty": 30}
 
 
 def _rupees(amount) -> str:
@@ -74,6 +87,40 @@ class OwnershipService:
             order_id=order.id, status=order.status, is_sandbox=order.is_sandbox, placed_at=order.created_at,
             total_amount=order.total_amount, currency=order.currency, items=items, timeline=self._timeline(order),
             sandbox_note=SANDBOX_NOTE if order.is_sandbox else None,
+        )
+
+    def overview(self, user: User, today: date | None = None) -> OwnershipOverview:
+        """Every laptop from the customer's confirmed orders, the dates coming up, and what no source answers."""
+        today = today or datetime.now(UTC).date()
+        orders = self.db.scalars(
+            select(Order).where(Order.user_id == user.id, Order.status == "confirmed").order_by(Order.created_at.desc())
+        ).all()
+        laptops, coming_up, open_questions = [], [], []
+        for order in orders:
+            record = self.record(user, order.id, today)
+            for item in record.items:
+                laptops.append(OwnedLaptop(
+                    order_id=order.id, variant_id=item.variant_id, name=item.name, quantity=item.quantity,
+                    unit_price=item.unit_price, placed_at=record.placed_at, is_sandbox=record.is_sandbox,
+                    coverage=item.coverage,
+                ))
+                for cover in item.coverage:
+                    if cover.ends_on is not None and cover.days_left is not None and cover.days_left >= 0:
+                        coming_up.append(Deadline(
+                            order_id=order.id, name=item.name, kind=cover.kind, label=cover.label, status=cover.status,
+                            ends_on=cover.ends_on, days_left=cover.days_left,
+                            soon=cover.days_left <= SOON_DAYS[cover.kind],
+                        ))
+                    elif cover.status in ("unknown", "conflicting"):
+                        open_questions.append(OpenQuestion(
+                            order_id=order.id, name=item.name, kind=cover.kind, label=cover.label, status=cover.status,
+                            note=cover.note,
+                        ))
+        coming_up.sort(key=lambda d: d.days_left)
+        return OwnershipOverview(
+            laptops=laptops, coming_up=coming_up, open_questions=open_questions,
+            total_paid=sum((o.total_amount for o in orders), start=Decimal("0")),
+            any_sandbox=any(o.is_sandbox for o in orders),
         )
 
     def ask(self, user: User, order_id: uuid.UUID, question: str, today: date | None = None) -> OwnershipAnswer:
