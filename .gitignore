@@ -23,6 +23,8 @@ dist/
 build/
 .vite/
 coverage/
+test-results/
+playwright-report/
 npm-debug.log*
 yarn-error.log*
 

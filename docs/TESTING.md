@@ -37,6 +37,15 @@ npm run build
 The access control tests read the route list from the OpenAPI schema, so a route added later is
 checked without anyone remembering to add it.
 
+## End-to-end
+
+`frontend/e2e/journey.e2e.js` drives the real app with Playwright at desktop and phone sizes: sign
+up, requirements from the form, find laptops, a verdict, add to cart, approve and pay in the
+sandbox, then the order page and the ownership dashboard. See `frontend/e2e/README.md` to run it.
+Its first run found that the browser was not allowed to send the `Idempotency-Key` header (the
+CORS preflight refused it), which the unit tests could not see; that is fixed and now has its own
+test.
+
 ## What the frontend tests cover
 
 Each page is rendered with Testing Library against a mocked API: empty, loading and error states,

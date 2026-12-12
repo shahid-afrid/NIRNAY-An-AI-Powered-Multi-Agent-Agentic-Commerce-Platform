@@ -23,7 +23,9 @@ def create_app() -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Authorization", "Content-Type"],
+        # Idempotency-Key lets the browser retry a payment safely; found missing by the end-to-end test.
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+        expose_headers=["Idempotent-Replayed"],
     )
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)
