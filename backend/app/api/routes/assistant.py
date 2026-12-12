@@ -8,8 +8,10 @@ from app.decision.scoring import ScoredComparison
 from app.llm.client import GeminiClient, get_llm_client, get_optional_llm_client
 from app.schemas.assistant import AssistantMessage, RequirementsResponse, RequirementsUpdate
 from app.schemas.decision import DecideRequest, DecisionResponse
+from app.schemas.journey import JourneyRequest, JourneyResponse
 from app.schemas.research import CompareRequest, ResearchResponse
 from app.services.assistant_service import AssistantService
+from app.services.journey_service import JourneyService
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
@@ -51,3 +53,9 @@ def compare_variants(session_id: uuid.UUID, payload: CompareRequest, user: Curre
 def decide(session_id: uuid.UUID, payload: DecideRequest, user: CurrentUser, db: DbSession, llm: OptionalLLM):
     """Decision Agent: a rule-based verdict with its reasons; Gemini only words the explanation."""
     return AssistantService(db).decide(user, session_id, payload, llm)
+
+
+@router.post("/journey", response_model=JourneyResponse)
+def journey(payload: JourneyRequest, user: CurrentUser, db: DbSession, llm: OptionalLLM):
+    """Run the request through the agent workflow. Partial progress and any error are reported."""
+    return JourneyService(db).run(user, payload, llm)

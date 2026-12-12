@@ -198,3 +198,18 @@ Requires a bearer token. The customer's own receipts, newest first: `id`, `verdi
 Requires a bearer token. The saved receipt (`content`, see `docs/DECISION_ENGINE.md`) and
 `changes_since`: what is different in the catalogue now. Another customer's receipt gives
 `404`.
+
+## Agent journey
+
+### `POST /api/v1/assistant/journey`
+
+Requires a bearer token. Request: `{"message": "...", "session_id": "...", "goal": "decide"}`
+(a message, a session to continue, or both). Runs the request through the LangGraph workflow
+and returns `session_id`, `requirements`, `requirements_complete`, `follow_up_questions`, the
+`research` result, `awaiting` (what NIRNAY needs from the customer to go on, such as
+`requirements` or `change_requirements`), `error` (agent, code and message when a step failed)
+and `steps` (each agent that ran, its status, start time, duration and a short detail).
+
+The response is `200` even when a step fails, because earlier steps (for example a saved
+requirement) still count; check `error`. Without Gemini, a free-text message gives the error
+`ai_unavailable`; the requirement form keeps working.

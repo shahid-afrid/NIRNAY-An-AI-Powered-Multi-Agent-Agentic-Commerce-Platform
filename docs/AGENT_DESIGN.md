@@ -91,3 +91,12 @@ only the keys it changes, and `steps` collects an append-only record of every ag
   generic message, so internals never reach the customer.
 - LangGraph brings in `langchain-core`; NIRNAY keeps its own Gemini client and prompt registry
   instead of adding a second model wrapper.
+
+### Intent and research in the workflow (commit 28, `app/workflow/nodes.py`)
+
+The nodes call the same services as the step-by-step endpoints, so both give the same result.
+The Intent node reads a new message (or reloads a saved session), and any new requirements
+clear earlier research and decisions so stale results are never shown. It stops with
+`awaiting: requirements` while budget or main use is missing. The Research node stops with
+`awaiting: change_requirements` when nothing in the catalogue fits, instead of offering laptops
+that do not.
