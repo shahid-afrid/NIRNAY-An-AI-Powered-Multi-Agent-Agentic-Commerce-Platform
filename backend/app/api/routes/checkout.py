@@ -2,7 +2,9 @@ from fastapi import APIRouter
 
 from app.api.deps import CurrentUser, DbSession
 from app.schemas.checkout import ApprovalRead, ApprovalRequest, CheckoutSummary
+from app.schemas.order import OrderRead, PlaceOrderRequest
 from app.services.checkout_service import CheckoutService
+from app.services.order_service import OrderService
 
 router = APIRouter(prefix="/checkout", tags=["checkout"])
 
@@ -24,3 +26,13 @@ def approve_checkout(payload: ApprovalRequest, user: CurrentUser, db: DbSession)
     place an order or take a payment by itself.
     """
     return CheckoutService(db).approve(user, payload)
+
+
+@router.post("/place", response_model=OrderRead, status_code=201)
+def place_order(payload: PlaceOrderRequest, user: CurrentUser, db: DbSession):
+    """Place a sandbox order from an unused, unexpired approval of the current summary.
+
+    The sandbox provider takes no card or bank details and no money moves. A declined
+    (simulated) payment returns the order with status `failed`; stock and cart are unchanged.
+    """
+    return OrderService(db).place(user, payload)

@@ -262,3 +262,16 @@ summary_changed`); price changes since adding must be acknowledged (`400
 acknowledgement_required`); a summary with blockers cannot be approved (`409
 checkout_blocked`). Returns `approval_id`, `total` and `expires_at` (15 minutes). An approval
 can be used once and does not place an order or take a payment by itself.
+
+### `POST /api/v1/checkout/place`
+
+Requires a bearer token. Request: `{"approval_id": "...", "simulate_outcome": "success"}`
+(`decline` simulates a declined payment). Needs an unused, unexpired approval of the summary
+as it is now. In one transaction it locks and takes sandbox stock, writes the order with price
+snapshots, charges the sandbox provider and confirms the order, marks the approval used and
+empties the cart. A declined payment returns the order with status `failed`; stock, cart and
+approval are left as they were. Errors: `404` approval not found, `409 approval_used`,
+`409 approval_expired`, `409 summary_changed`, `409 checkout_blocked`, `409 insufficient_stock`.
+
+The sandbox provider receives only an amount. No card number, CVV, UPI id or bank detail is
+requested, stored or logged, and no money moves.

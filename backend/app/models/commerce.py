@@ -61,6 +61,9 @@ class Order(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     total_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     currency: Mapped[str] = mapped_column(String(3), default="INR", server_default="INR")
     is_sandbox: Mapped[bool] = mapped_column(default=True, server_default="true")
+    approval_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("checkout_approvals.id", ondelete="SET NULL")
+    )
 
     items: Mapped[list["OrderItem"]] = relationship(back_populates="order", cascade="all, delete-orphan")
 
@@ -95,3 +98,27 @@ class CheckoutApproval(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     acknowledged_changes: Mapped[bool] = mapped_column(default=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+PAYMENT_STATUSES = ("succeeded", "failed")
+
+
+class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    """A sandbox payment attempt. No card number, CVV, UPI id or bank detail is ever stored or
+    even received: the sandbox provider needs none."""
+
+    __tablename__ = "payments"
+    __table_args__ = (
+        CheckConstraint("status IN ('succeeded','failed')", name="status_valid"),
+        CheckConstraint("provider = 'sandbox'", name="sandbox_only"),
+        CheckConstraint("amount >= 0", name="amount_non_negative"),
+    )
+
+    order_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(20), default="sandbox")
+    status: Mapped[str] = mapped_column(String(12))
+    amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="INR")
+    reference: Mapped[str] = mapped_column(String(40), unique=True)
+    failure_reason: Mapped[str | None] = mapped_column(String(200))

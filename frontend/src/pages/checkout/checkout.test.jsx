@@ -105,4 +105,36 @@ describe('checkout review', () => {
     expect(await screen.findByText(/changed since you reviewed/)).toBeInTheDocument()
     expect(summaries).toBe(2)
   })
+
+  it('pays in the sandbox and shows a declined payment honestly', async () => {
+    let attempt = 0
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url, options = {}) => {
+      let body = { ...SUMMARY, requires_acknowledgement: false }
+      if (url.endsWith('/approve')) body = { approval_id: 'a1', total: '67490.00', expires_at: '2026-12-11T19:15:00Z' }
+      if (url.endsWith('/place')) {
+        attempt += 1
+        const outcome = JSON.parse(options.body).simulate_outcome
+        body =
+          outcome === 'decline'
+            ? {
+                status: 'failed',
+                payment: { reference: 'SBX-1', failure_reason: 'Declined by the sandbox (simulated). No money moved.' },
+              }
+            : { status: 'confirmed', payment: { reference: 'SBX-ABC123' }, sandbox_notice: SUMMARY.sandbox_notice }
+      }
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) })
+    })
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: /Approve sandbox order/ }))
+    fireEvent.click(await screen.findByLabelText(/Simulate a declined payment/))
+    fireEvent.click(screen.getByRole('button', { name: 'Pay ₹67,490 in sandbox' }))
+    expect(await screen.findByText(/Declined by the sandbox \(simulated\)/)).toBeInTheDocument()
+    expect(screen.getByText(/Your cart is unchanged/)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByLabelText(/Simulate a declined payment/))
+    fireEvent.click(screen.getByRole('button', { name: 'Pay ₹67,490 in sandbox' }))
+    expect(await screen.findByRole('heading', { name: 'Sandbox order confirmed' })).toBeInTheDocument()
+    expect(screen.getByText('SBX-ABC123')).toBeInTheDocument()
+    expect(attempt).toBe(2)
+  })
 })

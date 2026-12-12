@@ -123,6 +123,28 @@
   flex: none;
 }
 
+.checkout__options {
+  margin-bottom: var(--space-4);
+}
+
+.checkout__options summary {
+  cursor: pointer;
+  color: var(--color-muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.checkout__approved h2 {
+  font-size: 18px;
+  margin-bottom: var(--space-2);
+}
+
+.checkout__approved p {
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
 .checkout__approved {
   margin-top: var(--space-6);
   padding: var(--space-4);

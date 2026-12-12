@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alert from '../../components/ui/Alert.jsx'
-import { approveCheckout, getCheckoutSummary } from '../../services/checkoutService.js'
+import { approveCheckout, getCheckoutSummary, placeOrder } from '../../services/checkoutService.js'
 import { rupees } from '../receipts/format.js'
 import './CheckoutPage.css'
 
@@ -67,10 +67,55 @@ function Approval({ summary, onApproved, onChanged }) {
   )
 }
 
+function Payment({ approval, onPlaced, onRestart }) {
+  const [decline, setDecline] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [declined, setDeclined] = useState(null)
+
+  async function pay() {
+    setBusy(true)
+    setError('')
+    setDeclined(null)
+    try {
+      const order = await placeOrder(approval.approval_id, decline ? 'decline' : 'success')
+      if (order.status === 'confirmed') onPlaced(order)
+      else setDeclined(order)
+    } catch (err) {
+      setError(err.message)
+      if (['approval_expired', 'summary_changed', 'approval_used'].includes(err.details?.code)) onRestart()
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="checkout__approve" aria-labelledby="pay-title">
+      <h2 id="pay-title">Pay in the sandbox</h2>
+      <p role="status">
+        Approved: {rupees(approval.total)}, valid until {time(approval.expires_at)}. Nothing has been paid yet.
+      </p>
+      {declined && <Alert>{declined.payment?.failure_reason} Your cart is unchanged and you can try again.</Alert>}
+      {error && <Alert>{error}</Alert>}
+      <details className="checkout__options">
+        <summary>Sandbox options</summary>
+        <label className="checkout__ack">
+          <input type="checkbox" checked={decline} onChange={(event) => setDecline(event.target.checked)} />
+          Simulate a declined payment, to see how NIRNAY handles it.
+        </label>
+      </details>
+      <button type="button" className="btn btn--primary" disabled={busy} onClick={pay}>
+        {busy ? 'Paying…' : `Pay ${rupees(approval.total)} in sandbox`}
+      </button>
+    </section>
+  )
+}
+
 export default function CheckoutPage() {
   const [summary, setSummary] = useState(null)
   const [error, setError] = useState('')
   const [approval, setApproval] = useState(null)
+  const [order, setOrder] = useState(null)
 
   function reload() {
     getCheckoutSummary()
@@ -185,12 +230,26 @@ export default function CheckoutPage() {
         </section>
       )}
 
-      {approval && (
-        <p className="checkout__approved" role="status">
-          Approved: {rupees(approval.total)}, valid until {time(approval.expires_at)}. Nothing has been paid.
-        </p>
+      {order && (
+        <section className="checkout__approved" role="status">
+          <h2>Sandbox order confirmed</h2>
+          <p>
+            Reference <span className="num">{order.payment.reference}</span>. {order.sandbox_notice}
+          </p>
+          <Link to="/dashboard">Go to your dashboard</Link>
+        </section>
       )}
-      {!approval && summary.lines.length > 0 && summary.blockers.length === 0 && (
+      {approval && !order && (
+        <Payment
+          approval={approval}
+          onPlaced={setOrder}
+          onRestart={() => {
+            setApproval(null)
+            reload()
+          }}
+        />
+      )}
+      {!approval && !order && summary.lines.length > 0 && summary.blockers.length === 0 && (
         <Approval summary={summary} onApproved={setApproval} onChanged={reload} />
       )}
 

@@ -10,3 +10,10 @@ export function approveCheckout(fingerprint, acknowledgePriceChanges) {
     body: { fingerprint, approve: true, acknowledge_price_changes: acknowledgePriceChanges },
   })
 }
+
+export function placeOrder(approvalId, simulateOutcome = 'success') {
+  return apiRequest('/checkout/place', {
+    method: 'POST',
+    body: { approval_id: approvalId, simulate_outcome: simulateOutcome },
+  })
+}
