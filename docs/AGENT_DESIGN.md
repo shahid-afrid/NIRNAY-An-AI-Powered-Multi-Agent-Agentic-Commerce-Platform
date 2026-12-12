@@ -154,3 +154,20 @@ the agent uses only prices NIRNAY observed (`product_prices`):
   on record) or `no_recent_offer`.
 - Quantity is 1 to 3 per laptop, so a slipped digit cannot become a large order. Customers can
   only change their own cart.
+
+## Ownership Agent (commit 41, `app/agents/ownership_agent.py`)
+
+After a purchase, the facts a customer needs are scattered across the invoice, the brand's site
+and the shop's policy page. The agent keeps them in one place, and only says what a source says:
+
+- **Warranty and return window** come from evidence records with the claims `warranty_months` and
+  `return_window_days`. No source means `unknown`, sources that disagree are listed side by side
+  (`conflicting`) with no date, and unverified sources are shown as `unconfirmed`. The period is
+  counted from the order date, and the note says so.
+- **Timeline**: order created, then each sandbox payment (paid with its reference, or declined
+  with the reason). A declined order bought nothing, so nothing covers it.
+- **Questions** ("Can I still return it?") are answered from the order record. Gemini words the
+  answer; one that adds a number not in the record, or calls a sandbox order shipped, delivered or
+  refunded, is replaced by a template answer built from the same record.
+- Sandbox orders always carry a note that no warranty or return window is really running.
+- The `track` journey returns these records for the customer's recent orders.

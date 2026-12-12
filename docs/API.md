@@ -283,3 +283,30 @@ stock again; this holds even when both requests arrive at the same moment. The s
 different approval returns `409 idempotency_key_reused`. A declined attempt is replayed as
 declined, so the next attempt needs a new key. The web app makes a new key for each attempt and
 keeps it only when the server never answered, so retrying after a dropped connection is safe.
+
+## Ownership
+
+### `GET /api/v1/ownership/orders/{order_id}`
+
+Requires a bearer token; another customer's order is `404`. Returns the order's items, each with
+its `coverage` (warranty and return window), a `timeline` of what has happened (order created,
+paid or declined in the sandbox) and, for sandbox orders, a `sandbox_note`.
+
+Each coverage entry has a `status`:
+
+| Status | Meaning |
+| --- | --- |
+| `active` / `ended` | A verified source states the period; `ends_on` and `days_left` are counted from the order date |
+| `unconfirmed` | Only unverified or outdated sources state it; the date is shown with that warning |
+| `conflicting` | Sources disagree; every value is listed and no date is worked out |
+| `unknown` | No source states it; nothing is assumed |
+
+A declined order bought nothing, so its items have no coverage.
+
+### `POST /api/v1/ownership/orders/{order_id}/questions`
+
+Request: `{"question": "When does my warranty end?"}` (3 to 300 characters). Response:
+`{"question", "answer", "answer_source": "gemini" | "template", "warnings"}`. Gemini words the
+answer from the order record only. An answer that contains a number not in the record, or that
+describes a sandbox order as shipped, delivered or refunded, is replaced by a plain answer built
+from the record, and `warnings` says why. Without Gemini the plain answer is returned.

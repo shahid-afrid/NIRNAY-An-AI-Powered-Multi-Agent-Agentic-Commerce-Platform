@@ -46,8 +46,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 37 | Checkout | feat: add checkout summary with revalidation | Done | 2026-12-12 14:18 | a5aad17 |
 | 38 | Checkout | feat: require explicit customer approval | Done | 2026-12-12 14:53 | da9f7d4 |
 | 39 | Checkout | feat: implement sandbox checkout | Done | 2026-12-12 15:28 | e475e82 |
-| 40 | Checkout | feat: add idempotent order management | Done | see git log | see git log |
-| 41 | Ownership | feat: build ownership agent | Pending |  |  |
+| 40 | Checkout | feat: add idempotent order management | Done | 2026-12-12 16:03 | 269b91f |
+| 41 | Ownership | feat: build ownership agent | Done | see git log | see git log |
 | 42 | Ownership | feat: add order history | Pending |  |  |
 | 43 | Ownership | feat: build ownership dashboard | Pending |  |  |
 | 44 | Delivery | feat: complete frontend integration | Pending |  |  |
@@ -100,3 +100,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 38: checkout approvals (explicit yes, fingerprint match, acknowledgement of price changes, 15-minute expiry) and the approval step in the UI, migration. Checks: pytest (167 passed), Vitest (23 passed), lint clean, approval panel checked in Chrome.
 - Commit 39: sandbox payment provider, payments table, order placement with stock, approval and cart handling, pay step in the UI, migration. Checks: pytest (174 passed) incl. decline keeps stock and cart, approval single use, expiry, double click places one order; Vitest (24 passed).
 - Commit 40: Idempotency-Key on order placement (same key and approval replays the first order with 200 and Idempotent-Replayed, no second charge or stock change; a key reused for another approval is refused), per-attempt keys in the pay step that survive only a dropped connection, API docs. Checks: pytest (179 passed) incl. two simultaneous requests with one key make one order; Vitest (25 passed) incl. a retry after a lost connection reuses its key.
+- Commit 41: Ownership Agent (warranty and return window only from evidence records: unknown without a source, conflicting sources listed without a date, unverified ones flagged; counted from the order date), order timeline, grounded answers to ownership questions with template fallback, ownership endpoints, track journey returns these records, docs. Checks: pytest (189 passed) incl. calendar month maths, no-source and conflicting cases, invented numbers and "delivered" claims on sandbox orders rejected, another customer's order is 404.

@@ -13,6 +13,7 @@ from app.schemas.decision import DecideRequest
 from app.services.assistant_service import AssistantService
 from app.services.checkout_service import CheckoutService
 from app.services.order_service import OrderService
+from app.services.ownership_service import OwnershipService
 from app.workflow.state import JourneyState
 
 MAX_DECISION_CANDIDATES = 4
@@ -31,6 +32,7 @@ class AgentNodes:
         self.shopper = ShoppingAgent(db)
         self.checkout_service = CheckoutService(db)
         self.orders = OrderService(db)
+        self.ownership_service = OwnershipService(db)
         self.user = user
         self.llm = llm
 
@@ -126,16 +128,7 @@ class AgentNodes:
         }
 
     def ownership(self, state: JourneyState) -> dict:
-        orders = self.orders.recent(self.user)
-        overview = [
-            {
-                "order_id": str(o.id),
-                "status": o.status,
-                "is_sandbox": o.is_sandbox,
-                "total_amount": str(o.total_amount),
-                "placed_at": o.created_at.isoformat(),
-                "items": [{"name": i.variant_name_snapshot, "quantity": i.quantity} for i in o.items],
-            }
-            for o in orders
-        ]
-        return {"ownership": {"orders": overview}, "_detail": f"{len(overview)} orders"}
+        # Each order with its warranty and return periods, taken from sources only (unknown otherwise).
+        records = [self.ownership_service.record(self.user, o.id).model_dump(mode="json")
+                   for o in self.orders.recent(self.user)]
+        return {"ownership": {"orders": records}, "_detail": f"{len(records)} orders"}
