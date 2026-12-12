@@ -11,6 +11,8 @@ from app.models import User
 from app.schemas.decision import DecideRequest
 from app.services.assistant_service import AssistantService
 from app.services.cart_service import CartService
+from app.services.checkout_service import CheckoutService
+from app.services.order_service import OrderService
 from app.workflow.state import JourneyState
 
 MAX_DECISION_CANDIDATES = 4
@@ -27,6 +29,8 @@ class AgentNodes:
     def __init__(self, db: Session, user: User, llm: GeminiClient | None):
         self.service = AssistantService(db)
         self.carts = CartService(db)
+        self.checkout_service = CheckoutService(db)
+        self.orders = OrderService(db)
         self.user = user
         self.llm = llm
 
@@ -109,3 +113,28 @@ class AgentNodes:
             uuid.UUID(receipt_id) if receipt_id else None,
         )
         return {"cart": cart.model_dump(mode="json"), "_detail": f"{verdict['selected_sku']} in cart"}
+
+    def checkout(self, state: JourneyState) -> dict:
+        summary = self.checkout_service.prepare(self.user)
+        # The journey never places an order. It stops here for the customer's explicit approval.
+        awaiting = "resolve_checkout_issues" if summary.blockers else "approval"
+        return {
+            "checkout": summary.model_dump(mode="json"),
+            "awaiting": awaiting,
+            "_detail": f"{len(summary.lines)} items; {len(summary.blockers)} blockers",
+        }
+
+    def ownership(self, state: JourneyState) -> dict:
+        orders = self.orders.recent(self.user)
+        overview = [
+            {
+                "order_id": str(o.id),
+                "status": o.status,
+                "is_sandbox": o.is_sandbox,
+                "total_amount": str(o.total_amount),
+                "placed_at": o.created_at.isoformat(),
+                "items": [{"name": i.variant_name_snapshot, "quantity": i.quantity} for i in o.items],
+            }
+            for o in orders
+        ]
+        return {"ownership": {"orders": overview}, "_detail": f"{len(overview)} orders"}

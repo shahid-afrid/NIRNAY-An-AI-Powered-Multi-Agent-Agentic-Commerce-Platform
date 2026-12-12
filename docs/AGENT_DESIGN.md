@@ -125,3 +125,12 @@ Decision Receipt and with the price at that moment, so checkout can show any cha
 - Adding is idempotent, so running the journey again never adds a duplicate.
 - Out-of-stock laptops are left out by research and refused by the cart.
 - A purchase always rests on a fresh verdict: the journey decides again before adding.
+
+### Checkout and ownership in the workflow (commit 31)
+
+- The Checkout node re-reads every cart line from the catalogue: today's price and stock, the
+  change since the laptop was added, and the total. An unknown price, an out-of-stock laptop or
+  an empty cart is a blocker (`awaiting: resolve_checkout_issues`). Otherwise the run stops with
+  `awaiting: approval`. The journey never places an order or starts a payment by itself.
+- Every summary is marked as a sandbox checkout: no real order is placed and no money moves.
+- With the goal `track`, only the Ownership node runs and lists the customer's own orders.

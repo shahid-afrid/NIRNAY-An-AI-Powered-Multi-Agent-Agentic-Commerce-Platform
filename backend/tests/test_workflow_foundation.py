@@ -54,7 +54,8 @@ def test_tracking_an_order_runs_only_ownership():
     nodes, calls = agents(*ALL)
     build_workflow(nodes).invoke({"goal": "track", "order": {"id": "o1"}, "steps": []})
     assert calls == ["ownership"]
-    assert next_stage({"goal": "track", "steps": []}) == END
+    assert next_stage({"goal": "track", "steps": []}) == "ownership"
+    assert next_stage({"goal": "track", "ownership": {"orders": []}, "steps": []}) == END
 
 
 def test_a_failing_agent_stops_the_run_with_a_clear_error():

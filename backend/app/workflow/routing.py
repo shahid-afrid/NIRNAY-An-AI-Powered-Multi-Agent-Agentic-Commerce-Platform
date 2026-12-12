@@ -29,7 +29,7 @@ def needed(state: JourneyState, stage: str) -> bool:
     if stage == "checkout":
         return not state.get("order")
     if stage == "ownership":
-        return bool(state.get("order")) and not state.get("ownership")
+        return not state.get("ownership")
     raise ValueError(f"Unknown stage {stage}")
 
 
@@ -38,6 +38,7 @@ def next_stage(state: JourneyState) -> str:
         return END
     goal = state.get("goal", "decide")
     if goal == "track":
+        # Tracking an order needs nothing from the earlier stages.
         return "ownership" if "ownership" not in _ran(state) and needed(state, "ownership") else END
     last = ORDER.index(GOAL_LAST_STAGE[goal])
     ran = _ran(state)

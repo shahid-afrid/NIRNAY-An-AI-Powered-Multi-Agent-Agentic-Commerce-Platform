@@ -45,7 +45,7 @@ def test_buy_verdict_goes_straight_to_the_cart(client, db):
     variant = laptop(db)
     body = buy(client, sign_in(client))
     assert body["decision"]["verdict"]["verdict"] == "BUY"
-    assert [s["agent"] for s in body["steps"]] == ["intent", "research", "decision", "shopping"]
+    assert [s["agent"] for s in body["steps"]] == ["intent", "research", "decision", "shopping", "checkout"]
     line = body["cart"]["items"][0]
     assert line["sku"] == "LEN-16" and line["quantity"] == 1
     assert Decimal(line["price_at_add"]) == Decimal("65000") and line["receipt_id"] == body["receipt_id"]
@@ -61,7 +61,7 @@ def test_other_verdicts_wait_for_the_customer(client, db):
     assert db.query(CartItem).count() == 0
 
     body = buy(client, headers, confirm_despite_verdict=True)
-    assert body["awaiting"] is None and body["cart"]["item_count"] == 1
+    assert body["cart"]["item_count"] == 1
 
 
 def test_buying_again_does_not_add_a_duplicate(client, db):

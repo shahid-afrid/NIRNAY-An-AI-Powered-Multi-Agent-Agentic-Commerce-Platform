@@ -36,8 +36,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 27 | LangGraph | feat: add LangGraph foundation and shared state | Done | 2026-12-12 07:57 | fe2db11 |
 | 28 | LangGraph | feat: connect intent and research workflow | Done | 2026-12-12 09:03 | ad02584 |
 | 29 | LangGraph | feat: add decision workflow routing | Done | 2026-12-12 09:38 | 9696925 |
-| 30 | LangGraph | feat: integrate shopping workflow | Done | see git log | see git log |
-| 31 | LangGraph | feat: integrate checkout and ownership workflow | Pending |  |  |
+| 30 | LangGraph | feat: integrate shopping workflow | Done | 2026-12-12 10:13 | df5e0e7 |
+| 31 | LangGraph | feat: integrate checkout and ownership workflow | Done | see git log | see git log |
 | 32 | LangGraph | feat: complete agentic journey with execution tracking | Pending |  |  |
 | 33 | Cart | feat: build shopping agent operations | Pending |  |  |
 | 34 | Cart | feat: add cart APIs | Pending |  |  |
@@ -90,3 +90,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 28: Intent and Research workflow nodes and the journey endpoint (steps, awaiting, errors). Checks: pytest (133 passed) incl. one-message journey, follow-up then resume, nothing-fits, no-Gemini error.
 - Commit 29: Decision node in the workflow, top-match selection, verdict-based next actions. Checks: pytest (134 passed) incl. full intent-research-decision journey and customer-chosen laptop giving ALTERNATIVE.
 - Commit 30: Shopping node with verdict gate, idempotent cart add with price-at-add and receipt link, migration. Checks: pytest (138 passed) incl. BUY to cart, WAIT needs confirmation, no duplicates, out of stock refused.
+- Commit 31: Checkout node (revalidated prices and stock, blockers, stops for approval, sandbox label) and Ownership node for tracking. Checks: pytest (143 passed) incl. no order without approval, price-change notice, blockers, orders private to their owner.

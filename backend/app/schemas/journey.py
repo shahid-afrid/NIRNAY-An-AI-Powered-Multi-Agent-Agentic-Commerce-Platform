@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, model_validator
 class JourneyRequest(BaseModel):
     message: str | None = Field(default=None, min_length=3, max_length=2000)
     session_id: uuid.UUID | None = None
-    goal: Literal["decide", "buy"] = "decide"
+    goal: Literal["decide", "buy", "track"] = "decide"
     # The customer's explicit choice to buy a laptop NIRNAY did not give BUY.
     confirm_despite_verdict: bool = False
     variant_ids: list[uuid.UUID] = Field(default_factory=list, max_length=4)
@@ -15,7 +15,7 @@ class JourneyRequest(BaseModel):
 
     @model_validator(mode="after")
     def something_to_work_on(self) -> "JourneyRequest":
-        if self.message is None and self.session_id is None:
+        if self.goal != "track" and self.message is None and self.session_id is None:
             raise ValueError("Send a message or continue an existing session.")
         if self.selected_variant_id and self.selected_variant_id not in self.variant_ids:
             raise ValueError("The laptop you are deciding on must be one of the chosen laptops.")
@@ -41,6 +41,8 @@ class JourneyResponse(BaseModel):
     receipt_id: str | None
     next_actions: list[str]
     cart: dict | None
+    checkout: dict | None
+    ownership: dict | None
     awaiting: str | None
     error: dict | None
     steps: list[JourneyStep]

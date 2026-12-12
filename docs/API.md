@@ -205,11 +205,12 @@ Requires a bearer token. The saved receipt (`content`, see `docs/DECISION_ENGINE
 
 Requires a bearer token. Request: `{"message": "...", "session_id": "...", "goal": "decide",
 "variant_ids": [...], "selected_variant_id": "...", "confirm_despite_verdict": false}` (a
-message, a session to continue, or both; chosen laptops are optional; `goal` is `decide` or
-`buy`). Runs the request through the LangGraph workflow and returns
+message, a session to continue, or both; chosen laptops are optional; `goal` is `decide`,
+`buy` or `track`, which needs neither). Runs the request through the LangGraph workflow and returns
 `session_id`, `requirements`, `requirements_complete`, `follow_up_questions`, the `research`
 result, the `decision` with its `receipt_id`, `next_actions` for the verdict, the `cart` after
-a purchase step, `awaiting` (what NIRNAY needs from the customer to go on, such as
+a purchase step, the `checkout` summary (lines, total, blockers, notices, sandbox notice), the
+`ownership` overview for `track`, `awaiting` (what NIRNAY needs from the customer to go on, such as
 `requirements` or `change_requirements`), `error` (agent, code and message when a step failed)
 and `steps` (each agent that ran, its status, start time, duration and a short detail).
 

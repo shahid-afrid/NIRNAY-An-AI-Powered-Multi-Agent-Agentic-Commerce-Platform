@@ -20,6 +20,8 @@ class JourneyService:
             "research": nodes.research,
             "decision": nodes.decision,
             "shopping": nodes.shopping,
+            "checkout": nodes.checkout,
+            "ownership": nodes.ownership,
         })
         state = workflow.invoke({
             "user_id": str(user.id),
@@ -42,6 +44,8 @@ class JourneyService:
             receipt_id=state.get("receipt_id"),
             next_actions=state.get("next_actions", []),
             cart=state.get("cart") or None,
+            checkout=state.get("checkout") or None,
+            ownership=state.get("ownership") or None,
             awaiting=state.get("awaiting"),
             error=state.get("error"),
             steps=state["steps"],
