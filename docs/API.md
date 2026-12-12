@@ -119,3 +119,11 @@ a count per status.
 
 Adds one evidence record: `claim`, `claim_value`, `source_name`, optional `source_url`,
 `retrieved_at`, `status`, optional `notes`.
+
+## AI
+
+`GET /api/v1/health/ai` (no authentication): `{"configured": true, "model": "gemini-3.8-flash"}`.
+It never calls Gemini and never returns the key.
+
+When an AI-backed endpoint cannot get a usable answer it returns `ai_unavailable`: `503` when no
+`GEMINI_API_KEY` is configured, `502` for timeouts, API errors or output that failed validation.

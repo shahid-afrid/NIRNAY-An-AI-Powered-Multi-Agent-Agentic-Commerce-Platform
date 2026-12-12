@@ -26,3 +26,10 @@ def database_health(db: Session = Depends(get_db)):
         logger.exception("Database health check failed")
         return JSONResponse(status_code=503, content={"status": "unavailable", "database": "unreachable"})
     return {"status": "ok", "database": "connected"}
+
+
+@router.get("/health/ai")
+def ai_health() -> dict:
+    """Reports whether Gemini is configured. Does not call the API or reveal the key."""
+    settings = get_settings()
+    return {"configured": bool(settings.gemini_api_key), "model": settings.gemini_model}

@@ -73,6 +73,14 @@ def register_error_handlers(app: FastAPI) -> None:
         code = "not_found" if exc.status_code == 404 else "http_error"
         return JSONResponse(status_code=exc.status_code, content=error_body(code, str(exc.detail)))
 
+    from app.llm.errors import LLMError, LLMNotConfiguredError
+
+    @app.exception_handler(LLMError)
+    async def handle_llm_error(_request: Request, exc: LLMError):
+        logger.warning("AI request failed: %s", exc)
+        status = 503 if isinstance(exc, LLMNotConfiguredError) else 502
+        return JSONResponse(status_code=status, content=error_body("ai_unavailable", exc.user_message))
+
     @app.exception_handler(Exception)
     async def handle_unexpected(request: Request, exc: Exception):
         logger.exception("Unhandled error on %s %s", request.method, request.url.path)

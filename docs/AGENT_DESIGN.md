@@ -17,3 +17,16 @@ Status: initial design (commit 01). Agents are implemented from commit 19 onward
   clear error state.
 - A failed node returns an error state to the graph instead of raising through it.
 - Every node run is recorded in `agent_execution_logs`.
+
+## Gemini client (commit 17)
+
+`app/llm/client.py` wraps the `google-genai` SDK:
+
+- The model is `GEMINI_MODEL` (default `gemini-3.8-flash`); the key is `GEMINI_API_KEY`, read only
+  on the backend.
+- `generate_structured(prompt, Schema)` requests JSON that matches a Pydantic schema and validates
+  it. Invalid output is retried once, then raises `LLMInvalidOutputError`.
+- Timeouts (`GEMINI_TIMEOUT_SECONDS`) raise `LLMTimeoutError`; other API failures raise `LLMError`.
+  The API turns these into an `ai_unavailable` error with a safe message.
+- Tests use a fake SDK object, so they verify NIRNAY's handling without calling Google. A live
+  call needs a real key and is not part of the automated suite.
