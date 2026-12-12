@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alert from '../../components/ui/Alert.jsx'
-import { approveCheckout, getCheckoutSummary, placeOrder } from '../../services/checkoutService.js'
+import { approveCheckout, getCheckoutSummary, newAttemptKey, placeOrder } from '../../services/checkoutService.js'
 import { rupees } from '../receipts/format.js'
 import './CheckoutPage.css'
 
@@ -72,16 +72,21 @@ function Payment({ approval, onPlaced, onRestart }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [declined, setDeclined] = useState(null)
+  const attemptKey = useRef(null)
 
   async function pay() {
     setBusy(true)
     setError('')
     setDeclined(null)
+    attemptKey.current ??= newAttemptKey()
     try {
-      const order = await placeOrder(approval.approval_id, decline ? 'decline' : 'success')
+      const order = await placeOrder(approval.approval_id, decline ? 'decline' : 'success', attemptKey.current)
+      attemptKey.current = null
       if (order.status === 'confirmed') onPlaced(order)
       else setDeclined(order)
     } catch (err) {
+      // Keep the key when the server never answered: the retry then returns that request's order, if it got through.
+      if (err.status) attemptKey.current = null
       setError(err.message)
       if (['approval_expired', 'summary_changed', 'approval_used'].includes(err.details?.code)) onRestart()
     } finally {

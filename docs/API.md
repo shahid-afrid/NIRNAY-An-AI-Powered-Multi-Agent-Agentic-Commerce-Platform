@@ -275,3 +275,11 @@ approval are left as they were. Errors: `404` approval not found, `409 approval_
 
 The sandbox provider receives only an amount. No card number, CVV, UPI id or bank detail is
 requested, stored or logged, and no money moves.
+
+Send an `Idempotency-Key` header (8 to 80 characters, one per payment attempt) so a retry cannot
+charge twice. A request with a key that was already used for this approval returns the first
+order with status `200` and the header `Idempotent-Replayed: true`, without charging or taking
+stock again; this holds even when both requests arrive at the same moment. The same key with a
+different approval returns `409 idempotency_key_reused`. A declined attempt is replayed as
+declined, so the next attempt needs a new key. The web app makes a new key for each attempt and
+keeps it only when the server never answered, so retrying after a dropped connection is safe.

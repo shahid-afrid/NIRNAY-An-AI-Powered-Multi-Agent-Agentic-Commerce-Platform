@@ -45,8 +45,8 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 | 36 | Cart | feat: add transactional inventory validation | Done | 2026-12-12 13:43 | a72aebd |
 | 37 | Checkout | feat: add checkout summary with revalidation | Done | 2026-12-12 14:18 | a5aad17 |
 | 38 | Checkout | feat: require explicit customer approval | Done | 2026-12-12 14:53 | da9f7d4 |
-| 39 | Checkout | feat: implement sandbox checkout | Done | see git log | see git log |
-| 40 | Checkout | feat: add idempotent order management | Pending |  |  |
+| 39 | Checkout | feat: implement sandbox checkout | Done | 2026-12-12 15:28 | e475e82 |
+| 40 | Checkout | feat: add idempotent order management | Done | see git log | see git log |
 | 41 | Ownership | feat: build ownership agent | Pending |  |  |
 | 42 | Ownership | feat: add order history | Pending |  |  |
 | 43 | Ownership | feat: build ownership dashboard | Pending |  |  |
@@ -99,3 +99,4 @@ A commit cannot contain its own hash, so each row's hash and time are filled in 
 - Commit 37: checkout summary endpoint (revalidation, acknowledgement flag, fingerprint) and order review page. Checks: pytest (163 passed), Vitest (21 passed), lint and build clean, review page checked in Chrome at 1440px and 390px.
 - Commit 38: checkout approvals (explicit yes, fingerprint match, acknowledgement of price changes, 15-minute expiry) and the approval step in the UI, migration. Checks: pytest (167 passed), Vitest (23 passed), lint clean, approval panel checked in Chrome.
 - Commit 39: sandbox payment provider, payments table, order placement with stock, approval and cart handling, pay step in the UI, migration. Checks: pytest (174 passed) incl. decline keeps stock and cart, approval single use, expiry, double click places one order; Vitest (24 passed).
+- Commit 40: Idempotency-Key on order placement (same key and approval replays the first order with 200 and Idempotent-Replayed, no second charge or stock change; a key reused for another approval is refused), per-attempt keys in the pay step that survive only a dropped connection, API docs. Checks: pytest (179 passed) incl. two simultaneous requests with one key make one order; Vitest (25 passed) incl. a retry after a lost connection reuses its key.

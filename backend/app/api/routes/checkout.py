@@ -1,4 +1,6 @@
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, Header, Response
 
 from app.api.deps import CurrentUser, DbSession
 from app.schemas.checkout import ApprovalRead, ApprovalRequest, CheckoutSummary
@@ -29,10 +31,22 @@ def approve_checkout(payload: ApprovalRequest, user: CurrentUser, db: DbSession)
 
 
 @router.post("/place", response_model=OrderRead, status_code=201)
-def place_order(payload: PlaceOrderRequest, user: CurrentUser, db: DbSession):
+def place_order(
+    payload: PlaceOrderRequest,
+    user: CurrentUser,
+    db: DbSession,
+    response: Response,
+    idempotency_key: Annotated[str | None, Header(min_length=8, max_length=80)] = None,
+):
     """Place a sandbox order from an unused, unexpired approval of the current summary.
 
     The sandbox provider takes no card or bank details and no money moves. A declined
     (simulated) payment returns the order with status `failed`; stock and cart are unchanged.
+    Repeating a request with the same `Idempotency-Key` returns the same order (200) without
+    charging again.
     """
-    return OrderService(db).place(user, payload)
+    order, replayed = OrderService(db).place(user, payload, idempotency_key)
+    if replayed:
+        response.status_code = 200
+        response.headers["Idempotent-Replayed"] = "true"
+    return order

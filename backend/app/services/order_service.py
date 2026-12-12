@@ -4,12 +4,17 @@ An order needs an approval the customer gave for this exact summary. Stock is lo
 the sandbox provider is charged and the order confirmed in one transaction; a declined payment
 puts the stock back and keeps the cart. The approval row is locked too, so two clicks cannot
 place two orders.
+
+Idempotency: a request carrying an `Idempotency-Key` that already produced an order gets that
+same order back, without charging or taking stock again, even when the retry arrives while the
+first request is still running (it waits on the approval lock, then finds the order).
 """
 
 import uuid
 from datetime import UTC, datetime
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import ConflictError, NotFoundError
@@ -44,30 +49,57 @@ class OrderService:
             payment=PaymentRead.model_validate(payment) if payment else None,
         )
 
+    def _existing(self, user: User, key: str | None, approval_id: uuid.UUID) -> Order | None:
+        if key is None:
+            return None
+        order = self.db.scalar(select(Order).where(Order.user_id == user.id, Order.idempotency_key == key))
+        if order is not None and order.approval_id != approval_id:
+            raise ConflictError("This idempotency key was already used for a different order.",
+                                code="idempotency_key_reused")
+        return order
+
     def _approval(self, user: User, approval_id: uuid.UUID) -> CheckoutApproval:
         approval = self.db.scalar(
             select(CheckoutApproval).where(CheckoutApproval.id == approval_id).with_for_update()
         )
         if approval is None or approval.user_id != user.id:
             raise NotFoundError("Approval not found.")
+        return approval
+
+    @staticmethod
+    def _check_usable(approval: CheckoutApproval) -> None:
         if approval.used_at is not None:
             raise ConflictError("This approval has already been used for an order.", code="approval_used")
         if approval.expires_at <= datetime.now(UTC):
             raise ConflictError("This approval has expired. Review the order and approve it again.",
                                 code="approval_expired")
-        return approval
 
-    def place(self, user: User, request: PlaceOrderRequest) -> OrderRead:
+    def place(self, user: User, request: PlaceOrderRequest, idempotency_key: str | None = None) -> tuple[OrderRead, bool]:
+        """Returns the order and whether it was replayed from an earlier request with the same key."""
         try:
-            order = self._place(user, request)
+            order, replayed = self._place(user, request, idempotency_key)
             self.db.commit()
+        except IntegrityError:
+            # Another request with the same key committed first: return its order.
+            self.db.rollback()
+            existing = self._existing(user, idempotency_key, request.approval_id)
+            if existing is None:
+                raise
+            return self.to_read(existing), True
         except Exception:
             self.db.rollback()
             raise
-        return self.to_read(order)
+        return self.to_read(order), replayed
 
-    def _place(self, user: User, request: PlaceOrderRequest) -> Order:
+    def _place(self, user: User, request: PlaceOrderRequest, key: str | None) -> tuple[Order, bool]:
+        existing = self._existing(user, key, request.approval_id)
+        if existing is not None:
+            return existing, True
         approval = self._approval(user, request.approval_id)
+        existing = self._existing(user, key, request.approval_id)  # re-check now that we hold the lock
+        if existing is not None:
+            return existing, True
+        self._check_usable(approval)
         summary = CheckoutService(self.db).prepare(user)
         if summary.blockers:
             raise ConflictError(" ".join(summary.blockers), code="checkout_blocked")
@@ -81,7 +113,7 @@ class OrderService:
 
         order = Order(
             user_id=user.id,
-            idempotency_key=f"sandbox-{uuid.uuid4().hex}",
+            idempotency_key=key or f"sandbox-{uuid.uuid4().hex}",
             status="pending",
             total_amount=summary.total,
             approval_id=approval.id,
@@ -109,6 +141,10 @@ class OrderService:
             for variant_id, quantity in wanted.items():  # rows are still locked by this transaction
                 self.db.get(ProductVariant, variant_id).sandbox_stock_units += quantity
         self.db.flush()
-        return order
+        return order, False
 
-
+    def get(self, user: User, order_id: uuid.UUID) -> OrderRead:
+        order = self.db.get(Order, order_id)
+        if order is None or order.user_id != user.id:
+            raise NotFoundError("Order not found.")
+        return self.to_read(order)
