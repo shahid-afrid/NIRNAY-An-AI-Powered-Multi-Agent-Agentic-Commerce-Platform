@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/hero.svg" width="100%" alt="NIRNAY. Don’t just buy. Know why. A decision receipt for the HP Victus 15-fa1317TX shows third-party specs, no source for weight or battery, an outdated price and a score of 68.8 out of 100, stamped ALTERNATIVE because the MacBook Air 13 (M4) fits the customer better. Stickers read “No cap, just sources”, “aura farming? nah, evidence farming” and “₹0 moves, sandbox”.">
+  <img src="docs/readme/hero.svg" width="100%" alt="NIRNAY. Don’t just buy. Know why. A decision receipt for the HP Victus 15-fa1317TX shows third-party specs, no source for weight or battery, an outdated price and a score of 68.8 out of 100, stamped ALTERNATIVE because the MacBook Air 13 (M4) fits the customer better. Stickers read “No cap, just sources”, “aura farming? nah, evidence farming” and “₹0 moves, sandbox”, and a note says “the specs had rizz, the fit didn’t”.">
 </p>
 
 <p align="center">
